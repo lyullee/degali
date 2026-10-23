@@ -87,6 +87,8 @@ class ObserverResult:
     failure_stage: str | None = None
     failure_type: str | None = None
     failure_message: str | None = None
+    requested_profile_end_time_s: float | None = None
+    profile_termination_reason: str | None = None
 
 
 @dataclass
@@ -134,7 +136,13 @@ class TransientRun:
     def __init__(
         self, downwind: Downwind, handoff, er2, vectors, *, nobs: int | None = None,
         oodist: float = 0.0,
+        profile_end_time_s: float | None = None,
     ):
+        if profile_end_time_s is not None and (
+            not math.isfinite(profile_end_time_s) or profile_end_time_s <= 0.0
+        ):
+            raise ValueError("profile_end_time_s must be finite and positive")
+        self.profile_end_time_s = profile_end_time_s
         self.dw = downwind
         self.h = handoff
         self.er2 = er2
@@ -248,6 +256,12 @@ class TransientRun:
         dw, er2, kin = self.dw, self.er2, self.kin
         a1 = dw.alpha1
         rows: list[np.ndarray] = []
+        horizon = getattr(self, "profile_end_time_s", None)
+        obs.requested_profile_end_time_s = horizon
+        x_limit = 6.023e23 if horizon is None else kin.position(horizon, obs.t0)
+        if horizon is not None and x_limit <= obs.xdown:
+            obs.profile_termination_reason = "REQUESTED_TIME_BEFORE_PROFILE_START"
+            return
 
         y = np.zeros(4)
         y[P_RHOUH] = rholay * dw.consts.ueff0 * (sz0 / dw.case.z0) ** a1
@@ -263,9 +277,14 @@ class TransientRun:
             return obs.t0 + (x + kin.rmax) ** (1.0 / a1) / kin.aleph
 
         def emit(vec):
+            timestamp = ts(vec[0])
+            if horizon is not None and math.isclose(vec[0], x_limit, rel_tol=0, abs_tol=1e-9):
+                # The inverse power law may round 7200 to 7199.999999999998.
+                # This is the exact integrated endpoint, not extrapolation.
+                timestamp = horizon
             rows.append(
                 np.array([
-                    vec[0] + self.oodist, ts(vec[0]), vec[1], vec[2], vec[3],
+                    vec[0] + self.oodist, timestamp, vec[1], vec[2], vec[3],
                     vec[4], vec[5], vec[6], vec[7], vec[8],
                 ])
             )
@@ -282,6 +301,12 @@ class TransientRun:
                 x, st.yc, st.cc, st.rho, st.gamma, st.temp, st.sz,
                 math.sqrt(yy[P_SY2]), st.bb, yy[P_DH], st.rholay, yy[P_RHOUH],
             ])
+            if horizon is not None and x >= x_limit - 1e-9:
+                emit(cur)
+                stop["horizon"] = True
+                obs.profile_termination_reason = "REQUESTED_TIME_REACHED"
+                prmt.halt()
+                return
             if rec["n"] == 0:
                 rec["curnt"] = cur.copy()
                 rec["lastp"] = 0
@@ -300,7 +325,8 @@ class TransientRun:
                 return
 
             erm = 0.0
-            if st.yc <= self.yclow:
+            if st.yc <= self.yclow and horizon is None:
+                obs.profile_termination_reason = "CONCENTRATION_CUTOFF"
                 stop["again"] = True
                 if curnt[0] != rec["out"][0]:
                     emit(curnt)
@@ -323,7 +349,7 @@ class TransientRun:
             rec["lastp"] = -1
 
         prmt = Control([
-            obs.xdown, 6.023e23, er2["stpp"], er2["errp"], er2["smxp"]
+            obs.xdown, x_limit, er2["stpp"], er2["errp"], er2["smxp"]
         ] + [0.0] * 20)
         res = rkgst(
             fct, outp, prmt, y,
@@ -331,9 +357,13 @@ class TransientRun:
         )
         y = res.y
         obs.n_dense = rec["n"]
+        if horizon is not None and res.ihlf != 0:
+            raise RuntimeError(f"dense profile integration failed with code {res.ihlf}")
 
         if stop.get("again") or "dist" not in stop:
             obs.rows = np.array(rows) if rows else np.zeros((0, 10))
+            if horizon is not None and not stop.get("horizon"):
+                raise RuntimeError("dense profile ended before requested time")
             return
 
         # -- the Gaussian stage ---------------------------------------------
@@ -371,7 +401,14 @@ class TransientRun:
             rec2["bksp"] = rec2["curnt"].copy()
             rec2["curnt"] = cur
 
-            if st.yc < self.yclow:
+            if horizon is not None and x >= x_limit - 1e-9:
+                emit(cur)
+                obs.profile_termination_reason = "REQUESTED_TIME_REACHED"
+                prmt.halt()
+                return
+
+            if st.yc < self.yclow and horizon is None:
+                obs.profile_termination_reason = "CONCENTRATION_CUTOFF"
                 emit(cur)
                 prmt.halt()
                 return
@@ -398,9 +435,13 @@ class TransientRun:
             emit(vec)
             rec2["ri"] = rec2["rii"]
 
-        prmt = Control([xt, 6.023e23, er2["stpg"], er2["errg"], er2["smxg"]] + [0.0] * 20)
-        rkgst(fct2, outp2, prmt, g, [er2["wtruh"], er2["wtdhg"]], ndim=2)
+        prmt = Control([xt, x_limit, er2["stpg"], er2["errg"], er2["smxg"]] + [0.0] * 20)
+        res = rkgst(fct2, outp2, prmt, g, [er2["wtruh"], er2["wtdhg"]], ndim=2)
         obs.rows = np.array(rows) if rows else np.zeros((0, 10))
+        if horizon is not None and (
+            res.ihlf != 0 or obs.profile_termination_reason != "REQUESTED_TIME_REACHED"
+        ):
+            raise RuntimeError(f"Gaussian profile did not reach requested time; code {res.ihlf}")
 
     # -- the supervisor -----------------------------------------------------
 

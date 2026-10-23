@@ -230,13 +230,29 @@ def run_transient(
     times: np.ndarray | None = None,
     sigxfl: bool = True,
     backend: ThermoBackend | str | None = None,
+    profile_end_time_s: float | None = None,
+    nobs: int | None = None,
 ) -> TransientOutput:
-    """An unsteady ground-level release, from deck to cloud snapshots."""
+    """An unsteady ground-level release, from deck to cloud snapshots.
+
+    ``profile_end_time_s`` is an opt-in research horizon. It integrates
+    observer profiles to that absolute clock time instead of terminating at
+    the concentration cutoff. It does not certify finite-cloud boundaries,
+    reconstruction accuracy, supported zeros, or a complete receptor history.
+    ``times`` alone only selects snapshots from existing profiles.
+    """
+    if profile_end_time_s is not None and (
+        not math.isfinite(profile_end_time_s) or profile_end_time_s <= 0.0
+    ):
+        raise ValueError("profile_end_time_s must be finite and positive")
+    if nobs is not None and (not isinstance(nobs, int) or isinstance(nobs, bool) or nobs < 3):
+        raise ValueError("nobs must be an integer >= 3")
     src = run_source(case, er1=er1, backend=backend)
     dw = _downwind(src, rebuild_table=False)
     h = src.handoff()
     er2p = _er2(er2)
-    tr = TransientRun(dw, h, er2p, src.vectors, oodist=src.case.oodist)
+    tr = TransientRun(dw, h, er2p, src.vectors, oodist=src.case.oodist,
+                      nobs=nobs, profile_end_time_s=profile_end_time_s)
     tr.hmrte = src.thermo.hmrte
     field = tr.run()
     t0s = release_times(tr.kin, src.vectors, h["tend"], tr.nobs)
