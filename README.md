@@ -16,6 +16,15 @@ The public release includes the original DEGADIS reproduction route and an LH2 r
 
 For installation and a first calculation, use the **[English user guide](USER_GUIDE.md)**. A [Korean translation](USER_GUIDE_KO.md) is also available. The guides cover simplified LH2 evaluation, result interpretation, CSV exports, sensitivity analysis, existing DEGADIS input decks, and CLI usage.
 
+<!-- readme-navigation:start -->
+**On this page**
+
+- **Scope** · [What is included](#what-is-included)
+- **Getting started** · [Installation](#installation) · [Quick manual](#quick-manual)
+- **Evidence and limitations** · [Current evidence](#current-evidence) · [Verification](#verification) · [Scope and safety](#scope-and-safety)
+- **License and citation** · [Citation and license](#citation-and-license)
+<!-- readme-navigation:end -->
+
 ## What is included
 
 - Python ports of all six DEGADIS 2.1 programs. The independently obtained
