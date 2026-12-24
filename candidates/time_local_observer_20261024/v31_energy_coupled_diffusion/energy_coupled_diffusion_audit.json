@@ -1,0 +1,131 @@
+{
+  "candidate": "v31_energy_coupled_diffusion",
+  "disclosure": {
+    "D": "NO_EMPIRICAL_NH3_AIR_DIFFUSIVITY_EVIDENCE",
+    "constant_density_substep": "does not establish constant pressure/momentum/buoyancy",
+    "compressible_flow_qualification": false,
+    "source_handoff_approval": false
+  },
+  "space_time_diffusion": [
+    {
+      "N": 32,
+      "cfl": 0.4,
+      "steps": 2,
+      "L1_y_error": 4.316220038838581e-06,
+      "species_mass_relative_error": 0.0,
+      "closed_energy_relative_error": 0.0,
+      "Jsum_max": 0.0,
+      "energy_reconstruction_error_max": 4.656612873077393e-10,
+      "T_range_K": [
+        293.0757354249042,
+        293.236208874828
+      ],
+      "pressure_diagnostic_range_pa": [
+        107898.19726776986,
+        119385.76402433311
+      ]
+    },
+    {
+      "N": 64,
+      "cfl": 0.4,
+      "steps": 5,
+      "L1_y_error": 1.0747821874834002e-06,
+      "species_mass_relative_error": 0.0,
+      "closed_energy_relative_error": 0.0,
+      "Jsum_max": 0.0,
+      "energy_reconstruction_error_max": 4.656612873077393e-10,
+      "T_range_K": [
+        293.07576163122735,
+        293.236316412487
+      ],
+      "pressure_diagnostic_range_pa": [
+        107876.97934379795,
+        119407.02055371356
+      ]
+    },
+    {
+      "N": 128,
+      "cfl": 0.4,
+      "steps": 17,
+      "L1_y_error": 2.7145080790189763e-07,
+      "species_mass_relative_error": 0.0,
+      "closed_energy_relative_error": 1.5837511329414052e-16,
+      "Jsum_max": 0.0,
+      "energy_reconstruction_error_max": 6.984919309616089e-10,
+      "T_range_K": [
+        293.07576812348714,
+        293.236343815042
+      ],
+      "pressure_diagnostic_range_pa": [
+        107871.67130279267,
+        119412.33840861211
+      ]
+    },
+    {
+      "N": 64,
+      "cfl": 0.2,
+      "steps": 9,
+      "L1_y_error": 1.409055432732148e-07,
+      "species_mass_relative_error": 0.0,
+      "closed_energy_relative_error": 0.0,
+      "Jsum_max": 0.0,
+      "energy_reconstruction_error_max": 6.984919309616089e-10,
+      "T_range_K": [
+        293.0758370635464,
+        293.2362438564071
+      ],
+      "pressure_diagnostic_range_pa": [
+        107876.86628250229,
+        119407.13760870931
+      ]
+    }
+  ],
+  "reference_shift_invariance": {
+    "max_y_difference": 0.0,
+    "max_T_difference_K": 4.547473508864641e-13,
+    "base_energy_balance_abs": 0.0,
+    "shift_energy_balance_abs": 0.0
+  },
+  "rejections": [
+    {
+      "case": "liquid",
+      "status": "REJECTED",
+      "reason": "LIQUID_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "aerosol",
+      "status": "REJECTED",
+      "reason": "AEROSOL_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "water",
+      "status": "REJECTED",
+      "reason": "WATER_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "ice",
+      "status": "REJECTED",
+      "reason": "ICE_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "phase",
+      "status": "REJECTED",
+      "reason": "DECLARED_SOURCE_PHASE_NOT_GAS"
+    },
+    {
+      "case": "root",
+      "status": "REJECTED",
+      "reason": "INVALID_STATE"
+    },
+    {
+      "case": "stored_energy_root_above_range",
+      "status": "REJECTED",
+      "reason": "TEMPERATURE_ROOT_OUT_OF_RANGE"
+    }
+  ],
+  "summary": {
+    "all_rejections": true,
+    "max_energy_reconstruction_error": 6.984919309616089e-10,
+    "max_closed_energy_error": 1.5837511329414052e-16
+  }
+}

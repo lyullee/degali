@@ -5,6 +5,8 @@ as the binary-mixture corrector.  It records flux densities, not cell values,
 so the result can be area-remapped without reconstructing a concentration from
 an arbitrary velocity.  Interior species and heat diffusion are retained;
 the two tangential momentum fluxes use the momentum predictor's upwind state.
+The optional face state is retained separately from fluxes so a later receiver
+can distinguish a material state from a signed ambient-carrier anomaly.
 """
 
 from __future__ import annotations
@@ -19,6 +21,12 @@ from .binary_mixture_thermodynamics import BinaryIdealGasMixtureState
 
 BINARY_MIXTURE_HANDOFF_PLANE_3D_SCHEMA = (
     "degali.binary-mixture-handoff-plane-3d.v2"
+)
+
+MATERIAL_STATE_FIELDS = (
+    "mixture_density_kg_m3", "species_mass_fraction", "temperature_k",
+    "normal_velocity_m_s", "lateral_velocity_m_s", "vertical_velocity_m_s",
+    "fluid_face_fraction",
 )
 
 
@@ -36,6 +44,7 @@ class BinaryMixtureHandoffPlane3DFrame:
     vertical_momentum_flux_anomaly_pa: np.ndarray
     diagnostics: dict[str, object]
     dense_layer_packet: dict[str, np.ndarray] | None = None
+    material_state: dict[str, np.ndarray] | None = None
 
 
 @dataclass(frozen=True)
@@ -195,6 +204,7 @@ def extract_binary_mixture_handoff_plane_3d(
         rho_face = density[:, :, 0]
         mdot = rho_face * u_face[:, :, 0]
         left_species = right_species = mass_fraction[:, :, 0]
+        left_temperature = right_temperature = temperature[:, :, 0]
         left_enthalpy = right_enthalpy = specific_enthalpy[:, :, 0]
         tangential_v = cell_v[:, :, 0]
         tangential_w = cell_w[:, :, 0]
@@ -205,6 +215,7 @@ def extract_binary_mixture_handoff_plane_3d(
         rho_face = density[:, :, -1]
         mdot = rho_face * u_face[:, :, -1]
         left_species = right_species = mass_fraction[:, :, -1]
+        left_temperature = right_temperature = temperature[:, :, -1]
         left_enthalpy = right_enthalpy = specific_enthalpy[:, :, -1]
         tangential_v = cell_v[:, :, -1]
         tangential_w = cell_w[:, :, -1]
@@ -247,6 +258,11 @@ def extract_binary_mixture_handoff_plane_3d(
         tangential_w = np.where(
             mdot >= 0.0, cell_w[:, :, left], cell_w[:, :, right],
         )
+        # Keep an actual solved upwind temperature state.  Reconstructing
+        # temperature independently of the EOS fields would create a state
+        # that the donor never evolved.
+        left_temperature = temperature[:, :, left]
+        right_temperature = temperature[:, :, right]
         face_diffusivity = 0.5 * (
             diffusivity[:, :, left] + diffusivity[:, :, right]
         )
@@ -266,6 +282,10 @@ def extract_binary_mixture_handoff_plane_3d(
 
     advective_species_flux = mdot * np.where(
         mdot >= 0.0, left_species, right_species,
+    )
+    face_species = np.where(mdot >= 0.0, left_species, right_species)
+    face_temperature = np.where(
+        mdot >= 0.0, left_temperature, right_temperature,
     )
     species_flux = advective_species_flux + species_diffusion
     advective_enthalpy_flux = mdot * np.where(
@@ -295,6 +315,20 @@ def extract_binary_mixture_handoff_plane_3d(
         lateral_anomaly, vertical_anomaly,
     ):
         field[~fluid_face] = 0.0
+    # Preserve the solved state and make the explicit fluid-face mask the only
+    # validity indicator.  Replacing closed faces with invented ambient values
+    # would contaminate a later material-packet reconstruction.
+    material_state = {
+        "mixture_density_kg_m3": rho_face,
+        "species_mass_fraction": face_species,
+        "temperature_k": face_temperature,
+        "normal_velocity_m_s": np.where(
+            fluid_face, u_face[:, :, x_face_index], 0.0,
+        ),
+        "lateral_velocity_m_s": np.where(fluid_face, tangential_v, 0.0),
+        "vertical_velocity_m_s": np.where(fluid_face, tangential_w, 0.0),
+        "fluid_face_fraction": fluid_face.astype(float),
+    }
     area = spacing[1] * spacing[2]
     return BinaryMixtureHandoffPlane3DFrame(
         schema=BINARY_MIXTURE_HANDOFF_PLANE_3D_SCHEMA,
@@ -334,11 +368,13 @@ def extract_binary_mixture_handoff_plane_3d(
             "clipping_or_posthoc_renormalisation": False,
         },
         dense_layer_packet=branch,
+        material_state=material_state,
     )
 
 
 __all__ = [
     "BINARY_MIXTURE_HANDOFF_PLANE_3D_SCHEMA",
+    "MATERIAL_STATE_FIELDS",
     "BinaryMixtureHandoffPlane3DFrame",
     "BinaryMixtureHandoffPlane3DRequest",
     "extract_binary_mixture_handoff_plane_3d",

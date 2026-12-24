@@ -1,0 +1,654 @@
+{
+  "candidate": "v27_hllc_phase_compatible_CFL_diagnosis",
+  "scope": "Ideal-gas prescribed moving-contact numerical sensitivity only; no validation or strict-gate replacement.",
+  "disclosure": {
+    "physical_validation": false,
+    "NH3_air_model": false,
+    "clipping_or_repair": "none",
+    "strict_contact_gate_changed": false
+  },
+  "records": [
+    {
+      "N": 10,
+      "requested_CFL": 0.2,
+      "observed_CFL_max": 0.20000000000000004,
+      "steps": 1329,
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.03,
+          "pressure_error_max_pa": 2.9103830456733704e-11,
+          "pressure_error_relative_max": 2.8723247428308615e-16,
+          "velocity_error_max_m_s": 4.973799150320701e-14,
+          "alpha_range": [
+            2.35805260891721e-12,
+            0.999999999997642
+          ],
+          "alpha_sum_relative_change": 0.0,
+          "relative_residual_m1_m2_momentum_energy": [
+            1.5094431174178294e-16,
+            0.0,
+            0.0,
+            3.2996133336110873e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.25,
+          "pressure_error_max_pa": 3.591412678360939e-08,
+          "pressure_error_relative_max": 3.544448732653283e-13,
+          "velocity_error_max_m_s": 1.0911982428751799e-10,
+          "alpha_range": [
+            5.02964076320087e-06,
+            0.9999949703592369
+          ],
+          "alpha_sum_relative_change": 1.3145040611561854e-14,
+          "relative_residual_m1_m2_momentum_energy": [
+            1.5094431174178294e-16,
+            2.138816031648957e-16,
+            0.0,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 1.0,
+          "pressure_error_max_pa": 0.003418685810174793,
+          "pressure_error_relative_max": 3.3739805676533854e-08,
+          "velocity_error_max_m_s": 8.653744679065767e-06,
+          "alpha_range": [
+            0.003493820027851407,
+            0.9965061799706063
+          ],
+          "alpha_sum_relative_change": 9.479633078512962e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            7.547215587089147e-16,
+            2.138816031648957e-16,
+            1.887831468972996e-16,
+            0.0
+          ]
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 5.0,
+          "pressure_error_max_pa": 0.0031769726338097826,
+          "pressure_error_relative_max": 3.135428210026926e-08,
+          "velocity_error_max_m_s": 8.303575667056862e-06,
+          "alpha_range": [
+            0.2543832824568531,
+            0.7456167190857982
+          ],
+          "alpha_sum_relative_change": 1.5182282098180622e-09,
+          "relative_residual_m1_m2_momentum_energy": [
+            7.547215587089147e-16,
+            4.277632063297914e-16,
+            1.887831468972996e-16,
+            0.0
+          ]
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.003330622028443031,
+          "pressure_error_relative_max": 3.287068372507309e-08,
+          "velocity_error_max_m_s": 9.050598761106698e-06,
+          "alpha_range": [
+            0.4056034391978713,
+            0.5943965621077896
+          ],
+          "alpha_sum_relative_change": 1.4614105481314255e-09,
+          "relative_residual_m1_m2_momentum_energy": [
+            3.018886234835659e-16,
+            2.138816031648957e-16,
+            7.551325875891984e-16,
+            1.6498066668055436e-16
+          ]
+        }
+      ]
+    },
+    {
+      "N": 10,
+      "requested_CFL": 0.1,
+      "observed_CFL_max": 0.10000000000000002,
+      "steps": 2656,
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.03,
+          "pressure_error_max_pa": 1.4551915228366852e-11,
+          "pressure_error_relative_max": 1.4361623714154308e-16,
+          "velocity_error_max_m_s": 4.618527782440651e-14,
+          "alpha_range": [
+            4.590558730776902e-11,
+            0.9999999999540945
+          ],
+          "alpha_sum_relative_change": 1.7763568394002506e-16,
+          "relative_residual_m1_m2_momentum_energy": [
+            3.018886234835659e-16,
+            0.0,
+            0.0,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.25,
+          "pressure_error_max_pa": 1.5353725757449865e-07,
+          "pressure_error_relative_max": 1.515294918080421e-12,
+          "velocity_error_max_m_s": 4.664872932380604e-10,
+          "alpha_range": [
+            5.785423950005351e-06,
+            0.9999942145760496
+          ],
+          "alpha_sum_relative_change": 9.414691248821327e-14,
+          "relative_residual_m1_m2_momentum_energy": [
+            3.018886234835659e-16,
+            0.0,
+            3.775662937945992e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 1.0,
+          "pressure_error_max_pa": 0.0034246039140271023,
+          "pressure_error_relative_max": 3.3798212820400713e-08,
+          "velocity_error_max_m_s": 8.411352592219146e-06,
+          "alpha_range": [
+            0.00357641950557836,
+            0.9964235804296497
+          ],
+          "alpha_sum_relative_change": 1.6406987768391446e-09,
+          "relative_residual_m1_m2_momentum_energy": [
+            3.018886234835659e-16,
+            0.0,
+            1.887831468972996e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 5.0,
+          "pressure_error_max_pa": 0.00302629781072028,
+          "pressure_error_relative_max": 2.9867237214115766e-08,
+          "velocity_error_max_m_s": 7.881967999168182e-06,
+          "alpha_range": [
+            0.2551981537366961,
+            0.7448018444222314
+          ],
+          "alpha_sum_relative_change": 1.7282246744798613e-09,
+          "relative_residual_m1_m2_momentum_energy": [
+            4.528329352253488e-16,
+            2.138816031648957e-16,
+            3.775662937945992e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.0031448815716430545,
+          "pressure_error_relative_max": 3.103756794120952e-08,
+          "velocity_error_max_m_s": 8.542481369389066e-06,
+          "alpha_range": [
+            0.4060616158033133,
+            0.5939383825050244
+          ],
+          "alpha_sum_relative_change": 1.8150647207448855e-09,
+          "relative_residual_m1_m2_momentum_energy": [
+            0.0,
+            0.0,
+            5.663494406918988e-16,
+            1.6498066668055436e-16
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "requested_CFL": 0.2,
+      "observed_CFL_max": 0.20000000000000004,
+      "steps": 2698,
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 4.3655745685100555e-11,
+          "pressure_error_relative_max": 4.3084871142462923e-16,
+          "velocity_error_max_m_s": 1.3145040611561853e-13,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "alpha_sum_relative_change": 0.0,
+          "relative_residual_m1_m2_momentum_energy": [
+            0.0,
+            0.0,
+            1.8878314689729965e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.002238131652120501,
+          "pressure_error_relative_max": 2.2088642014512714e-08,
+          "velocity_error_max_m_s": 6.797505736955145e-06,
+          "alpha_range": [
+            9.197187179183042e-11,
+            0.9999999999080283
+          ],
+          "alpha_sum_relative_change": 3.575429730062751e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            0.0,
+            2.138816031648957e-16,
+            1.8878314689729965e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.003310183368739672,
+          "pressure_error_relative_max": 3.266896983705573e-08,
+          "velocity_error_max_m_s": 8.589614989062966e-06,
+          "alpha_range": [
+            4.18097221063179e-05,
+            0.9999581902789914
+          ],
+          "alpha_sum_relative_change": 2.5782522783401875e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            1.5094431174178297e-16,
+            4.277632063297914e-16,
+            1.8878314689729965e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.003802920851740055,
+          "pressure_error_relative_max": 3.7531910700617366e-08,
+          "velocity_error_max_m_s": 9.705408608340349e-06,
+          "alpha_range": [
+            0.11148708695759872,
+            0.8885129130461856
+          ],
+          "alpha_sum_relative_change": 5.155493809638756e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            0.0,
+            4.277632063297914e-16,
+            5.663494406918989e-16,
+            3.2996133336110873e-16
+          ]
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.003666619159048423,
+          "pressure_error_relative_max": 3.61867175825159e-08,
+          "velocity_error_max_m_s": 1.032052712801601e-05,
+          "alpha_range": [
+            0.2584999716388021,
+            0.7415000284515384
+          ],
+          "alpha_sum_relative_change": 2.481975514001533e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            1.5094431174178297e-16,
+            4.277632063297914e-16,
+            3.775662937945993e-16,
+            1.6498066668055436e-16
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "requested_CFL": 0.1,
+      "observed_CFL_max": 0.10000000000000002,
+      "steps": 5394,
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 5.820766091346741e-11,
+          "pressure_error_relative_max": 5.744649485661723e-16,
+          "velocity_error_max_m_s": 2.362554596402333e-13,
+          "alpha_range": [
+            5.373052133924369e-21,
+            1.0
+          ],
+          "alpha_sum_relative_change": 0.0,
+          "relative_residual_m1_m2_momentum_energy": [
+            4.528329352253489e-16,
+            2.138816031648957e-16,
+            3.775662937945993e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.0033416931255487725,
+          "pressure_error_relative_max": 3.297994695829038e-08,
+          "velocity_error_max_m_s": 8.266037214710309e-06,
+          "alpha_range": [
+            1.2632926941696898e-10,
+            0.9999999998736709
+          ],
+          "alpha_sum_relative_change": 5.992179197278347e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            1.5094431174178297e-16,
+            0.0,
+            3.775662937945993e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.0037335467350203544,
+          "pressure_error_relative_max": 3.684724140163192e-08,
+          "velocity_error_max_m_s": 1.0105849417740842e-05,
+          "alpha_range": [
+            4.4108533215155716e-05,
+            0.999955891468945
+          ],
+          "alpha_sum_relative_change": 7.825125436511371e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            0.0,
+            2.138816031648957e-16,
+            3.775662937945993e-16,
+            1.6498066668055436e-16
+          ]
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.0041435812308918685,
+          "pressure_error_relative_max": 4.0893967242949605e-08,
+          "velocity_error_max_m_s": 1.0364028289799876e-05,
+          "alpha_range": [
+            0.11207598776290645,
+            0.8879240121707777
+          ],
+          "alpha_sum_relative_change": 1.4485195265478977e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            3.0188862348356594e-16,
+            4.277632063297914e-16,
+            9.439157344864982e-16,
+            0.0
+          ]
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.004077027086168528,
+          "pressure_error_relative_max": 4.0237128903711104e-08,
+          "velocity_error_max_m_s": 1.1509787306351882e-05,
+          "alpha_range": [
+            0.25931739622888866,
+            0.7406826031990502
+          ],
+          "alpha_sum_relative_change": 3.186015007372589e-10,
+          "relative_residual_m1_m2_momentum_energy": [
+            7.547215587089148e-16,
+            1.4971712221542699e-15,
+            9.439157344864982e-16,
+            1.6498066668055436e-16
+          ]
+        }
+      ]
+    }
+  ],
+  "paired_CFL_comparison": [
+    {
+      "N": 10,
+      "translation_distance_m": 0.003,
+      "pressure_error_pa_CFL_02": 2.9103830456733704e-11,
+      "pressure_error_pa_CFL_01": 1.4551915228366852e-11,
+      "velocity_error_m_s_CFL_02": 4.973799150320701e-14,
+      "velocity_error_m_s_CFL_01": 4.618527782440651e-14,
+      "alpha_drift_CFL_02": 0.0,
+      "alpha_drift_CFL_01": 1.7763568394002506e-16,
+      "residual_CFL_02": [
+        1.5094431174178294e-16,
+        0.0,
+        0.0,
+        3.2996133336110873e-16
+      ],
+      "residual_CFL_01": [
+        3.018886234835659e-16,
+        0.0,
+        0.0,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 10,
+      "translation_distance_m": 0.025,
+      "pressure_error_pa_CFL_02": 3.591412678360939e-08,
+      "pressure_error_pa_CFL_01": 1.5353725757449865e-07,
+      "velocity_error_m_s_CFL_02": 1.0911982428751799e-10,
+      "velocity_error_m_s_CFL_01": 4.664872932380604e-10,
+      "alpha_drift_CFL_02": 1.3145040611561854e-14,
+      "alpha_drift_CFL_01": 9.414691248821327e-14,
+      "residual_CFL_02": [
+        1.5094431174178294e-16,
+        2.138816031648957e-16,
+        0.0,
+        1.6498066668055436e-16
+      ],
+      "residual_CFL_01": [
+        3.018886234835659e-16,
+        0.0,
+        3.775662937945992e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 10,
+      "translation_distance_m": 0.1,
+      "pressure_error_pa_CFL_02": 0.003418685810174793,
+      "pressure_error_pa_CFL_01": 0.0034246039140271023,
+      "velocity_error_m_s_CFL_02": 8.653744679065767e-06,
+      "velocity_error_m_s_CFL_01": 8.411352592219146e-06,
+      "alpha_drift_CFL_02": 9.479633078512962e-10,
+      "alpha_drift_CFL_01": 1.6406987768391446e-09,
+      "residual_CFL_02": [
+        7.547215587089147e-16,
+        2.138816031648957e-16,
+        1.887831468972996e-16,
+        0.0
+      ],
+      "residual_CFL_01": [
+        3.018886234835659e-16,
+        0.0,
+        1.887831468972996e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 10,
+      "translation_distance_m": 0.5,
+      "pressure_error_pa_CFL_02": 0.0031769726338097826,
+      "pressure_error_pa_CFL_01": 0.00302629781072028,
+      "velocity_error_m_s_CFL_02": 8.303575667056862e-06,
+      "velocity_error_m_s_CFL_01": 7.881967999168182e-06,
+      "alpha_drift_CFL_02": 1.5182282098180622e-09,
+      "alpha_drift_CFL_01": 1.7282246744798613e-09,
+      "residual_CFL_02": [
+        7.547215587089147e-16,
+        4.277632063297914e-16,
+        1.887831468972996e-16,
+        0.0
+      ],
+      "residual_CFL_01": [
+        4.528329352253488e-16,
+        2.138816031648957e-16,
+        3.775662937945992e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 10,
+      "translation_distance_m": 1.0,
+      "pressure_error_pa_CFL_02": 0.003330622028443031,
+      "pressure_error_pa_CFL_01": 0.0031448815716430545,
+      "velocity_error_m_s_CFL_02": 9.050598761106698e-06,
+      "velocity_error_m_s_CFL_01": 8.542481369389066e-06,
+      "alpha_drift_CFL_02": 1.4614105481314255e-09,
+      "alpha_drift_CFL_01": 1.8150647207448855e-09,
+      "residual_CFL_02": [
+        3.018886234835659e-16,
+        2.138816031648957e-16,
+        7.551325875891984e-16,
+        1.6498066668055436e-16
+      ],
+      "residual_CFL_01": [
+        0.0,
+        0.0,
+        5.663494406918988e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 20,
+      "translation_distance_m": 0.003,
+      "pressure_error_pa_CFL_02": 4.3655745685100555e-11,
+      "pressure_error_pa_CFL_01": 5.820766091346741e-11,
+      "velocity_error_m_s_CFL_02": 1.3145040611561853e-13,
+      "velocity_error_m_s_CFL_01": 2.362554596402333e-13,
+      "alpha_drift_CFL_02": 0.0,
+      "alpha_drift_CFL_01": 0.0,
+      "residual_CFL_02": [
+        0.0,
+        0.0,
+        1.8878314689729965e-16,
+        1.6498066668055436e-16
+      ],
+      "residual_CFL_01": [
+        4.528329352253489e-16,
+        2.138816031648957e-16,
+        3.775662937945993e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 20,
+      "translation_distance_m": 0.025,
+      "pressure_error_pa_CFL_02": 0.002238131652120501,
+      "pressure_error_pa_CFL_01": 0.0033416931255487725,
+      "velocity_error_m_s_CFL_02": 6.797505736955145e-06,
+      "velocity_error_m_s_CFL_01": 8.266037214710309e-06,
+      "alpha_drift_CFL_02": 3.575429730062751e-10,
+      "alpha_drift_CFL_01": 5.992179197278347e-10,
+      "residual_CFL_02": [
+        0.0,
+        2.138816031648957e-16,
+        1.8878314689729965e-16,
+        1.6498066668055436e-16
+      ],
+      "residual_CFL_01": [
+        1.5094431174178297e-16,
+        0.0,
+        3.775662937945993e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 20,
+      "translation_distance_m": 0.1,
+      "pressure_error_pa_CFL_02": 0.003310183368739672,
+      "pressure_error_pa_CFL_01": 0.0037335467350203544,
+      "velocity_error_m_s_CFL_02": 8.589614989062966e-06,
+      "velocity_error_m_s_CFL_01": 1.0105849417740842e-05,
+      "alpha_drift_CFL_02": 2.5782522783401875e-10,
+      "alpha_drift_CFL_01": 7.825125436511371e-10,
+      "residual_CFL_02": [
+        1.5094431174178297e-16,
+        4.277632063297914e-16,
+        1.8878314689729965e-16,
+        1.6498066668055436e-16
+      ],
+      "residual_CFL_01": [
+        0.0,
+        2.138816031648957e-16,
+        3.775662937945993e-16,
+        1.6498066668055436e-16
+      ]
+    },
+    {
+      "N": 20,
+      "translation_distance_m": 0.5,
+      "pressure_error_pa_CFL_02": 0.003802920851740055,
+      "pressure_error_pa_CFL_01": 0.0041435812308918685,
+      "velocity_error_m_s_CFL_02": 9.705408608340349e-06,
+      "velocity_error_m_s_CFL_01": 1.0364028289799876e-05,
+      "alpha_drift_CFL_02": 5.155493809638756e-10,
+      "alpha_drift_CFL_01": 1.4485195265478977e-10,
+      "residual_CFL_02": [
+        0.0,
+        4.277632063297914e-16,
+        5.663494406918989e-16,
+        3.2996133336110873e-16
+      ],
+      "residual_CFL_01": [
+        3.0188862348356594e-16,
+        4.277632063297914e-16,
+        9.439157344864982e-16,
+        0.0
+      ]
+    },
+    {
+      "N": 20,
+      "translation_distance_m": 1.0,
+      "pressure_error_pa_CFL_02": 0.003666619159048423,
+      "pressure_error_pa_CFL_01": 0.004077027086168528,
+      "velocity_error_m_s_CFL_02": 1.032052712801601e-05,
+      "velocity_error_m_s_CFL_01": 1.1509787306351882e-05,
+      "alpha_drift_CFL_02": 2.481975514001533e-10,
+      "alpha_drift_CFL_01": 3.186015007372589e-10,
+      "residual_CFL_02": [
+        1.5094431174178297e-16,
+        4.277632063297914e-16,
+        3.775662937945993e-16,
+        1.6498066668055436e-16
+      ],
+      "residual_CFL_01": [
+        7.547215587089148e-16,
+        1.4971712221542699e-15,
+        9.439157344864982e-16,
+        1.6498066668055436e-16
+      ]
+    }
+  ],
+  "interpretation": [
+    "CFL sensitivity distinguishes this formulation's time-discretisation behaviour only.",
+    "Finite and conservative outputs do not establish field release, miscibility, buoyancy, source handoff, or receptor validity."
+  ]
+}

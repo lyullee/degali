@@ -1,0 +1,120 @@
+{
+  "scope": "LegacyBackend/Thermo receiving-state regression only; no new EOS and no transport, gravity current, entrainment, phase-resolved NH3-water physics, momentum or external validation.",
+  "full_recorded_temperature_envelope_regression": {
+    "nodes": 5165,
+    "supported": 5165,
+    "unsupported": 0,
+    "temperature_error_max_abs_k": 1.9326762412674725e-11,
+    "density_error_max_abs_kg_m3": 8.504308368628699e-14,
+    "legacy_heat_residual_max_abs_j": 3.6452547647058964e-08,
+    "failure_examples": [],
+    "bracket_k": [
+      204.2260971702256,
+      291.03541685360557
+    ]
+  },
+  "narrow_default_gas_to_ambient_bracket_failure_preserved": {
+    "nodes": 5165,
+    "supported": 2662,
+    "unsupported": 2503,
+    "temperature_error_max_abs_k": 2.5579538487363607e-11,
+    "density_error_max_abs_kg_m3": 1.1590728377086634e-13,
+    "legacy_heat_residual_max_abs_j": 4.9752998165786266e-08,
+    "failure_examples": [
+      {
+        "index": 0,
+        "status": "UNSUPPORTED_LEGACY_TEMPERATURE_RANGE",
+        "reason": "reference enthalpy is outside declared bracket",
+        "lower_k": 239.82,
+        "upper_k": 290.03541685360557,
+        "target_h_j_kg": -109859.77392243342,
+        "residual_lower_j_kg": 38829.96378362428,
+        "residual_upper_j_kg": 109859.77392243342
+      },
+      {
+        "index": 1,
+        "status": "UNSUPPORTED_LEGACY_TEMPERATURE_RANGE",
+        "reason": "reference enthalpy is outside declared bracket",
+        "lower_k": 239.82,
+        "upper_k": 290.03541685360557,
+        "target_h_j_kg": -109859.77392243342,
+        "residual_lower_j_kg": 38829.96378362428,
+        "residual_upper_j_kg": 109859.77392243342
+      },
+      {
+        "index": 2,
+        "status": "UNSUPPORTED_LEGACY_TEMPERATURE_RANGE",
+        "reason": "reference enthalpy is outside declared bracket",
+        "lower_k": 239.82,
+        "upper_k": 290.03541685360557,
+        "target_h_j_kg": -89931.00560216827,
+        "residual_lower_j_kg": 18003.067097738138,
+        "residual_upper_j_kg": 89931.00560216827
+      },
+      {
+        "index": 3,
+        "status": "UNSUPPORTED_LEGACY_TEMPERATURE_RANGE",
+        "reason": "reference enthalpy is outside declared bracket",
+        "lower_k": 239.82,
+        "upper_k": 290.03541685360557,
+        "target_h_j_kg": -89933.78682756926,
+        "residual_lower_j_kg": 18000.505502389613,
+        "residual_upper_j_kg": 89933.78682756926
+      },
+      {
+        "index": 4,
+        "status": "UNSUPPORTED_LEGACY_TEMPERATURE_RANGE",
+        "reason": "reference enthalpy is outside declared bracket",
+        "lower_k": 239.82,
+        "upper_k": 290.03541685360557,
+        "target_h_j_kg": -89936.66926201999,
+        "residual_lower_j_kg": 17993.473781567096,
+        "residual_upper_j_kg": 89936.66926201999
+      }
+    ],
+    "bracket_k": [
+      239.82,
+      290.03541685360557
+    ]
+  },
+  "source_plus_ambient_mixing": {
+    "source_inventory": {
+      "nh3_kg": 1.0107127462744432,
+      "dry_air_kg": 9.068953580207797,
+      "water_kg": 0.05724033250871856,
+      "legacy_reference_heat_j": -911622.2095383726
+    },
+    "ambient_inventory": {
+      "nh3_kg": 0.0,
+      "dry_air_kg": 10.073327042633919,
+      "water_kg": 0.06357961635704176,
+      "legacy_reference_heat_j": 0.0
+    },
+    "mixed_inventory": {
+      "nh3_kg": 1.0107127462744432,
+      "dry_air_kg": 19.142280622841717,
+      "water_kg": 0.12081994886576032,
+      "legacy_reference_heat_j": -911622.2095383726
+    },
+    "result": {
+      "wc": 0.04985311497260302,
+      "wa": 0.944187475863922,
+      "temperature_k": 260.01720183323397,
+      "density_kg_m3": 1.3162898206775093,
+      "mixture_enthalpy_j_kg": -44965.50280108412,
+      "legacy_heat_residual_j": -6.984919309616089e-10,
+      "status": "SUPPORTED_LEGACY_STATE"
+    },
+    "component_mass_residual_kg": 1.7763568394002505e-15,
+    "reference_heat_residual_j": 0.0
+  },
+  "qualifications": [
+    "Full bracket derives from stored warm098 node temperatures and is only a reconstruction envelope.",
+    "A receiving state is not an approved NH3-water absorption/phase model.",
+    "No gravity-current or entrainment integration has been coupled."
+  ],
+  "hashes": {
+    "legacy_receiving_state.py": "4075dfb34d0a8be9d460b99d20172d73b4b0c52fdd61a73886580d492aa474ff",
+    "run_warm098_regression.py": "0c5d925979c1ca776c0091c3476cd6e45ed40a7d21a346486fe062accabdec41"
+  }
+}

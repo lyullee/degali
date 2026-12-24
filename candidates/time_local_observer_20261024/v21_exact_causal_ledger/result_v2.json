@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETED_EXACT_CAUSAL_LEDGER",
+  "semantics": {
+    "rate": "NH3 kg/s",
+    "wc": "NH3 mass fraction",
+    "enthalpy": "legacy-reference J/kg mixture; not EOS enthalpy",
+    "receiving_EOS_ready": false
+  },
+  "stop_s": 180.09375,
+  "state_a": {
+    "nh3_kg": 327.89504335788706,
+    "mixture_kg": 3220.0957980917583,
+    "carrier_kg": 2892.2007547338712,
+    "legacy_reference_energy_J": -290010321.70910597
+  },
+  "state_future_changed_after_stop": {
+    "nh3_kg": 327.89504335788706,
+    "mixture_kg": 3220.0957980917583,
+    "carrier_kg": 2892.2007547338712,
+    "legacy_reference_energy_J": -290010321.70910597
+  },
+  "bitwise_same_past": true,
+  "validation": {
+    "gauss_order": 32,
+    "boundary_inserted": true,
+    "source_hash": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0",
+    "contract_hash": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b"
+  },
+  "unimplemented": [
+    "transport",
+    "dense-gas momentum",
+    "entrainment",
+    "EOS energy/density",
+    "phase/absorption",
+    "receptor C(t)"
+  ]
+}

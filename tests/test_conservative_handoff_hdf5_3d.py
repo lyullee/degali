@@ -100,6 +100,34 @@ def test_hdf5_writer_flushes_resumes_and_loads_conservative_history(tmp_path):
     assert remapped.advective_species_mass_flux_kg_m2_s.shape == (3, 1, 2)
 
 
+def test_hdf5_writer_persists_face_material_state_and_requires_each_frame(tmp_path):
+    import h5py
+    from dataclasses import replace
+
+    path = tmp_path / "material-state.h5"
+    state = {
+        "mixture_density_kg_m3": np.full((2, 3), 1.4),
+        "species_mass_fraction": np.full((2, 3), 0.2),
+        "temperature_k": np.full((2, 3), 280.0),
+        "normal_velocity_m_s": np.full((2, 3), 2.0),
+        "lateral_velocity_m_s": np.full((2, 3), 0.3),
+        "vertical_velocity_m_s": np.full((2, 3), -0.1),
+        "fluid_face_fraction": np.ones((2, 3)),
+    }
+    with ConservativeHandoffHdf5Writer3D(
+        path, source_z_edges_m=np.asarray((0.0, 1.0, 2.0)),
+        source_y_edges_m=np.asarray((-1.5, -0.5, 0.5, 1.5)),
+        source_id="material-state-test",
+    ) as writer:
+        writer(replace(_frame(0.0), material_state=state))
+        writer(replace(_frame(1.0), material_state=state))
+        with pytest.raises(ValueError, match="material-state packet presence"):
+            writer(_frame(2.0))
+    with h5py.File(path, "r") as handle:
+        assert handle.attrs["material_state_schema"] == "degali.handoff-material-state-plane.v1"
+        assert handle["material_state/temperature_k"][1] == pytest.approx(state["temperature_k"])
+
+
 def test_reader_keeps_legacy_v1_histories_readable_as_legacy_state(tmp_path):
     import h5py
     import json

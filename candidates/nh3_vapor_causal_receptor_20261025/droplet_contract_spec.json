@@ -1,0 +1,32 @@
+{
+  "schema": "NH3_DRY_AIR_DROPLET_CONTRACT_V1",
+  "ambient": {
+    "temperature_K": 300.0,
+    "pressure_Pa": 1000000.0,
+    "density_kg_m3": 10.0,
+    "thermal_conductivity_W_m_K": 0.03,
+    "nh3_diffusivity_m2_s": 1e-05,
+    "dynamic_viscosity_Pa_s": 1.8e-05,
+    "cp_J_kg_K": 1000.0,
+    "relative_humidity": 0.0,
+    "nh3_mass_fraction": 0.0,
+    "relative_velocity_m_s": 0.0
+  },
+  "liquid": {
+    "density_kg_m3": 600.0,
+    "cp_J_kg_K": 4700.0,
+    "latent_heat_J_kg": 1370000.0,
+    "temperature_K": 220.0,
+    "reference_temperature_K": 200.0,
+    "surface_vapour_pressure_Pa": 200000.0,
+    "minimum_temperature_K": 180.0
+  },
+  "initial_diameter_m": 0.001,
+  "pass_criteria": {
+    "energy_residual_abs_J_max": 1e-11,
+    "bin_mass_residual_abs_kg_max": 1e-15,
+    "d2_slope_nonuniformity_max": 0.02,
+    "refinement_final_diameter_relative_delta_max": 0.01
+  },
+  "scope": "RH=0 prescribed dry air; supplied p_sat and properties; isolated droplets or explicit noninteracting bins"
+}

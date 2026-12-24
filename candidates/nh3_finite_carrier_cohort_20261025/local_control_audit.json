@@ -1,0 +1,191 @@
+{
+  "candidate": "finite dry-air NH3 droplet cohort",
+  "controls": {
+    "bulk_saturation_gate": {
+      "input": {
+        "diameter_m": 0.0005,
+        "dry_air_mass_kg": 1e-09,
+        "gas_temperature_K": 300.0,
+        "initial_vapour_nh3_mass_kg": 1e-06,
+        "liquid_temperature_K": 220.0,
+        "maximum_dt_s": 0.0005,
+        "pressure_Pa": 101325.0,
+        "until_s": 0.02
+      },
+      "reason": "WITHHELD_BULK_SATURATION_OR_CONDENSATION",
+      "status": "WITHHELD_AT_INITIALIZATION"
+    },
+    "carrier_inventory": [
+      {
+        "dry_air_mass_change_kg": 0.0,
+        "enthalpy_residual_J": -7.674320068318252e-10,
+        "final": {
+          "dry_air_mass_kg": 1e-06,
+          "gas_temperature_K": 299.82810649089515,
+          "liquid_mass_kg": 4.5822689773584334e-08,
+          "liquid_temperature_K": 218.07202806116987,
+          "time_s": 0.02,
+          "vapour_nh3_mass_kg": 3.5131442393022713e-10
+        },
+        "input": {
+          "diameter_m": 0.0005,
+          "dry_air_mass_kg": 1e-06,
+          "gas_temperature_K": 300.0,
+          "initial_vapour_nh3_mass_kg": 0.0,
+          "liquid_temperature_K": 220.0,
+          "maximum_dt_s": 0.0005,
+          "pressure_Pa": 101325.0,
+          "until_s": 0.02
+        },
+        "n_steps": 40,
+        "physical_validation": false,
+        "reason": null,
+        "recipient_qualified": false,
+        "status": "COMPLETED_FINITE_CARRIER_SCREEN_NOT_RECIPIENT_VALIDATED"
+      },
+      {
+        "dry_air_mass_change_kg": 0.0,
+        "enthalpy_residual_J": 4.5703441031719194e-11,
+        "final": {
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 299.9655734747648,
+          "liquid_mass_kg": 4.582248005856055e-08,
+          "liquid_temperature_K": 218.07104668537147,
+          "time_s": 0.02,
+          "vapour_nh3_mass_kg": 3.5152413895401365e-10
+        },
+        "input": {
+          "diameter_m": 0.0005,
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 300.0,
+          "initial_vapour_nh3_mass_kg": 0.0,
+          "liquid_temperature_K": 220.0,
+          "maximum_dt_s": 0.0005,
+          "pressure_Pa": 101325.0,
+          "until_s": 0.02
+        },
+        "n_steps": 40,
+        "physical_validation": false,
+        "reason": null,
+        "recipient_qualified": false,
+        "status": "COMPLETED_FINITE_CARRIER_SCREEN_NOT_RECIPIENT_VALIDATED"
+      },
+      {
+        "dry_air_mass_change_kg": 0.0,
+        "enthalpy_residual_J": 1.1747403050321736e-10,
+        "final": {
+          "dry_air_mass_kg": 2e-05,
+          "gas_temperature_K": 299.9913911247859,
+          "liquid_mass_kg": 4.582244073949993e-08,
+          "liquid_temperature_K": 218.07086309016825,
+          "time_s": 0.02,
+          "vapour_nh3_mass_kg": 3.515634580146299e-10
+        },
+        "input": {
+          "diameter_m": 0.0005,
+          "dry_air_mass_kg": 2e-05,
+          "gas_temperature_K": 300.0,
+          "initial_vapour_nh3_mass_kg": 0.0,
+          "liquid_temperature_K": 220.0,
+          "maximum_dt_s": 0.0005,
+          "pressure_Pa": 101325.0,
+          "until_s": 0.02
+        },
+        "n_steps": 40,
+        "physical_validation": false,
+        "reason": null,
+        "recipient_qualified": false,
+        "status": "COMPLETED_FINITE_CARRIER_SCREEN_NOT_RECIPIENT_VALIDATED"
+      }
+    ],
+    "time_step": [
+      {
+        "dry_air_mass_change_kg": 0.0,
+        "enthalpy_residual_J": 1.4500667333550155e-10,
+        "final": {
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 299.9655241612345,
+          "liquid_mass_kg": 4.582046849982036e-08,
+          "liquid_temperature_K": 218.05621245711882,
+          "time_s": 0.02,
+          "vapour_nh3_mass_kg": 3.535356976942095e-10
+        },
+        "input": {
+          "diameter_m": 0.0005,
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 300.0,
+          "initial_vapour_nh3_mass_kg": 0.0,
+          "liquid_temperature_K": 220.0,
+          "maximum_dt_s": 0.002,
+          "pressure_Pa": 101325.0,
+          "until_s": 0.02
+        },
+        "n_steps": 10,
+        "physical_validation": false,
+        "reason": null,
+        "recipient_qualified": false,
+        "status": "COMPLETED_FINITE_CARRIER_SCREEN_NOT_RECIPIENT_VALIDATED"
+      },
+      {
+        "dry_air_mass_change_kg": 0.0,
+        "enthalpy_residual_J": -2.0507151532456191e-10,
+        "final": {
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 299.96555719990283,
+          "liquid_mass_kg": 4.582181484034429e-08,
+          "liquid_temperature_K": 218.0661417876227,
+          "time_s": 0.02,
+          "vapour_nh3_mass_kg": 3.5218935717027137e-10
+        },
+        "input": {
+          "diameter_m": 0.0005,
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 300.0,
+          "initial_vapour_nh3_mass_kg": 0.0,
+          "liquid_temperature_K": 220.0,
+          "maximum_dt_s": 0.001,
+          "pressure_Pa": 101325.0,
+          "until_s": 0.02
+        },
+        "n_steps": 20,
+        "physical_validation": false,
+        "reason": null,
+        "recipient_qualified": false,
+        "status": "COMPLETED_FINITE_CARRIER_SCREEN_NOT_RECIPIENT_VALIDATED"
+      },
+      {
+        "dry_air_mass_change_kg": 0.0,
+        "enthalpy_residual_J": 4.5703441031719194e-11,
+        "final": {
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 299.9655734747648,
+          "liquid_mass_kg": 4.582248005856055e-08,
+          "liquid_temperature_K": 218.07104668537147,
+          "time_s": 0.02,
+          "vapour_nh3_mass_kg": 3.5152413895401365e-10
+        },
+        "input": {
+          "diameter_m": 0.0005,
+          "dry_air_mass_kg": 5e-06,
+          "gas_temperature_K": 300.0,
+          "initial_vapour_nh3_mass_kg": 0.0,
+          "liquid_temperature_K": 220.0,
+          "maximum_dt_s": 0.0005,
+          "pressure_Pa": 101325.0,
+          "until_s": 0.02
+        },
+        "n_steps": 40,
+        "physical_validation": false,
+        "reason": null,
+        "recipient_qualified": false,
+        "status": "COMPLETED_FINITE_CARRIER_SCREEN_NOT_RECIPIENT_VALIDATED"
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "Explicit dry-air inventory is an input; no entrainment or air-mass prediction.",
+    "No water, condensation, flash entry, gas-only PSS recipient handoff, plume, or receptor claim.",
+    "Constant-pressure enthalpy closure; pressure/volume dynamics and mixture EOS/VLE are outside scope."
+  ],
+  "version": "2026-10-25"
+}

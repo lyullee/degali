@@ -6,6 +6,7 @@ import pytest
 from degali.addons.atmospheric_surface_layer_mixing import (
     ATMOSPHERIC_SURFACE_LAYER_MIXING_SCHEMA,
     NeutralSurfaceLayerMixing,
+    StableMoninObukhovSurfaceLayerMixing,
 )
 from degali.addons.binary_mixture_thermodynamics import (
     BinaryIdealGasMixtureClosure,
@@ -58,6 +59,45 @@ def test_neutral_surface_layer_rejects_invalid_evidence_inputs(kwargs):
     values.update(kwargs)
     with pytest.raises(ValueError):
         NeutralSurfaceLayerMixing(**values)
+
+
+def test_stable_surface_layer_matches_reference_wind_and_reduces_mixing():
+    stable = StableMoninObukhovSurfaceLayerMixing(
+        reference_wind_speed_m_s=3.9,
+        reference_height_m=10.0,
+        roughness_length_m=0.005,
+        monin_obukhov_length_m=100.0,
+        source_id="TI021 D/E stability sensitivity",
+    )
+    neutral = NeutralSurfaceLayerMixing(
+        friction_velocity_m_s=0.205,
+        roughness_length_m=0.005,
+        source_id="TI021 neutral reference",
+    )
+    z = np.asarray((0.0, 2.5, 10.0))
+    solid = np.zeros((3, 2, 2), dtype=bool)
+
+    assert stable.mean_speed_m_s(z)[2] == pytest.approx(3.9)
+    assert stable.eddy_viscosity_m2_s(z, solid)[1, 0, 0] < (
+        neutral.eddy_viscosity_m2_s(z, solid)[1, 0, 0]
+    )
+
+
+def test_resolved_solver_accepts_stable_surface_layer_closure():
+    stable = StableMoninObukhovSurfaceLayerMixing(
+        reference_wind_speed_m_s=0.2,
+        reference_height_m=10.0,
+        roughness_length_m=0.005,
+        monin_obukhov_length_m=100.0,
+        source_id="stable solver-coupling witness",
+    )
+    result = solve_resolved_obstacle_flow_3d(replace(
+        _coupled_config(), background_surface_layer_mixing=stable,
+    ))
+    assert result.diagnostics["background_surface_layer_mixing"]["model"] == (
+        "stable_monin_obukhov_surface_layer"
+    )
+    assert result.diagnostics["maximum_relative_mass_residual"] < 1.0e-10
 
 
 def _coupled_config() -> ResolvedObstacleFlow3DConfig:

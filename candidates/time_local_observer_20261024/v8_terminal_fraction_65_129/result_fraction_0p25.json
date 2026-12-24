@@ -1,0 +1,249 @@
+{
+  "status": "COMPLETED_180S_TERMINAL_INTERVAL_FRACTION_PROBE",
+  "scope": {
+    "source_or_native_package_modified": false,
+    "ode_and_relative_error_tolerance_changed": false,
+    "positive_collector_deleted_or_zero_filled": false,
+    "endpoint_contact_and_interval_step_are_runtime_candidate_only": true
+  },
+  "protocol": {
+    "time_s": 180.0,
+    "observer_grids": [
+      65,
+      129
+    ],
+    "arms": [
+      "a",
+      "b"
+    ],
+    "fraction": 0.25,
+    "collector_initial_step": "min(stpo, 0.25*(tdown-tup))",
+    "receptors_m": [
+      100.0,
+      200.0,
+      500.0
+    ]
+  },
+  "runs": {
+    "n65_a": {
+      "observer_failures": [
+        {
+          "index": 64,
+          "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+        }
+      ],
+      "strict_field_valid": false,
+      "receptors": {
+        "100.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "200.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "500.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        }
+      },
+      "collection": {
+        "total_records": 64,
+        "positive_rlen_records": 63,
+        "layer_present_records": 63,
+        "zero_duration_contacts": 1,
+        "terminal_positive_collector": {
+          "t0_s": 177.08052312549367,
+          "tup_s": 177.1367239441219,
+          "tdown_s": 180.0,
+          "rlen_m": 3.4021983808957446,
+          "layer_present": true,
+          "state": [
+            1.6738849166477054,
+            2.670929971285343,
+            0.4531825290390926,
+            2.1997574640261055,
+            -0.2613218305190141
+          ],
+          "audit": {
+            "ihlf": 0,
+            "last_time_s": 180.00000000000003,
+            "expected_end_time_s": 180.0,
+            "state_finite": true,
+            "source_length_positive": true
+          }
+        },
+        "note": "state is a native collector state vector; no independent physical mass/energy closure is claimed"
+      }
+    },
+    "n65_b": {
+      "observer_failures": [
+        {
+          "index": 64,
+          "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+        }
+      ],
+      "strict_field_valid": false,
+      "receptors": {
+        "100.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "200.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "500.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        }
+      },
+      "collection": {
+        "total_records": 64,
+        "positive_rlen_records": 63,
+        "layer_present_records": 63,
+        "zero_duration_contacts": 1,
+        "terminal_positive_collector": {
+          "t0_s": 177.08052312549367,
+          "tup_s": 177.1367239441219,
+          "tdown_s": 180.0,
+          "rlen_m": 3.4021983808957446,
+          "layer_present": true,
+          "state": [
+            1.6738849166477054,
+            2.670929971285343,
+            0.4531825290390926,
+            2.1997574640261055,
+            -0.2613218305190141
+          ],
+          "audit": {
+            "ihlf": 0,
+            "last_time_s": 180.00000000000003,
+            "expected_end_time_s": 180.0,
+            "state_finite": true,
+            "source_length_positive": true
+          }
+        },
+        "note": "state is a native collector state vector; no independent physical mass/energy closure is claimed"
+      }
+    },
+    "n129_a": {
+      "observer_failures": [
+        {
+          "index": 128,
+          "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+        }
+      ],
+      "strict_field_valid": false,
+      "receptors": {
+        "100.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "200.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "500.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        }
+      },
+      "collection": {
+        "total_records": 128,
+        "positive_rlen_records": 127,
+        "layer_present_records": 127,
+        "zero_duration_contacts": 1,
+        "terminal_positive_collector": {
+          "t0_s": 177.08052312549367,
+          "tup_s": 177.1367239441219,
+          "tdown_s": 180.0,
+          "rlen_m": 3.4021983808957446,
+          "layer_present": true,
+          "state": [
+            1.6738849166477054,
+            2.670929971285343,
+            0.4531825290390926,
+            2.1997574640261055,
+            -0.2613218305190141
+          ],
+          "audit": {
+            "ihlf": 0,
+            "last_time_s": 180.00000000000003,
+            "expected_end_time_s": 180.0,
+            "state_finite": true,
+            "source_length_positive": true
+          }
+        },
+        "note": "state is a native collector state vector; no independent physical mass/energy closure is claimed"
+      }
+    },
+    "n129_b": {
+      "observer_failures": [
+        {
+          "index": 128,
+          "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+        }
+      ],
+      "strict_field_valid": false,
+      "receptors": {
+        "100.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "200.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        },
+        "500.0": {
+          "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+          "concentration_mole_fraction": null,
+          "support_m": null
+        }
+      },
+      "collection": {
+        "total_records": 128,
+        "positive_rlen_records": 127,
+        "layer_present_records": 127,
+        "zero_duration_contacts": 1,
+        "terminal_positive_collector": {
+          "t0_s": 177.08052312549367,
+          "tup_s": 177.1367239441219,
+          "tdown_s": 180.0,
+          "rlen_m": 3.4021983808957446,
+          "layer_present": true,
+          "state": [
+            1.6738849166477054,
+            2.670929971285343,
+            0.4531825290390926,
+            2.1997574640261055,
+            -0.2613218305190141
+          ],
+          "audit": {
+            "ihlf": 0,
+            "last_time_s": 180.00000000000003,
+            "expected_end_time_s": 180.0,
+            "state_finite": true,
+            "source_length_positive": true
+          }
+        },
+        "note": "state is a native collector state vector; no independent physical mass/energy closure is claimed"
+      }
+    }
+  },
+  "hashes": {
+    "candidate": "8f1116be702ee4316aa194793416d3327bd214bf9756fac748748a27f9576854",
+    "v5_source": "530e62fd3f3ec53a11dc7f8b51d222097cf31b97037abe3d393180bd2ef4fcfe"
+  }
+}

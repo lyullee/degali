@@ -55,6 +55,16 @@ from degali.addons.site_geometry import CircularArcWall
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "degali.thorney-ti021-handoff-streaming-preflight.v1"
 
+# Trial 021 reports -6.1 degrees in the site convention: positive is to the
+# observer's right while looking downwind.  The resolved solver uses
+# q=-site_x as its positive transverse coordinate, so the same physical wind
+# is +6.1 degrees in solver (x, q) coordinates.  Keeping both explicit avoids
+# mirroring the plume by applying the report value directly to the solver.
+TI021_REPORT_WIND_HEADING_RELATIVE_TO_ARRAY_DEG = -6.1
+TI021_SOLVER_WIND_HEADING_RELATIVE_DEG = (
+    -TI021_REPORT_WIND_HEADING_RELATIVE_TO_ARRAY_DEG
+)
+
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -90,7 +100,7 @@ def build_configuration(
     finite_source_momentum_velocity_m_s: tuple[float, float, float] = (0.0, 0.0, 0.0),
     finite_source_total_mass_to_species_mass_ratio: float = 1.0,
     wind_speed_m_s: float = 3.9,
-    wind_heading_relative_deg: float = 6.1,
+    wind_heading_relative_deg: float = TI021_SOLVER_WIND_HEADING_RELATIVE_DEG,
     receptor_vertical_sampling: str = "cell_center",
     finite_source_release_shape: str = "constant",
     finite_source_sigma_xyz_m: tuple[float, float, float] | None = None,

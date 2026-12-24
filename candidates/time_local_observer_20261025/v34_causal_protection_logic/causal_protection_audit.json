@@ -1,0 +1,28 @@
+{
+  "candidate": "v34_causal_protection_logic",
+  "disclosure": {
+    "transport": "caller-owned native C(t); no Gaussian/toy transport replacement",
+    "NH3_field_validation": false
+  },
+  "prefix": {
+    "past_C_identical": true,
+    "past_indicated_identical": true,
+    "past_command_identical": true
+  },
+  "events": {
+    "command_time_s": 8.0,
+    "closure_complete_time_s": 12.0,
+    "residual_factor": 0.1,
+    "post_closure_residual_rate": 0.0
+  },
+  "time_refinement": {
+    "dt1_command": 8.0,
+    "dt0p5_command": 8.5,
+    "difference_s": 0.5
+  },
+  "edge_cases": {
+    "no_release_command": null,
+    "no_detection_command": null,
+    "residual_after_closure": 0.0
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "candidate": "v26_kapila_alpha_split",
+  "contract_sha256": "54405a9ed8fbe9d3ff6025b87be38be917cd87e1a85318d7e8ad2e7fa46df15b",
+  "disclosure": {
+    "physical_validation": false,
+    "field_release_or_receptor_validation": false,
+    "NH3_property_package": false,
+    "qualification": false,
+    "corrections_or_clipping": "none; invalid states are withheld"
+  },
+  "contact_cases": [
+    {
+      "N": 40,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 2.8723247428308615e-16,
+      "conservation_relative": [
+        6.037772469671321e-16,
+        2.138816031648956e-16,
+        3.1554436208840472e-30,
+        0.0
+      ],
+      "alpha_min": 2.281795233425974e-07,
+      "alpha_max": 0.9999999189860974,
+      "steps": 16,
+      "cfl_max": 0.20000000000000004,
+      "passed_contact_gate": true
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 0.0010969283746086913,
+      "conservation_relative": [
+        4.52832935225349e-16,
+        4.277632063297912e-16,
+        1.8878314689729968e-16,
+        1.6498066668055436e-16
+      ],
+      "alpha_min": 3.7121718338582553e-07,
+      "alpha_max": 0.9999998607346415,
+      "steps": 17,
+      "cfl_max": 0.20000000000000004,
+      "passed_contact_gate": false
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 2.8723247428308615e-16,
+      "conservation_relative": [
+        7.547215587089151e-16,
+        1.7110528253191657e-16,
+        0.0,
+        5.271806199364051e-16
+      ],
+      "alpha_min": 5.789031969794721e-08,
+      "alpha_max": 0.9999999511707608,
+      "steps": 15,
+      "cfl_max": 0.20000000000000004,
+      "passed_contact_gate": true
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 0.0011518689295126317,
+      "conservation_relative": [
+        3.0188862348356604e-16,
+        1.7110528253191657e-16,
+        5.132599612759246e-16,
+        2.639626391623157e-16
+      ],
+      "alpha_min": 1.0059428548607685e-07,
+      "alpha_max": 0.9999999145154997,
+      "steps": 15,
+      "cfl_max": 0.20000000000000004,
+      "passed_contact_gate": false
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 0.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "MASS_WITHOUT_PHASE_VOLUME",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 15.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "PHASE_VOLUME_MASS_MISMATCH",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 0.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "MASS_WITHOUT_PHASE_VOLUME",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 15.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "PHASE_VOLUME_MASS_MISMATCH",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 0.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "MASS_WITHOUT_PHASE_VOLUME",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 15.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "PHASE_VOLUME_MASS_MISMATCH",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 0.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "MASS_WITHOUT_PHASE_VOLUME",
+      "passed_contact_gate": false
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 15.0,
+      "status": "WITHHELD_ValueError",
+      "detail": "PHASE_VOLUME_MASS_MISMATCH",
+      "passed_contact_gate": false
+    }
+  ],
+  "contact_gate_all_passed": false,
+  "pure_material_acoustic_cases": [
+    {
+      "N": 80,
+      "alpha_initial": 1.0,
+      "status": "FINITE",
+      "alpha_deviation_max": 0.0,
+      "pressure_range_pa": [
+        100840.55007554185,
+        101809.45097020376
+      ],
+      "conservation_relative": [
+        1.509443117417829e-16,
+        0.0,
+        2.220446049250313e-16,
+        3.0913395044717146e-16
+      ],
+      "steps": 14,
+      "cfl_max": 0.20000000000000004,
+      "passed_pure_alpha_invariance": true
+    },
+    {
+      "N": 160,
+      "alpha_initial": 1.0,
+      "status": "FINITE",
+      "alpha_deviation_max": 0.0,
+      "pressure_range_pa": [
+        100838.61142331263,
+        101811.38982884039
+      ],
+      "conservation_relative": [
+        6.037772469671318e-16,
+        0.0,
+        6.661338147750939e-16,
+        0.0
+      ],
+      "steps": 28,
+      "cfl_max": 0.20000000000000004,
+      "passed_pure_alpha_invariance": true
+    },
+    {
+      "N": 320,
+      "alpha_initial": 1.0,
+      "status": "FINITE",
+      "alpha_deviation_max": 0.0,
+      "pressure_range_pa": [
+        100837.7074615539,
+        101812.29388830415
+      ],
+      "conservation_relative": [
+        6.037772469671318e-16,
+        0.0,
+        2.4980018054066022e-15,
+        3.0913395044717156e-16
+      ],
+      "steps": 56,
+      "cfl_max": 0.20000000000000004,
+      "passed_pure_alpha_invariance": true
+    }
+  ],
+  "pure_material_alpha_invariance_all_passed": true,
+  "mixed_acoustic_cases": [
+    {
+      "N": 80,
+      "alpha_initial": 0.5,
+      "status": "FINITE",
+      "alpha_deviation_max": 2.673663105023927e-06,
+      "pressure_range_pa": [
+        100842.90792277805,
+        101807.0936001236
+      ],
+      "conservation_relative": [
+        1.509443117417829e-16,
+        0.0,
+        1.1102230246251565e-15,
+        4.580566157143767e-16
+      ],
+      "steps": 16,
+      "cfl_max": 0.20000000000000004,
+      "passed_pure_alpha_invariance": false
+    },
+    {
+      "N": 160,
+      "alpha_initial": 0.5,
+      "status": "FINITE",
+      "alpha_deviation_max": 2.405998795196318e-06,
+      "pressure_range_pa": [
+        100840.83005691407,
+        101809.17173818623
+      ],
+      "conservation_relative": [
+        1.5094431174178294e-16,
+        0.0,
+        2.220446049250313e-16,
+        6.870849235715644e-16
+      ],
+      "steps": 31,
+      "cfl_max": 0.20000000000000004,
+      "passed_pure_alpha_invariance": false
+    },
+    {
+      "N": 320,
+      "alpha_initial": 0.5,
+      "status": "FINITE",
+      "alpha_deviation_max": 2.2706133732119937e-06,
+      "pressure_range_pa": [
+        100839.85534589057,
+        101810.14658034747
+      ],
+      "conservation_relative": [
+        9.056658704506977e-16,
+        5.988684888617079e-16,
+        2.0539125955565396e-15,
+        1.0306273853573467e-15
+      ],
+      "steps": 61,
+      "cfl_max": 0.20000000000000004,
+      "passed_pure_alpha_invariance": false
+    }
+  ],
+  "pressure_difference_cases": [
+    {
+      "N": 80,
+      "status": "FINITE_NUMERICAL_STRESS_TEST_NOT_VALIDATION",
+      "pressure_range_pa": [
+        100325.0,
+        102325.0
+      ],
+      "alpha_range": [
+        0.4999337907805176,
+        0.5000663079577192
+      ],
+      "conservation_relative": [
+        0.0,
+        1.077963279951076e-15,
+        4.440892098500626e-16,
+        1.145141539285942e-16
+      ],
+      "steps": 11,
+      "cfl_max": 0.15
+    },
+    {
+      "N": 160,
+      "status": "FINITE_NUMERICAL_STRESS_TEST_NOT_VALIDATION",
+      "pressure_range_pa": [
+        100325.0,
+        102325.0
+      ],
+      "alpha_range": [
+        0.4999111249891652,
+        0.5000891495264146
+      ],
+      "conservation_relative": [
+        9.056658704506957e-16,
+        1.197736977723414e-16,
+        8.881784197001252e-16,
+        2.4047972325004675e-15
+      ],
+      "steps": 21,
+      "cfl_max": 0.15
+    }
+  ],
+  "interpretation": [
+    "A finite numerical result is not a validation result.",
+    "The contact gate tests prescribed common-pressure contacts, not shocks, dense-gas release, or NH3-air physics.",
+    "Mixed acoustic and pressure-difference tests are retained as stress tests even if they fail or are withheld."
+  ]
+}

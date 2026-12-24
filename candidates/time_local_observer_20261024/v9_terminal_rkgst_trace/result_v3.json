@@ -1,0 +1,447 @@
+{
+  "status": "COMPLETED_READ_ONLY_RKGST_TRACE",
+  "scope": {
+    "ode_changed": false,
+    "tolerance_changed": false,
+    "min_step_changed": false,
+    "positive_collector_deleted": false
+  },
+  "native_result": {
+    "report_time_s": 180.0,
+    "arm": "a",
+    "source_prefix_end_s": 180.0,
+    "source_rows_active": 10,
+    "observer_release_times_s": [
+      -3.303775470773708,
+      19.602167208117386,
+      42.50810988700848,
+      65.41405256589957,
+      88.31999524479068,
+      111.22593792368176,
+      134.13188060257286,
+      157.03782328146394,
+      179.94376596035505
+    ],
+    "native_core": {
+      "source": "run_source / SourceRun / Blanket",
+      "observer": "TransientRun / Observer",
+      "downwind": "Downwind PSS/SSG",
+      "observer_count": 9,
+      "observer_failures": [
+        {
+          "index": 8,
+          "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+        }
+      ],
+      "strict_field_valid": false
+    },
+    "receptors": {
+      "100.0": {
+        "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+        "native_observer_failures": [
+          {
+            "index": 8,
+            "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+          }
+        ],
+        "concentration_mole_fraction": null
+      },
+      "200.0": {
+        "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+        "native_observer_failures": [
+          {
+            "index": 8,
+            "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+          }
+        ],
+        "concentration_mole_fraction": null
+      },
+      "500.0": {
+        "status": "WITHHELD_NATIVE_OBSERVER_FAILURE",
+        "native_observer_failures": [
+          {
+            "index": 8,
+            "failure": "RuntimeError: collector integration incomplete: {'ihlf': 11, 'last_time_s': 180.0, 'expected_end_time_s': 180.0, 'state_finite': True, 'source_length_positive': True}"
+          }
+        ],
+        "concentration_mole_fraction": null
+      }
+    }
+  },
+  "collection": [
+    {
+      "t0_s": -3.303775470773708,
+      "tup_s": 0.0,
+      "tdown_s": 0.0,
+      "rlen_m": 0.0,
+      "layer_present": false,
+      "status": "ZERO_DURATION_ZERO_LENGTH_CONTACT"
+    },
+    {
+      "t0_s": 19.602167208117386,
+      "tup_s": 19.658368026745624,
+      "tdown_s": 22.90590856952438,
+      "rlen_m": 3.999961345030115,
+      "layer_present": true,
+      "state": [
+        1.568763325557394,
+        2.942994607401627,
+        0.4993448669541024,
+        2.4238272824115508,
+        -0.3612168602606229
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 22.90590856952438,
+        "expected_end_time_s": 22.90590856952438,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    },
+    {
+      "t0_s": 42.50810988700848,
+      "tup_s": 42.564310705636714,
+      "tdown_s": 45.81185124841548,
+      "rlen_m": 3.9999613450301217,
+      "layer_present": true,
+      "state": [
+        1.5687633255557842,
+        2.942994607398611,
+        0.4993448669535911,
+        2.4238272824090674,
+        -0.3612168602606241
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 45.81185124841547,
+        "expected_end_time_s": 45.81185124841548,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    },
+    {
+      "t0_s": 65.41405256589957,
+      "tup_s": 65.47025338452781,
+      "tdown_s": 68.71779392730656,
+      "rlen_m": 3.999961345030108,
+      "layer_present": true,
+      "state": [
+        1.5687633255575442,
+        2.942994607401903,
+        0.4993448669541497,
+        2.4238272824117795,
+        -0.36121686026062166
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 68.71779392730653,
+        "expected_end_time_s": 68.71779392730656,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    },
+    {
+      "t0_s": 88.31999524479068,
+      "tup_s": 88.37619606341892,
+      "tdown_s": 91.62373660619767,
+      "rlen_m": 3.999961345030108,
+      "layer_present": true,
+      "state": [
+        1.5687633255575442,
+        2.942994607401903,
+        0.4993448669541497,
+        2.4238272824117795,
+        -0.36121686026062166
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 91.62373660619764,
+        "expected_end_time_s": 91.62373660619767,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    },
+    {
+      "t0_s": 111.22593792368176,
+      "tup_s": 111.28213874231,
+      "tdown_s": 114.52967928508875,
+      "rlen_m": 3.999961345030108,
+      "layer_present": true,
+      "state": [
+        1.5687633255575442,
+        2.942994607401903,
+        0.4993448669541497,
+        2.4238272824117795,
+        -0.36121686026062166
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 114.52967928508872,
+        "expected_end_time_s": 114.52967928508875,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    },
+    {
+      "t0_s": 134.13188060257286,
+      "tup_s": 134.1880814212011,
+      "tdown_s": 137.43562196397986,
+      "rlen_m": 3.999961345030108,
+      "layer_present": true,
+      "state": [
+        1.5687633255642435,
+        2.9429946074144713,
+        0.49934486695628205,
+        2.4238272824221303,
+        -0.36121686026062166
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 137.43562196397986,
+        "expected_end_time_s": 137.43562196397986,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    },
+    {
+      "t0_s": 157.03782328146394,
+      "tup_s": 157.09402410009218,
+      "tdown_s": 160.34156464287094,
+      "rlen_m": 3.999961345030108,
+      "layer_present": true,
+      "state": [
+        1.5687633255642435,
+        2.9429946074144713,
+        0.49934486695628205,
+        2.4238272824221303,
+        -0.36121686026062166
+      ],
+      "audit": {
+        "ihlf": 0,
+        "last_time_s": 160.34156464287094,
+        "expected_end_time_s": 160.34156464287094,
+        "state_finite": true,
+        "source_length_positive": true
+      }
+    }
+  ],
+  "terminal_rkgst_events": [
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 179.99999999999997,
+      "h": 1.6610508353664954e-05,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.0922917439722112,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.09199945191021201,
+        0.09226687508101244,
+        0.09214536614866965,
+        0.0922917439722112
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 179.99999999999994,
+      "h": 8.30525416972705e-06,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.13333333333333333,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.13233945668076125,
+        0.13324843794542945,
+        0.13283453597059783,
+        0.13333333333333333
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 4.152627127496089e-06,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444444,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.04400381631725588,
+        0.04440672116764918,
+        0.044223032828762665,
+        0.04444444444444444
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 2.076313592169754e-06,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.044444444444444446,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.04357183932498376,
+        0.044369061874629724,
+        0.04400381632322764,
+        0.044444444444444446
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 1.0381567676631676e-06,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444444,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.04273283915911009,
+        0.04429393458165685,
+        0.043571839301563414,
+        0.04444444444444444
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 5.190783554098743e-07,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444445,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.041148176660848274,
+        0.044144440656898674,
+        0.04273283906900171,
+        0.04444444444444445
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 2.5953914928322774e-07,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.044444444444444446,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.038307091339616926,
+        0.04384845975199187,
+        0.04114817632665099,
+        0.044444444444444446
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 1.297696030633233e-07,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444444,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.03365909409805698,
+        0.0432682477068375,
+        0.03830709249818095,
+        0.04444444444444444
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 6.488477310995222e-08,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444444,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.0270860952395137,
+        0.042152699702438394,
+        0.0336590905201705,
+        0.04444444444444444
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 3.244241497668554e-08,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444444,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.019478521542917446,
+        0.04008571331300017,
+        0.02708610450726794,
+        0.04444444444444444
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 1.62212359100522e-08,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444445,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.012472389829488579,
+        0.03650557151093279,
+        0.01947854071427272,
+        0.04444444444444445
+      ],
+      "will_fail": false
+    },
+    {
+      "kind": "rejection",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 8.11058953331667e-09,
+      "stpmin": 1.6221199564125932e-08,
+      "delt": 0.04444444444444444,
+      "tolerance": 0.003,
+      "component_errors": [
+        0.007254019985557908,
+        0.0309729929834069,
+        0.012472358388266495,
+        0.04444444444444444
+      ],
+      "will_fail": true
+    },
+    {
+      "kind": "finish",
+      "lower": 179.9999667789833,
+      "upper": 180.0,
+      "x": 180.0,
+      "h": 8.11058953331667e-09,
+      "stpmin": 1.6221199564125932e-08,
+      "code": 11
+    }
+  ],
+  "hashes": {
+    "candidate": "156ae8513faae562f19af0dbc7df9fa285b7dc39a64eec56a9f7a884d932475a",
+    "v8": "8f1116be702ee4316aa194793416d3327bd214bf9756fac748748a27f9576854"
+  }
+}

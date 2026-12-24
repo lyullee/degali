@@ -1,0 +1,286 @@
+{
+  "candidate": "v39_incremental_observer_archive",
+  "status": "PASS",
+  "test": "freeze h1 observer profiles; append only t0 in (h1,h2]; query C(t<=h1) after h2 refresh",
+  "runtime_s": 4.366548499999908,
+  "original_source_unchanged": true,
+  "input_hashes": {
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\design.json": "f2f570f8cec6bec45a93880043deb9f25c39acd91e41387b2e674a2d067ace89",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\case_template.json": "343e1151521b9eecd9549423a29339f5575b3df3077691f0641360a0a3b06960",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak.npz": "fab9aabeba575c5a6a4287772b6d6bab4137e5980e52c78fbd0995dfde2b1e18",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\transport\\rectangle_peak_f2f570f8_63e86cb8_v174.er1": "c8d5035479bf7c853c2f992be9a624bcea83a4e29597fd609c170d8d70d6641b"
+  },
+  "candidate_hashes": {
+    "incremental_native_transport.py": "68375b4fd297ae8530bcd0a79d3350331d33d06328c67e5799a5832defa187c4",
+    "run_incremental_regression.py": "56765edfdb21687c945ac99321620daf1a48183013ef406d65b28e19fd4a0a03"
+  },
+  "first_batch": {
+    "refresh_s": 30.0,
+    "aleph": 1.631401641902669,
+    "rmax_m": 19.856609242244936,
+    "tend_s": 57.84934153242223,
+    "observer_t0_s": [
+      -7.996766003527357,
+      -5.999022465348963,
+      -4.001278927170569,
+      -2.0035353889921748,
+      -0.005791850813780641,
+      1.9919516873646135,
+      3.9896952255430076,
+      5.987438763721402,
+      7.985182301899796,
+      9.98292584007819,
+      11.980669378256584,
+      13.978412916434978,
+      15.976156454613372,
+      17.973899992791765,
+      19.971643530970162,
+      21.969387069148553,
+      23.96713060732695,
+      25.96487414550535,
+      27.96261768368374,
+      29.96036122186213
+    ],
+    "source_end_s": 30.0,
+    "endpoint_policy": "left_hold",
+    "cutoff_rate_kg_s": 7.177666482883053,
+    "terminal_padding_mass_kg": 10.766499724324579
+  },
+  "second_batch": {
+    "refresh_s": 60.0,
+    "aleph": 1.6218309327092961,
+    "rmax_m": 22.222128116166267,
+    "tend_s": 73.19890874490567,
+    "observer_t0_s": [
+      31.532763850692092,
+      34.0419097510914,
+      36.551055651490714,
+      39.060201551890025,
+      41.569347452289335,
+      44.078493352688646,
+      46.58763925308796,
+      49.09678515348727,
+      51.605931053886586,
+      54.1150769542859,
+      56.62422285468521,
+      59.13336875508451
+    ],
+    "source_end_s": 60.0,
+    "endpoint_policy": "left_hold",
+    "cutoff_rate_kg_s": 7.177666482883053,
+    "terminal_padding_mass_kg": 10.766499724324579
+  },
+  "before": [
+    {
+      "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "time_s": 16.0,
+      "distance_m": 30.0,
+      "cc_kg_m3": 0.01897567852062186,
+      "mole_fraction": null,
+      "volume_percent": null,
+      "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+      "support_m": [
+        26.812878509395834,
+        53.80381916245024
+      ],
+      "native_observer_rows": 5,
+      "query_owner": "FROZEN_CHECKPOINT",
+      "owner_refresh_s": 30.0,
+      "archived_observer_recomputed": false
+    },
+    {
+      "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "time_s": 25.0,
+      "distance_m": 30.0,
+      "cc_kg_m3": 0.01687943896372291,
+      "mole_fraction": null,
+      "volume_percent": null,
+      "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+      "support_m": [
+        23.705141194945682,
+        84.09024479229558
+      ],
+      "native_observer_rows": 10,
+      "query_owner": "FROZEN_CHECKPOINT",
+      "owner_refresh_s": 30.0,
+      "archived_observer_recomputed": false
+    },
+    {
+      "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "time_s": 30.0,
+      "distance_m": 30.0,
+      "cc_kg_m3": 0.015611803149131617,
+      "mole_fraction": null,
+      "volume_percent": null,
+      "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+      "support_m": [
+        20.612272944420887,
+        102.31907569926439
+      ],
+      "native_observer_rows": 13,
+      "query_owner": "FROZEN_CHECKPOINT",
+      "owner_refresh_s": 30.0,
+      "archived_observer_recomputed": false
+    }
+  ],
+  "after": [
+    {
+      "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "time_s": 16.0,
+      "distance_m": 30.0,
+      "cc_kg_m3": 0.01897567852062186,
+      "mole_fraction": null,
+      "volume_percent": null,
+      "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+      "support_m": [
+        26.812878509395834,
+        53.80381916245024
+      ],
+      "native_observer_rows": 5,
+      "query_owner": "FROZEN_CHECKPOINT",
+      "owner_refresh_s": 30.0,
+      "archived_observer_recomputed": false
+    },
+    {
+      "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "time_s": 25.0,
+      "distance_m": 30.0,
+      "cc_kg_m3": 0.01687943896372291,
+      "mole_fraction": null,
+      "volume_percent": null,
+      "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+      "support_m": [
+        23.705141194945682,
+        84.09024479229558
+      ],
+      "native_observer_rows": 10,
+      "query_owner": "FROZEN_CHECKPOINT",
+      "owner_refresh_s": 30.0,
+      "archived_observer_recomputed": false
+    },
+    {
+      "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "time_s": 30.0,
+      "distance_m": 30.0,
+      "cc_kg_m3": 0.015611803149131617,
+      "mole_fraction": null,
+      "volume_percent": null,
+      "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+      "support_m": [
+        20.612272944420887,
+        102.31907569926439
+      ],
+      "native_observer_rows": 13,
+      "query_owner": "FROZEN_CHECKPOINT",
+      "owner_refresh_s": 30.0,
+      "archived_observer_recomputed": false
+    }
+  ],
+  "prefix_invariance": [
+    {
+      "time_s": 16.0,
+      "before_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "after_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "cc_before_kg_m3": 0.01897567852062186,
+      "cc_after_kg_m3": 0.01897567852062186,
+      "absolute_difference": 0.0,
+      "exact_equal": true
+    },
+    {
+      "time_s": 25.0,
+      "before_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "after_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "cc_before_kg_m3": 0.01687943896372291,
+      "cc_after_kg_m3": 0.01687943896372291,
+      "absolute_difference": 0.0,
+      "exact_equal": true
+    },
+    {
+      "time_s": 30.0,
+      "before_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "after_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+      "cc_before_kg_m3": 0.015611803149131617,
+      "cc_after_kg_m3": 0.015611803149131617,
+      "absolute_difference": 0.0,
+      "exact_equal": true
+    }
+  ],
+  "future_query": {
+    "status": "WITHHELD_INSUFFICIENT_NATIVE_OBSERVERS",
+    "time_s": 40.0,
+    "distance_m": 30.0,
+    "query_owner": "FROZEN_CHECKPOINT",
+    "owner_refresh_s": 60.0,
+    "archived_observer_recomputed": false
+  },
+  "audit": {
+    "model": "v39_incremental_observer_archive",
+    "native_driver_modified": false,
+    "frozen_local_kinematics": [
+      {
+        "refresh_s": 30.0,
+        "aleph": 1.631401641902669,
+        "rmax_m": 19.856609242244936,
+        "tend_s": 57.84934153242223,
+        "observer_t0_s": [
+          -7.996766003527357,
+          -5.999022465348963,
+          -4.001278927170569,
+          -2.0035353889921748,
+          -0.005791850813780641,
+          1.9919516873646135,
+          3.9896952255430076,
+          5.987438763721402,
+          7.985182301899796,
+          9.98292584007819,
+          11.980669378256584,
+          13.978412916434978,
+          15.976156454613372,
+          17.973899992791765,
+          19.971643530970162,
+          21.969387069148553,
+          23.96713060732695,
+          25.96487414550535,
+          27.96261768368374,
+          29.96036122186213
+        ],
+        "source_end_s": 30.0,
+        "endpoint_policy": "left_hold",
+        "cutoff_rate_kg_s": 7.177666482883053,
+        "terminal_padding_mass_kg": 10.766499724324579
+      },
+      {
+        "refresh_s": 60.0,
+        "aleph": 1.6218309327092961,
+        "rmax_m": 22.222128116166267,
+        "tend_s": 73.19890874490567,
+        "observer_t0_s": [
+          31.532763850692092,
+          34.0419097510914,
+          36.551055651490714,
+          39.060201551890025,
+          41.569347452289335,
+          44.078493352688646,
+          46.58763925308796,
+          49.09678515348727,
+          51.605931053886586,
+          54.1150769542859,
+          56.62422285468521,
+          59.13336875508451
+        ],
+        "source_end_s": 60.0,
+        "endpoint_policy": "left_hold",
+        "cutoff_rate_kg_s": 7.177666482883053,
+        "terminal_padding_mass_kg": 10.766499724324579
+      }
+    ],
+    "archived_observer_count": 32,
+    "mass_transport_scope": "Each batch retains native observer/PSS/SSG transport from its own source prefix; there is no asserted single-cloud mass conservation across forced terminal cutoffs.",
+    "not_qualified": [
+      "local ALEPH/RMAX reformulation",
+      "detector validation",
+      "3-D or obstacle transport",
+      "global mass closure across refreshes"
+    ]
+  }
+}

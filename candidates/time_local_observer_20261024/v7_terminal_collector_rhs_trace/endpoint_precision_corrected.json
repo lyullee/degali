@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETED_READ_ONLY_ENDPOINT_PRECISION_AUDIT",
+  "scope": {
+    "source_or_kinematics_modified": false,
+    "endpoint_tolerance_changed": false
+  },
+  "float_inputs": {
+    "t0": 179.94376596035505,
+    "tup": 179.9999667789833,
+    "tdown": 180.0,
+    "rmax": 2.02,
+    "aleph": 0.8812034432314534,
+    "alpha1": 1.3019680164776104,
+    "radg_end": 2.0,
+    "position_end": -1.999999999999985
+  },
+  "float_upwind_residual_m": 1.509903313490213e-14,
+  "float_hex": {
+    "t0": "0x1.67e3354abd9b2p+7",
+    "tdown": "0x1.6800000000000p+7",
+    "rmax": "0x1.028f5c28f5c29p+1",
+    "aleph": "0x1.c32d19039a767p-1",
+    "alpha1": "0x1.4d4dc6a335966p+0",
+    "radg_end": "0x1.0000000000000p+1",
+    "position_end": "-0x1.fffffffffffbcp+0"
+  },
+  "exact_float_high_precision": {
+    "tend_minus_t0_s": "0.05623403964494855244993232190608978271484375",
+    "rmax_minus_radg_end_m": "0.020000000000000017763568394002504646778106689453125",
+    "inverse_duration_s": "0.056234039644915778091779008427381153242721089269399746578809121420746283694912149",
+    "inverse_t0_s": "179.94376596035508422190822099157261884675727891073060025342119087857925371630509",
+    "forward_position_m": "-1.9999999999999848237237283172422107925984007502653199207674423032983564610726912",
+    "forward_plus_radg_end_m": "1.51762762716827577892074015992497346800792325576967016435389273088E-14",
+    "stored_t0_minus_inverse_t0_s": "-3.277435815331347870862947212266073060025342119087857925371630509E-14"
+  },
+  "interpretation": "The terminal point is the upwind edge. If high-precision x+R from the exact stored floats is near zero while IEEE-754 x+R is not, the endpoint discrepancy is cancellation/rounding in forward evaluation, not evidence of finite physical source traversal.",
+  "hashes": {
+    "candidate": "101654d4038b21e098dd472aeefd887f4e29c59d3baf74297e9cc292707d50b5",
+    "v5": "530e62fd3f3ec53a11dc7f8b51d222097cf31b97037abe3d393180bd2ef4fcfe"
+  }
+}

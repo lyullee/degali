@@ -1,0 +1,309 @@
+{
+  "candidate": "v38_prefix_horizon_native_transient",
+  "status": "PASS",
+  "test": "knot-less source table: samples through 5 s unchanged; later table rows diverge; left-hold cutoff must not inspect right bracket",
+  "same_prefix_result_identical": true,
+  "original_source_unchanged": true,
+  "input_hashes": {
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\design.json": "f2f570f8cec6bec45a93880043deb9f25c39acd91e41387b2e674a2d067ace89",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\case_template.json": "343e1151521b9eecd9549423a29339f5575b3df3077691f0641360a0a3b06960",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak.npz": "fab9aabeba575c5a6a4287772b6d6bab4137e5980e52c78fbd0995dfde2b1e18",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\transport\\rectangle_peak_f2f570f8_63e86cb8_v174.er1": "c8d5035479bf7c853c2f992be9a624bcea83a4e29597fd609c170d8d70d6641b"
+  },
+  "candidate_hashes": {
+    "prefix_native_transport.py": "a9256e5764331ef2a2d9fa22516422ed10e43334019dc2072e9a69522e777345",
+    "run_prefix_regression.py": "1753e0f44f108738fc1b2e73e48125c4df5d37d1b58076cacd694d0280444645"
+  },
+  "original_full_history_source_path": {
+    "run_a": {
+      "status": "COMPLETED",
+      "elapsed_s": 0.05110829999989619,
+      "aleph": 1.5944410302484986,
+      "rmax_m": 24.911477200702667,
+      "tend_s": 362.5234402237251
+    },
+    "run_b": {
+      "status": "COMPLETED",
+      "elapsed_s": 0.0723121999999421,
+      "aleph": 1.4706708253092078,
+      "rmax_m": 36.758155408017394,
+      "tend_s": 341.5423536886751
+    }
+  },
+  "refresh_horizon_consistency": {
+    "h1_s": 30.0,
+    "h2_s": 60.0,
+    "sensor_distance_m": 30.0,
+    "sample_times_s": [
+      16.0,
+      25.0,
+      30.0
+    ],
+    "h1": {
+      "status": "COMPLETED",
+      "elapsed_s": 1.8106829999999263,
+      "audit": {
+        "contract": {
+          "analysis_horizon_s": 30.0,
+          "source_end_s": 30.0,
+          "future_source_rows_visible": false,
+          "endpoint_policy": "left_hold",
+          "cutoff_rate_kg_s": 7.177666482883053,
+          "terminal_padding_s": 1.5,
+          "left_hold_continuation_mass_upper_kg": 10.766499724324579,
+          "native_driver_modified": false,
+          "native_aleph_rmax_scope": "single native refresh; extrema only over truncated source prefix",
+          "excluded_claims": [
+            "not a local-ALEPH/local-RMAX observer reformulation",
+            "not obstacle-resolving or 3-D transport",
+            "not an NH3 validation or production qualification"
+          ]
+        },
+        "native_source_handoff": {
+          "aleph": 1.631401641902669,
+          "rmax_m": 19.856609242244936,
+          "tend_s": 57.84934153242223
+        },
+        "observer_count": 30,
+        "observer_failures": 0,
+        "row_count": 6223,
+        "native_files_sha256": {
+          "run.py": "a0f2797a9b5b4c4e29bb54070da4f36fe6ce9ca22ec48088d3c3a7a12a98eb61",
+          "driver.py": "78632de4aeef05b68e53569e9dd8ad527825a97eabb5dfb3c5d0ffce17525fcc",
+          "observer.py": "2614ac6669e43633839eb116d33d4798c577dc89b9b82d0d54c369b7405f18a2",
+          "transient.py": "85a5cb3b3d4d4a3232ded75e744ba5993542e62be3d1d012c72c13c57c1e488c"
+        }
+      },
+      "sensors": [
+        {
+          "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+          "time_s": 16.0,
+          "distance_m": 30.0,
+          "cc_kg_m3": 0.01897567852062186,
+          "mole_fraction": null,
+          "volume_percent": null,
+          "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+          "support_m": [
+            26.812878509395834,
+            53.80381916245024
+          ],
+          "native_observer_rows": 5
+        },
+        {
+          "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+          "time_s": 25.0,
+          "distance_m": 30.0,
+          "cc_kg_m3": 0.01687943896372291,
+          "mole_fraction": null,
+          "volume_percent": null,
+          "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+          "support_m": [
+            23.705141194945682,
+            84.09024479229558
+          ],
+          "native_observer_rows": 10
+        },
+        {
+          "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+          "time_s": 30.0,
+          "distance_m": 30.0,
+          "cc_kg_m3": 0.015611803149131617,
+          "mole_fraction": null,
+          "volume_percent": null,
+          "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+          "support_m": [
+            20.612272944420887,
+            102.31907569926439
+          ],
+          "native_observer_rows": 13
+        }
+      ]
+    },
+    "h2": {
+      "status": "COMPLETED",
+      "elapsed_s": 2.2188846999999896,
+      "audit": {
+        "contract": {
+          "analysis_horizon_s": 60.0,
+          "source_end_s": 60.0,
+          "future_source_rows_visible": false,
+          "endpoint_policy": "left_hold",
+          "cutoff_rate_kg_s": 7.177666482883053,
+          "terminal_padding_s": 1.5,
+          "left_hold_continuation_mass_upper_kg": 10.766499724324579,
+          "native_driver_modified": false,
+          "native_aleph_rmax_scope": "single native refresh; extrema only over truncated source prefix",
+          "excluded_claims": [
+            "not a local-ALEPH/local-RMAX observer reformulation",
+            "not obstacle-resolving or 3-D transport",
+            "not an NH3 validation or production qualification"
+          ]
+        },
+        "native_source_handoff": {
+          "aleph": 1.6218309327092961,
+          "rmax_m": 22.222128116166267,
+          "tend_s": 73.19890874490567
+        },
+        "observer_count": 30,
+        "observer_failures": 0,
+        "row_count": 8055,
+        "native_files_sha256": {
+          "run.py": "a0f2797a9b5b4c4e29bb54070da4f36fe6ce9ca22ec48088d3c3a7a12a98eb61",
+          "driver.py": "78632de4aeef05b68e53569e9dd8ad527825a97eabb5dfb3c5d0ffce17525fcc",
+          "observer.py": "2614ac6669e43633839eb116d33d4798c577dc89b9b82d0d54c369b7405f18a2",
+          "transient.py": "85a5cb3b3d4d4a3232ded75e744ba5993542e62be3d1d012c72c13c57c1e488c"
+        }
+      },
+      "sensors": [
+        {
+          "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+          "time_s": 16.0,
+          "distance_m": 30.0,
+          "cc_kg_m3": 0.02014874134235805,
+          "mole_fraction": null,
+          "volume_percent": null,
+          "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+          "support_m": [
+            27.5575674711439,
+            52.94281541102134
+          ],
+          "native_observer_rows": 4
+        },
+        {
+          "status": "WITHHELD_OUTSIDE_NATIVE_CLOUD_SUPPORT",
+          "time_s": 25.0,
+          "distance_m": 30.0,
+          "support_m": [
+            32.25228225414405,
+            83.39406114629146
+          ]
+        },
+        {
+          "status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+          "time_s": 30.0,
+          "distance_m": 30.0,
+          "cc_kg_m3": 0.019453783230525764,
+          "mole_fraction": null,
+          "volume_percent": null,
+          "composition_conversion": "WITHHELD_PER_OBSERVER_MIXING_TABLE_NOT_RECONSTRUCTED",
+          "support_m": [
+            24.22554978884794,
+            101.28255635182029
+          ],
+          "native_observer_rows": 10
+        }
+      ]
+    },
+    "comparison": [
+      {
+        "time_s": 16.0,
+        "left_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+        "right_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+        "relative_change_percent": 6.181928200677303,
+        "cc_left_kg_m3": 0.01897567852062186,
+        "cc_right_kg_m3": 0.02014874134235805
+      },
+      {
+        "time_s": 25.0,
+        "left_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+        "right_status": "WITHHELD_OUTSIDE_NATIVE_CLOUD_SUPPORT"
+      },
+      {
+        "time_s": 30.0,
+        "left_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+        "right_status": "COMPLETED_NATIVE_DEG3_ACCESSOR",
+        "relative_change_percent": 24.609457630830114,
+        "cc_left_kg_m3": 0.015611803149131617,
+        "cc_right_kg_m3": 0.019453783230525764
+      }
+    ]
+  },
+  "run_a": {
+    "status": "COMPLETED",
+    "elapsed_s": 0.1407489999999143,
+    "summary": {
+      "aleph": 1.6560787749466976,
+      "rmax_m": 10.866171289169824,
+      "tend_s": 39.12261269543733,
+      "observer_count": 3,
+      "observer_failures": 0,
+      "rows": 336
+    },
+    "audit": {
+      "contract": {
+        "analysis_horizon_s": 5.0,
+        "source_end_s": 5.0,
+        "future_source_rows_visible": false,
+        "endpoint_policy": "left_hold",
+        "cutoff_rate_kg_s": 7.177666482883053,
+        "terminal_padding_s": 1.5,
+        "left_hold_continuation_mass_upper_kg": 10.766499724324579,
+        "native_driver_modified": false,
+        "native_aleph_rmax_scope": "single native refresh; extrema only over truncated source prefix",
+        "excluded_claims": [
+          "not a local-ALEPH/local-RMAX observer reformulation",
+          "not obstacle-resolving or 3-D transport",
+          "not an NH3 validation or production qualification"
+        ]
+      },
+      "native_source_handoff": {
+        "aleph": 1.6560787749466976,
+        "rmax_m": 10.866171289169824,
+        "tend_s": 39.12261269543733
+      },
+      "observer_count": 3,
+      "observer_failures": 0,
+      "row_count": 336,
+      "native_files_sha256": {
+        "run.py": "a0f2797a9b5b4c4e29bb54070da4f36fe6ce9ca22ec48088d3c3a7a12a98eb61",
+        "driver.py": "78632de4aeef05b68e53569e9dd8ad527825a97eabb5dfb3c5d0ffce17525fcc",
+        "observer.py": "2614ac6669e43633839eb116d33d4798c577dc89b9b82d0d54c369b7405f18a2",
+        "transient.py": "85a5cb3b3d4d4a3232ded75e744ba5993542e62be3d1d012c72c13c57c1e488c"
+      }
+    }
+  },
+  "run_b": {
+    "status": "COMPLETED",
+    "elapsed_s": 0.12191499999994448,
+    "summary": {
+      "aleph": 1.6560787749466976,
+      "rmax_m": 10.866171289169824,
+      "tend_s": 39.12261269543733,
+      "observer_count": 3,
+      "observer_failures": 0,
+      "rows": 336
+    },
+    "audit": {
+      "contract": {
+        "analysis_horizon_s": 5.0,
+        "source_end_s": 5.0,
+        "future_source_rows_visible": false,
+        "endpoint_policy": "left_hold",
+        "cutoff_rate_kg_s": 7.177666482883053,
+        "terminal_padding_s": 1.5,
+        "left_hold_continuation_mass_upper_kg": 10.766499724324579,
+        "native_driver_modified": false,
+        "native_aleph_rmax_scope": "single native refresh; extrema only over truncated source prefix",
+        "excluded_claims": [
+          "not a local-ALEPH/local-RMAX observer reformulation",
+          "not obstacle-resolving or 3-D transport",
+          "not an NH3 validation or production qualification"
+        ]
+      },
+      "native_source_handoff": {
+        "aleph": 1.6560787749466976,
+        "rmax_m": 10.866171289169824,
+        "tend_s": 39.12261269543733
+      },
+      "observer_count": 3,
+      "observer_failures": 0,
+      "row_count": 336,
+      "native_files_sha256": {
+        "run.py": "a0f2797a9b5b4c4e29bb54070da4f36fe6ce9ca22ec48088d3c3a7a12a98eb61",
+        "driver.py": "78632de4aeef05b68e53569e9dd8ad527825a97eabb5dfb3c5d0ffce17525fcc",
+        "observer.py": "2614ac6669e43633839eb116d33d4798c577dc89b9b82d0d54c369b7405f18a2",
+        "transient.py": "85a5cb3b3d4d4a3232ded75e744ba5993542e62be3d1d012c72c13c57c1e488c"
+      }
+    }
+  }
+}

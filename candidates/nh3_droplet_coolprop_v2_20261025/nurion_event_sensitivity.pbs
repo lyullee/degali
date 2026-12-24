@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N ress_nh3_event
+#PBS -q normal
+#PBS -l select=1:ncpus=4:mpiprocs=1:ompthreads=1
+#PBS -l walltime=00:30:00
+#PBS -J 0-2
+#PBS -j oe
+set -euo pipefail
+: "${RESS_CANDIDATE_ROOT:?v2 root}"; : "${RESS_COOLPROP_V1_ROOT:?v1 root}"; : "${RESS_OUTPUT_ROOT:?new output root}"; : "${RESS_PYTHON:?CoolProp Python}"
+CASES=(dt film stefan_diffusivity);export RESS_COOLPROP_V1_ROOT PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${RESS_CANDIDATE_ROOT}:${RESS_COOLPROP_V1_ROOT}:${PYTHONPATH:-}";mkdir -p "${RESS_OUTPUT_ROOT}"
+"${RESS_PYTHON}" "${RESS_CANDIDATE_ROOT}/run_event_sensitivity.py" --case "${CASES[${PBS_ARRAY_INDEX:-0}]}" --output "${RESS_OUTPUT_ROOT}/event_${CASES[${PBS_ARRAY_INDEX:-0}]}.json"

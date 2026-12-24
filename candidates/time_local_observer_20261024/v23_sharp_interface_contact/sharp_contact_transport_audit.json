@@ -1,0 +1,135 @@
+{
+  "scope": "Sharp-contact verification: exact translation, conservation and contact pressure.\n\nThis file deliberately tests only a prescribed, uniform-velocity two-material\nideal-gas contact.  It is not a validation of NH3 dispersion, an EOS handoff,\nor a full finite-volume gas-dynamics step.\n",
+  "moving_contact_cases": [
+    {
+      "right_temperature_K": 250.0,
+      "cells": 40,
+      "CFL_equivalent": 0.37,
+      "component_momentum_internal_total_residual": [
+        -1.7763568394002505e-15,
+        1.7763568394002505e-15,
+        5.684341886080802e-14,
+        -5.820766091346741e-11,
+        -1.1641532182693481e-10
+      ],
+      "normalized_component_momentum_internal_total_residual": [
+        -3.6815685790678774e-16,
+        3.625111918049079e-16,
+        1.1689990835852778e-15,
+        -1.3866480228365193e-16,
+        -2.7740994129511083e-16
+      ],
+      "maximum_constituent_pressure_defect_Pa": 0.0
+    },
+    {
+      "right_temperature_K": 250.0,
+      "cells": 80,
+      "CFL_equivalent": 0.63,
+      "component_momentum_internal_total_residual": [
+        -8.881784197001252e-16,
+        -8.881784197001252e-16,
+        4.973799150320701e-14,
+        -2.9103830456733704e-10,
+        0.0
+      ],
+      "normalized_component_momentum_internal_total_residual": [
+        -1.8407842895339387e-16,
+        -1.8125559590245396e-16,
+        1.022874198137118e-15,
+        -6.933240114182597e-16,
+        0.0
+      ],
+      "maximum_constituent_pressure_defect_Pa": 0.0
+    },
+    {
+      "right_temperature_K": 250.0,
+      "cells": 160,
+      "CFL_equivalent": 0.91,
+      "component_momentum_internal_total_residual": [
+        0.0,
+        -8.881784197001252e-15,
+        -1.8474111129762605e-13,
+        1.0477378964424133e-09,
+        -4.656612873077393e-10
+      ],
+      "normalized_component_momentum_internal_total_residual": [
+        0.0,
+        -1.8125559590245395e-15,
+        -3.7992470216521525e-15,
+        2.495966441105735e-15,
+        -1.1096397651804433e-15
+      ],
+      "maximum_constituent_pressure_defect_Pa": 0.0
+    },
+    {
+      "right_temperature_K": 200.0,
+      "cells": 40,
+      "CFL_equivalent": 0.37,
+      "component_momentum_internal_total_residual": [
+        -1.7763568394002505e-15,
+        0.0,
+        2.842170943040401e-14,
+        8.149072527885437e-10,
+        -1.1641532182693481e-10
+      ],
+      "normalized_component_momentum_internal_total_residual": [
+        -3.6815685790678774e-16,
+        0.0,
+        5.191094801871239e-16,
+        7.802499433240468e-16,
+        -1.1147888759137101e-16
+      ],
+      "maximum_constituent_pressure_defect_Pa": 0.0
+    },
+    {
+      "right_temperature_K": 200.0,
+      "cells": 80,
+      "CFL_equivalent": 0.63,
+      "component_momentum_internal_total_residual": [
+        -8.881784197001252e-16,
+        7.105427357601002e-15,
+        -1.2079226507921703e-13,
+        1.1641532182693481e-09,
+        -1.3969838619232178e-09
+      ],
+      "normalized_component_momentum_internal_total_residual": [
+        -1.8407842895339387e-16,
+        1.1600358137757054e-15,
+        -2.206215290795276e-15,
+        1.1146427761772096e-15,
+        -1.3377466510964523e-15
+      ],
+      "maximum_constituent_pressure_defect_Pa": 0.0
+    },
+    {
+      "right_temperature_K": 200.0,
+      "cells": 160,
+      "CFL_equivalent": 0.91,
+      "component_momentum_internal_total_residual": [
+        0.0,
+        1.4210854715202004e-14,
+        1.0658141036401503e-13,
+        3.4924596548080444e-10,
+        -2.0954757928848267e-09
+      ],
+      "normalized_component_momentum_internal_total_residual": [
+        0.0,
+        2.320071627551411e-15,
+        1.9466605507017145e-15,
+        3.343928328531629e-16,
+        -2.0066199766446782e-15
+      ],
+      "maximum_constituent_pressure_defect_Pa": 0.0
+    }
+  ],
+  "stationary_contact_bitwise_unchanged": true,
+  "mechanical_pressure_equilibrium_preserved": true,
+  "physical_validation": false,
+  "qualification": false,
+  "limitations": [
+    "Exact prescribed uniform translation only; no pressure-face flux or acoustic waves",
+    "Constituent subvolumes and temperatures are retained; no homogeneous-mixture EOS is used in contact cells",
+    "No actual NH3 EOS, NH3-water VLE, absorption, entrainment, gravity or source handoff",
+    "Not a concentration, arrival-time, receptor, dose or risk prediction method"
+  ]
+}

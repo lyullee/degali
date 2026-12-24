@@ -1,0 +1,213 @@
+{
+  "status": "COMPLETED_ADAPTIVE_FLUX_COMPRESSION_AUDIT",
+  "scope": {
+    "raw_source_modified": false,
+    "transport_executed": false,
+    "engine_ready": false,
+    "physical_termination_inferred": false
+  },
+  "input": {
+    "contract_sha256": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b",
+    "source_sha256": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0",
+    "raw_prefix_points": 3721
+  },
+  "method": "greedy interval splitting minimizing summed normalized trapezoidal error in q, q/wc, q/wc-q, q*enthalpy/wc",
+  "results": {
+    "20": {
+      "active_nodes": 20,
+      "integral_audit": {
+        "nh3_mass_kg": {
+          "full": 886.4963557236758,
+          "compressed": 905.2174850823354,
+          "absolute_error": 18.721129358659596,
+          "relative_error": 0.02111811203485087
+        },
+        "mixture_mass_kg": {
+          "full": 7938.849652760748,
+          "compressed": 8123.781754284567,
+          "absolute_error": 184.93210152381926,
+          "relative_error": 0.023294571583114543
+        },
+        "carrier_mass_kg": {
+          "full": 7052.353297037071,
+          "compressed": 7218.56426920223,
+          "absolute_error": 166.21097216515955,
+          "relative_error": 0.02356815734614293
+        },
+        "reference_enthalpy_J": {
+          "full": -706165553.8353106,
+          "compressed": -724157768.0736262,
+          "absolute_error": -17992214.238315582,
+          "relative_error": 0.025478748064949742
+        }
+      },
+      "output_npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v16_adaptive_flux_compression\\warm098_prefix_7200s_20active.npz",
+      "sha256": "763e677456c3275b817d068a807ec0d233f60ec2475e5333d664b0d1fc65398b",
+      "cutoff_rate_kg_s": 0.010016216055151971,
+      "selected_time_s": [
+        0.0,
+        1.75,
+        35.0,
+        65.25,
+        1260.0,
+        1265.0,
+        1270.0,
+        1275.0,
+        1280.0,
+        1285.0,
+        1290.0,
+        1295.0,
+        1300.0,
+        1305.0,
+        1310.0,
+        1315.0,
+        1320.0,
+        1620.0,
+        3575.0,
+        7200.0
+      ]
+    },
+    "30": {
+      "active_nodes": 30,
+      "integral_audit": {
+        "nh3_mass_kg": {
+          "full": 886.4963557236758,
+          "compressed": 888.3557773198123,
+          "absolute_error": 1.8594215961364853,
+          "relative_error": 0.0020974949125634914
+        },
+        "mixture_mass_kg": {
+          "full": 7938.849652760748,
+          "compressed": 7943.594818897328,
+          "absolute_error": 4.7451661365803375,
+          "relative_error": 0.0005977145737896924
+        },
+        "carrier_mass_kg": {
+          "full": 7052.353297037071,
+          "compressed": 7055.239041577515,
+          "absolute_error": 2.885744540444648,
+          "relative_error": 0.00040918887907346414
+        },
+        "reference_enthalpy_J": {
+          "full": -706165553.8353106,
+          "compressed": -707895708.1194539,
+          "absolute_error": -1730154.2841433287,
+          "relative_error": 0.002450068931777475
+        }
+      },
+      "output_npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v16_adaptive_flux_compression\\warm098_prefix_7200s_30active.npz",
+      "sha256": "07384835bff79f566fa61973ecee6ac4a0a90c5a871e4f75a73fd41f7ea12ad5",
+      "cutoff_rate_kg_s": 0.010016216055151971,
+      "selected_time_s": [
+        0.0,
+        1.25,
+        1.75,
+        5.25,
+        35.0,
+        65.25,
+        1220.0,
+        1225.0,
+        1230.0,
+        1235.0,
+        1240.0,
+        1245.0,
+        1250.0,
+        1255.0,
+        1260.0,
+        1265.0,
+        1270.0,
+        1275.0,
+        1280.0,
+        1285.0,
+        1290.0,
+        1295.0,
+        1300.0,
+        1305.0,
+        1310.0,
+        1315.0,
+        1320.0,
+        1620.0,
+        3575.0,
+        7200.0
+      ]
+    },
+    "38": {
+      "active_nodes": 38,
+      "integral_audit": {
+        "nh3_mass_kg": {
+          "full": 886.4963557236758,
+          "compressed": 885.7664107204879,
+          "absolute_error": -0.729945003187936,
+          "relative_error": 0.0008234044037237559
+        },
+        "mixture_mass_kg": {
+          "full": 7938.849652760748,
+          "compressed": 7939.07330076766,
+          "absolute_error": 0.22364800691229902,
+          "relative_error": 2.8171336742033534e-05
+        },
+        "carrier_mass_kg": {
+          "full": 7052.353297037071,
+          "compressed": 7053.306890047172,
+          "absolute_error": 0.9535930101010308,
+          "relative_error": 0.0001352162845417383
+        },
+        "reference_enthalpy_J": {
+          "full": -706165553.8353106,
+          "compressed": -707312023.9790204,
+          "absolute_error": -1146470.1437097788,
+          "relative_error": 0.0016235146807757697
+        }
+      },
+      "output_npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v16_adaptive_flux_compression\\warm098_prefix_7200s_38active.npz",
+      "sha256": "cc4250d4cfe3493150e5b309e4c24fef3bfd6657118e715395f84bf21cbbe5d8",
+      "cutoff_rate_kg_s": 0.010016216055151971,
+      "selected_time_s": [
+        0.0,
+        1.25,
+        1.75,
+        5.25,
+        25.25,
+        35.0,
+        65.0,
+        65.25,
+        1220.0,
+        1225.0,
+        1230.0,
+        1235.0,
+        1240.0,
+        1245.0,
+        1250.0,
+        1255.0,
+        1260.0,
+        1265.0,
+        1270.0,
+        1275.0,
+        1280.0,
+        1285.0,
+        1290.0,
+        1295.0,
+        1300.0,
+        1305.0,
+        1310.0,
+        1315.0,
+        1320.0,
+        1620.0,
+        1995.0,
+        2450.0,
+        2955.0,
+        3575.0,
+        4270.0,
+        5115.0,
+        6105.0,
+        7200.0
+      ]
+    }
+  },
+  "native_bridge_contract": {
+    "representable_with_current_build_ground_gas_case": "time and NH3 rate only; fixed radius/wc/temp plus recomputed enthalpy",
+    "not_representable": "time-varying radius, wc, contract enthalpy, or explicit carrier flux",
+    "needed_change": "new read-only Case/SourceTable bridge must pass selected time,radius,wc,enthalpy and add structural guards after active cutoff; native TEND remains active[-1]"
+  },
+  "guard_rule": "appended zero rows are structural only; cutoff rate remains positive source observation and no event termination is inferred"
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "Read-only prescribed-source component/reference-heat ledger. No EOS, density, gravity current, entrainment or concentration prediction.",
+  "source_provenance": {
+    "contract_path": "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261024\\time_local_source_handoff\\warm098_contract.json",
+    "contract_sha256": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b",
+    "source_arrays": "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\full_domain_training\\physical\\warm\\global_train_098\\physical_reference.npz",
+    "source_arrays_sha256": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0",
+    "reference_heat": "legacy referenced; no EOS conversion performed"
+  },
+  "packet_dt_s": 60.0,
+  "prefix_ledger_at_s": {
+    "emitted": {
+      "nh3_kg": 886.4963557236763,
+      "mixture_kg": 7938.781423924581,
+      "dry_air_kg": 7008.052483827743,
+      "apparent_water_kg": 44.2325843731642,
+      "legacy_reference_heat_j": -706169495.17631
+    },
+    "stored_packets": {
+      "nh3_kg": 886.4963557236763,
+      "mixture_kg": 7938.781423924581,
+      "dry_air_kg": 7008.052483827743,
+      "apparent_water_kg": 44.2325843731642,
+      "legacy_reference_heat_j": -706169495.17631
+    },
+    "residual": {
+      "nh3_kg": 0.0,
+      "mixture_kg": 0.0,
+      "dry_air_kg": 0.0,
+      "apparent_water_kg": 0.0,
+      "legacy_reference_heat_j": 0.0
+    },
+    "packet_count": 120,
+    "time_s": 7200.0
+  },
+  "final_ledger": {
+    "emitted": {
+      "nh3_kg": 947.4624910452756,
+      "mixture_kg": 8188.4904645878,
+      "dry_air_kg": 7195.611576205951,
+      "apparent_water_kg": 45.41639733656855,
+      "legacy_reference_heat_j": -714737462.2139664
+    },
+    "stored_packets": {
+      "nh3_kg": 947.4624910452756,
+      "mixture_kg": 8188.4904645878,
+      "dry_air_kg": 7195.611576205951,
+      "apparent_water_kg": 45.41639733656855,
+      "legacy_reference_heat_j": -714737462.2139664
+    },
+    "residual": {
+      "nh3_kg": 0.0,
+      "mixture_kg": 0.0,
+      "dry_air_kg": 0.0,
+      "apparent_water_kg": 0.0,
+      "legacy_reference_heat_j": 0.0
+    },
+    "packet_count": 241,
+    "time_s": 14412.0
+  },
+  "against_contract_integrals": {
+    "nh3_mass_kg": 1.1368683772161603e-13,
+    "mixture_mass_kg": 8.185452315956354e-12,
+    "mixture_reference_enthalpy_J": 3.5762786865234375e-07
+  },
+  "component_closure": "mixture = NH3 + dry_air + apparent_water; water is contract humidity reconstruction, not verified phase-resolved injection",
+  "qualifications": [
+    "Legacy reference heat retained only as a ledger quantity; no absolute EOS enthalpy conversion.",
+    "No extrapolation beyond source record.",
+    "No physical transport or NH3 dispersion validation."
+  ],
+  "hashes": {
+    "legacy_contract_ledger.py": "4c494cee265e2be581a58de591289b6eddfe8347a6c00794f9cd88e0c180a71b",
+    "run_contract_ledger.py": "354c01ce189f6aed06b7f172b04de10c7a7f19aa5f1a3ebd26f4db027bf249a6"
+  }
+}

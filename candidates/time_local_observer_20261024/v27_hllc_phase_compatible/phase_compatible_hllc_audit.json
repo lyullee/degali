@@ -1,0 +1,419 @@
+{
+  "candidate": "v27_hllc_phase_compatible",
+  "contract_sha256": "75ecc02933285e3958879c86f9a9778d1d7c6d41390e92519e618f20bb1f3080",
+  "disclosure": {
+    "physical_validation": false,
+    "NH3_property_package": false,
+    "release_or_receptor_validity": false,
+    "qualification": false,
+    "clipping_or_redistribution": "none; invalid states are withheld"
+  },
+  "contact_cases": [
+    {
+      "N": 40,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 1.4361623714154308e-16,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 16,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 3.1595572171139478e-15,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 17,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.8878314689729968e-16,
+        0.0
+      ]
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 1.4361623714154308e-16,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 15,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 1.1489298971323446e-15,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 15,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.7108665375864155e-16,
+        1.3198131958115784e-16
+      ]
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 2.154243557123146e-15,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 32,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.0097419586828951e-28,
+        0.0
+      ]
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 4.228062021447028e-13,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 33,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.8878314689729975e-16,
+        0.0
+      ]
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 2.441476031406232e-15,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 29,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.0097419586828951e-28,
+        0.0
+      ]
+    },
+    {
+      "N": 80,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 6.046243583658964e-14,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 30,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        1.509443117417829e-16,
+        0.0,
+        1.710866537586416e-16,
+        0.0
+      ]
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 3.386470871797586e-13,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 64,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        2.8272774843121063e-27,
+        0.0
+      ]
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 250.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 9.873032934325817e-09,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": false,
+      "steps": 66,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.8878314689729958e-16,
+        1.6498066668055441e-16
+      ]
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 0.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 3.7024265935089803e-13,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": true,
+      "steps": 57,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        0.0,
+        0.0,
+        1.231885189593132e-26,
+        0.0
+      ]
+    },
+    {
+      "N": 160,
+      "right_temperature_k": 200.0,
+      "velocity_m_s": 15.0,
+      "status": "FINITE",
+      "pressure_relative_defect": 3.452216948998613e-10,
+      "alpha_range": [
+        0.0,
+        1.0
+      ],
+      "passed": false,
+      "steps": 60,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        1.5094431174178304e-16,
+        0.0,
+        3.421733075172818e-16,
+        1.31981319581158e-16
+      ]
+    }
+  ],
+  "contact_gate_all_passed": false,
+  "pure_material_acoustic_cases": [
+    {
+      "N": 80,
+      "alpha_initial": 1.0,
+      "status": "FINITE",
+      "alpha_deviation_max": 0.0,
+      "pressure_range_pa": [
+        100840.5500266693,
+        101809.45178926481
+      ],
+      "passed_pure_alpha_invariance": true,
+      "steps": 14,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        1.509443117417829e-16,
+        0.0,
+        1.1102230246251565e-16,
+        0.0
+      ]
+    },
+    {
+      "N": 160,
+      "alpha_initial": 1.0,
+      "status": "FINITE",
+      "alpha_deviation_max": 0.0,
+      "pressure_range_pa": [
+        100838.61142780681,
+        101811.39024995972
+      ],
+      "passed_pure_alpha_invariance": true,
+      "steps": 28,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        1.5094431174178294e-16,
+        0.0,
+        1.609823385706477e-15,
+        1.5456697522358573e-16
+      ]
+    },
+    {
+      "N": 320,
+      "alpha_initial": 1.0,
+      "status": "FINITE",
+      "alpha_deviation_max": 0.0,
+      "pressure_range_pa": [
+        100837.70746571325,
+        101812.29410730851
+      ],
+      "passed_pure_alpha_invariance": true,
+      "steps": 56,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        4.528329352253488e-16,
+        0.0,
+        4.9404924595819466e-15,
+        4.637009256707573e-16
+      ]
+    }
+  ],
+  "pure_material_alpha_invariance_all_passed": true,
+  "mixed_acoustic_cases": [
+    {
+      "N": 80,
+      "alpha_initial": 0.5,
+      "status": "FINITE",
+      "alpha_deviation_max": 2.682183080526812e-06,
+      "pressure_range_pa": [
+        100842.88518768024,
+        101807.117362018
+      ],
+      "passed_pure_alpha_invariance": false,
+      "steps": 16,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        6.037772469671316e-16,
+        5.98868488861708e-16,
+        3.3306690738754696e-16,
+        3.435424617857825e-16
+      ]
+    },
+    {
+      "N": 160,
+      "alpha_initial": 0.5,
+      "status": "FINITE",
+      "alpha_deviation_max": 2.409835363481605e-06,
+      "pressure_range_pa": [
+        100840.81868274513,
+        101809.18367668315
+      ],
+      "passed_pure_alpha_invariance": false,
+      "steps": 31,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        6.037772469671318e-16,
+        2.395473955446832e-16,
+        2.4980018054066022e-15,
+        1.0306273853573467e-15
+      ]
+    },
+    {
+      "N": 320,
+      "alpha_initial": 0.5,
+      "status": "FINITE",
+      "alpha_deviation_max": 2.272416078863415e-06,
+      "pressure_range_pa": [
+        100839.84965152753,
+        101810.15256985388
+      ],
+      "passed_pure_alpha_invariance": false,
+      "steps": 61,
+      "cfl_max": 0.20000000000000004,
+      "conservation_relative": [
+        4.528329352253488e-16,
+        0.0,
+        2.9976021664879227e-15,
+        2.290283078571882e-16
+      ]
+    }
+  ],
+  "pressure_difference_cases": [
+    {
+      "N": 80,
+      "status": "FINITE_NUMERICAL_STRESS_TEST_NOT_VALIDATION",
+      "pressure_range_pa": [
+        100325.0,
+        102325.0
+      ],
+      "alpha_range": [
+        0.49987707244226887,
+        0.5001204857478804
+      ],
+      "steps": 11,
+      "cfl_max": 0.15,
+      "conservation_relative": [
+        1.5094431174178282e-16,
+        7.186421866340508e-16,
+        2.220446049250313e-15,
+        1.145141539285942e-16
+      ]
+    },
+    {
+      "N": 160,
+      "status": "FINITE_NUMERICAL_STRESS_TEST_NOT_VALIDATION",
+      "pressure_range_pa": [
+        100325.0,
+        102325.0
+      ],
+      "alpha_range": [
+        0.4998528928412644,
+        0.500141002557037
+      ],
+      "steps": 21,
+      "cfl_max": 0.15,
+      "conservation_relative": [
+        6.037772469671305e-16,
+        3.593210933170242e-16,
+        3.1086244689504383e-15,
+        1.8322264628574988e-15
+      ]
+    }
+  ],
+  "interpretation": [
+    "Finite results are numerical diagnostics, not validation.",
+    "Passing a prescribed ideal-gas contact proves neither NH3-air miscible mixing nor a field release model."
+  ]
+}

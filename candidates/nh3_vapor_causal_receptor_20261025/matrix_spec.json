@@ -1,0 +1,45 @@
+{
+  "schema": "NH3_VAPOR_CAUSAL_LOCAL_PSS_CONTRACT_MATRIX_V1",
+  "qualification": "software_contract_only_not_receptor_field_validation",
+  "cases": {
+    "time_refinement": {
+      "until_s": 10.0,
+      "distance_m": 10.0,
+      "source_step_s": [0.2, 0.1, 0.05],
+      "pss_distance_step_m": 0.25
+    },
+    "space_refinement": {
+      "until_s": 10.0,
+      "distance_m": 10.0,
+      "source_step_s": 0.1,
+      "pss_distance_step_m": [0.5, 0.25, 0.125]
+    },
+    "field_slice": {
+      "until_s": 30.0,
+      "distance_m": [0.0, 10.0, 30.0, 100.0],
+      "source_step_s": 0.1,
+      "pss_distance_step_m": 0.25
+    },
+    "thermo_phase": {
+      "until_s": 10.0,
+      "source_step_s": 0.1,
+      "pss_distance_step_m": 0.25
+    },
+    "prefix_isolation": {
+      "clock_s": [5.0, 10.0],
+      "distance_m": [5.0, 10.0],
+      "source_step_s": 0.1,
+      "pss_distance_step_m": 0.25
+    }
+  },
+  "pass_criteria": {
+    "future_source_queries": 0,
+    "global_ALEPH_used": false,
+    "global_RMAX_used": false,
+    "NH3_allocation_residual_abs_kg_max": 1e-10,
+    "energy_allocation_residual_abs_J_max": 1e-06,
+    "interval_handoff_energy_residual_abs_J_max": 1e-08,
+    "thermo_enthalpy_inversion_abs_J_kg_max": 1e-06,
+    "identical_prefix_cc_abs_kg_m3_max": 1e-14
+  }
+}

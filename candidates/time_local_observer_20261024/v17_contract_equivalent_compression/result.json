@@ -1,0 +1,108 @@
+{
+  "status": "COMPLETED_CONTRACT_EQUIVALENT_PREFIX_AUDIT",
+  "scope": {
+    "raw_modified": false,
+    "transport_executed": false,
+    "engine_ready": false,
+    "cutoff_positive_rate_preserved": true
+  },
+  "method": "Gauss16 segment integration with q,w,H independently linear, then q/w and qH/w; greedy split minimizes four normalized primitive residuals",
+  "contract_sha256": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b",
+  "source_sha256": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0",
+  "results": {
+    "20": {
+      "audit": {
+        "nh3_mass_kg": {
+          "full": 886.4963557236758,
+          "compressed": 890.6175066432979,
+          "absolute_error": 4.121150919622096,
+          "relative_error": 0.004648807514000287
+        },
+        "mixture_mass_kg": {
+          "full": 7938.781423924579,
+          "compressed": 7937.65283155131,
+          "absolute_error": -1.1285923732693846,
+          "relative_error": 0.0001421619154128895
+        },
+        "carrier_mass_kg": {
+          "full": 7052.285068200904,
+          "compressed": 7047.035324908011,
+          "absolute_error": -5.249743292893072,
+          "relative_error": 0.0007444031604117111
+        },
+        "reference_enthalpy_J": {
+          "full": -706169495.1763097,
+          "compressed": -706255922.9308648,
+          "absolute_error": -86427.75455510616,
+          "relative_error": 0.00012238953274741455
+        }
+      },
+      "npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v17_contract_equivalent_compression\\warm098_contract_prefix_20active.npz",
+      "sha256": "9a523942df000288fdb9a731cfcd309b1b6911a0ff06cc572283afc657dda069",
+      "cutoff_rate_kg_s": 0.010016216055151971
+    },
+    "30": {
+      "audit": {
+        "nh3_mass_kg": {
+          "full": 886.4963557236758,
+          "compressed": 889.7910008531137,
+          "absolute_error": 3.2946451294378676,
+          "relative_error": 0.0037164790449119686
+        },
+        "mixture_mass_kg": {
+          "full": 7938.781423924579,
+          "compressed": 7938.230308049832,
+          "absolute_error": -0.5511158747467562,
+          "relative_error": 6.942071400100458e-05
+        },
+        "carrier_mass_kg": {
+          "full": 7052.285068200904,
+          "compressed": 7048.43930719672,
+          "absolute_error": -3.845761004184169,
+          "relative_error": 0.0005453212635327083
+        },
+        "reference_enthalpy_J": {
+          "full": -706169495.1763097,
+          "compressed": -706279580.524229,
+          "absolute_error": -110085.3479193449,
+          "relative_error": 0.00015589082886093776
+        }
+      },
+      "npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v17_contract_equivalent_compression\\warm098_contract_prefix_30active.npz",
+      "sha256": "a58a087f56c0eec1a310e53e51307ff8945011ce1ed3a116b35721bb4f2d2359",
+      "cutoff_rate_kg_s": 0.010016216055151971
+    },
+    "38": {
+      "audit": {
+        "nh3_mass_kg": {
+          "full": 886.4963557236758,
+          "compressed": 889.8515352772987,
+          "absolute_error": 3.355179553622861,
+          "relative_error": 0.0037847640680755182
+        },
+        "mixture_mass_kg": {
+          "full": 7938.781423924579,
+          "compressed": 7938.258903910468,
+          "absolute_error": -0.5225200141112509,
+          "relative_error": 6.581866740109093e-05
+        },
+        "carrier_mass_kg": {
+          "full": 7052.285068200904,
+          "compressed": 7048.407368633172,
+          "absolute_error": -3.8776995677317245,
+          "relative_error": 0.0005498500883375319
+        },
+        "reference_enthalpy_J": {
+          "full": -706169495.1763097,
+          "compressed": -706279920.6369188,
+          "absolute_error": -110425.46060907841,
+          "relative_error": 0.00015637245925145552
+        }
+      },
+      "npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v17_contract_equivalent_compression\\warm098_contract_prefix_38active.npz",
+      "sha256": "bd322661390a00984223795126b3ade2425b9168af33579fa03b1a195c6c5d4c",
+      "cutoff_rate_kg_s": 0.010016216055151971
+    }
+  },
+  "guard_rule": "guards structural; native TEND must be active cutoff, not guard/event termination"
+}

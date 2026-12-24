@@ -1,0 +1,98 @@
+{
+  "status": "COMPLETED_RAW_PREFIX_BRIDGE_AUDIT",
+  "scope": {
+    "raw_source_modified": false,
+    "transport_not_run": true,
+    "physical_end_not_inferred": true
+  },
+  "input_sha256": {
+    "contract": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b",
+    "raw": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0"
+  },
+  "source_table_npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v18_raw_prefix_bridge_audit\\warm098_raw_prefix_source_table.npz",
+  "source_table_sha256": "35fa66e106a2ebad88c1854b2a1e3c32e018ec6b7c9072f6740d35f08de798e6",
+  "audit": {
+    "active_count": 3721,
+    "total_rows": 3723,
+    "native_tend_s": 7200.0,
+    "cutoff_rate_kg_s": 0.010016216055151971,
+    "guard_rates": [
+      0.0,
+      0.0
+    ],
+    "field_match": {
+      "time": true,
+      "rate": true,
+      "radius": true,
+      "wc": true,
+      "temp": true,
+      "fracv": true,
+      "enthalpy": true,
+      "rho": true
+    },
+    "run_source": {
+      "status": "COMPLETED",
+      "raw_record_count": 248,
+      "retained_vector_count": 55,
+      "vector_time_end_s": 7200.0,
+      "source_audit": {
+        "status": "OUTER_SOURCE_NUMERICALLY_COMPLETED",
+        "stages": [
+          {
+            "stage": "NOBL",
+            "reason": "BLANKET_RESTART",
+            "start_time_s": 0.0,
+            "reached_time_s": 72.0,
+            "expected_record_end_time_s": 7200.0,
+            "record_count": 0,
+            "records_finite": true,
+            "return_contract_satisfied": true,
+            "event_is_physical_source_off_certificate": false,
+            "numerically_completed": true
+          },
+          {
+            "stage": "blanket",
+            "ihlf": 0,
+            "start_time_s": 72.0,
+            "reached_time_s": 1108.3662545885172,
+            "reason": "srccut",
+            "event_time_consistent": true,
+            "state_and_records_finite": true,
+            "event_is_physical_source_off_certificate": false,
+            "numerically_completed": true
+          },
+          {
+            "stage": "NOBL",
+            "reason": "SOURCE_RECORD_END",
+            "start_time_s": 1108.3662545885172,
+            "reached_time_s": 7200.0,
+            "expected_record_end_time_s": 7200.0,
+            "record_count": 100,
+            "records_finite": true,
+            "return_contract_satisfied": true,
+            "event_is_physical_source_off_certificate": false,
+            "numerically_completed": true
+          },
+          {
+            "stage": "source_driver",
+            "reason": "RETURNED_SOURCE_HISTORY",
+            "raw_record_count": 248,
+            "finite_records_and_handoff": true,
+            "numerically_completed": true
+          },
+          {
+            "stage": "CRFG",
+            "reason": "RETURNED_SOURCE_VECTORS",
+            "vector_count": 55,
+            "finite_and_nondecreasing": true,
+            "numerically_completed": true
+          }
+        ],
+        "scope": "outer source blanket events, NOBL returns and final source arrays",
+        "future_history_dependence_resolved": false,
+        "all_inner_closures_audited": false
+      }
+    }
+  },
+  "thermal_note": "raw temp/rho/fracv/enthalpy are retained exactly in SourceTable; compatibility with native thermo closure is not yet validated"
+}

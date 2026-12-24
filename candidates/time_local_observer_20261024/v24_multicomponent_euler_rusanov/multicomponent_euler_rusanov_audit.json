@@ -1,0 +1,319 @@
+{
+  "scope": "Verification limits of the conservative multi-species Euler Rusanov baseline.",
+  "contract_sha256": "43e6108ff2b8eb04e921537632c81a5efd911ff0bff0c2d1d4bae96bdfb954e9",
+  "uniform_moving_state_bitwise_unchanged": true,
+  "uniform_global_conservation_residual": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "contact_cases": [
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 250.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 1319.945770283477,
+      "normalized_pressure_defect": 0.013026851914961531,
+      "global_conservation_residual": [
+        3.552713678800501e-14,
+        -7.105427357601002e-15,
+        1.1102230246251565e-16,
+        4.656612873077393e-10
+      ],
+      "normalized_global_conservation_residual": [
+        1.5094431174178302e-15,
+        -4.277632063297912e-16,
+        1.1102230246251565e-16,
+        3.2890870150928886e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 250.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 1087.0030155457498,
+      "normalized_pressure_defect": 0.010727885670325683,
+      "global_conservation_residual": [
+        -2.1316282072803006e-14,
+        -2.1316282072803006e-14,
+        1.942890293094024e-16,
+        1.3969838619232178e-09
+      ],
+      "normalized_global_conservation_residual": [
+        -4.528329352253487e-16,
+        -6.416448094946868e-16,
+        1.942890293094024e-16,
+        4.933630522639332e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 250.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 844.1561293891573,
+      "normalized_pressure_defect": 0.008331173248350924,
+      "global_conservation_residual": [
+        7.105427357601002e-14,
+        9.947598300641403e-14,
+        -9.71445146547012e-17,
+        -2.7939677238464355e-09
+      ],
+      "normalized_global_conservation_residual": [
+        7.547215587089152e-16,
+        1.497171222154272e-15,
+        -9.71445146547012e-17,
+        -4.93363052263934e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 200.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 2832.552916950066,
+      "normalized_pressure_defect": 0.027955123779423302,
+      "global_conservation_residual": [
+        3.552713678800501e-15,
+        7.105427357601002e-15,
+        3.608224830031759e-16,
+        -1.3969838619232178e-09
+      ],
+      "normalized_global_conservation_residual": [
+        1.5094431174178302e-16,
+        3.4221056506383314e-16,
+        3.608224830031759e-16,
+        -3.9538546495230387e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 200.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 2295.115316187934,
+      "normalized_pressure_defect": 0.022651027053421504,
+      "global_conservation_residual": [
+        -4.263256414560601e-14,
+        -1.4210854715202004e-14,
+        1.1657341758564144e-15,
+        -3.725290298461914e-09
+      ],
+      "normalized_global_conservation_residual": [
+        -9.056658704506975e-16,
+        -3.422105650638329e-16,
+        1.1657341758564144e-15,
+        -5.271806199364054e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 200.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 1762.0803639179649,
+      "normalized_pressure_defect": 0.017390381089740586,
+      "global_conservation_residual": [
+        4.263256414560601e-14,
+        -2.2737367544323206e-13,
+        -6.38378239159465e-15,
+        -9.313225746154785e-09
+      ],
+      "normalized_global_conservation_residual": [
+        4.528329352253491e-16,
+        -2.737684520510659e-15,
+        -6.38378239159465e-15,
+        -6.589757749205068e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 250.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 1329.7807473945431,
+      "normalized_pressure_defect": 0.013123915592346836,
+      "global_conservation_residual": [
+        1.4210854715202004e-14,
+        0.0,
+        2.2737367544323206e-13,
+        0.0
+      ],
+      "normalized_global_conservation_residual": [
+        6.037772469671321e-16,
+        0.0,
+        3.7756629379459935e-16,
+        0.0
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 250.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 1098.9972670002608,
+      "normalized_pressure_defect": 0.010846259728598675,
+      "global_conservation_residual": [
+        -1.4210854715202004e-14,
+        0.0,
+        6.821210263296962e-13,
+        -1.862645149230957e-09
+      ],
+      "normalized_global_conservation_residual": [
+        -3.018886234835658e-16,
+        0.0,
+        5.663494406918993e-16,
+        -6.5992266672221805e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 250.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 855.0920477314503,
+      "normalized_pressure_defect": 0.008439102370900077,
+      "global_conservation_residual": [
+        4.263256414560601e-14,
+        8.526512829121202e-14,
+        0.0,
+        -9.313225746154785e-10
+      ],
+      "normalized_global_conservation_residual": [
+        4.528329352253491e-16,
+        1.2832896189893762e-15,
+        0.0,
+        -1.6498066668055441e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 200.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 2860.0986373971537,
+      "normalized_pressure_defect": 0.02822697890350016,
+      "global_conservation_residual": [
+        1.0658141036401503e-14,
+        0.0,
+        4.547473508864641e-13,
+        3.259629011154175e-09
+      ],
+      "normalized_global_conservation_residual": [
+        4.52832935225349e-16,
+        0.0,
+        6.843466150345662e-16,
+        9.238692370681049e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 200.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 2326.5033863679855,
+      "normalized_pressure_defect": 0.022960803221001583,
+      "global_conservation_residual": [
+        -1.4210854715202004e-14,
+        -1.4210854715202004e-14,
+        1.3642420526593924e-12,
+        -3.725290298461914e-09
+      ],
+      "normalized_global_conservation_residual": [
+        -3.018886234835658e-16,
+        -3.422105650638329e-16,
+        1.0265199225518496e-15,
+        -5.279252783246318e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 200.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 1787.8207823736302,
+      "normalized_pressure_defect": 0.01764441926842961,
+      "global_conservation_residual": [
+        1.2789769243681803e-13,
+        -2.2737367544323206e-13,
+        -8.185452315956354e-12,
+        -5.587935447692871e-09
+      ],
+      "normalized_global_conservation_residual": [
+        1.3584988056760474e-15,
+        -2.737684520510659e-15,
+        -3.079559767655536e-15,
+        -3.9594395874347406e-16
+      ],
+      "pressure_equilibrium_preserved": false
+    }
+  ],
+  "contact_pressure_equilibrium_passed": false,
+  "acoustic_periodic_cases": [
+    {
+      "cells": 80,
+      "pressure_amplitude_pa": 218.34797374435584,
+      "global_conservation_residual": [
+        4.263256414560601e-14,
+        4.440892098500626e-15,
+        6.661338147750939e-16,
+        1.4551915228366852e-11
+      ],
+      "normalized_global_conservation_residual": [
+        4.933578705618554e-16,
+        9.764374521536723e-16,
+        6.661338147750939e-16,
+        1.8821119077747955e-16
+      ],
+      "minimum_temperature_k": 299.7860473976946
+    },
+    {
+      "cells": 160,
+      "pressure_amplitude_pa": 221.5292076939295,
+      "global_conservation_residual": [
+        -1.9895196601282805e-13,
+        -3.552713678800501e-15,
+        1.7763568394002505e-15,
+        -2.3283064365386963e-10
+      ],
+      "normalized_global_conservation_residual": [
+        -1.151168364644328e-15,
+        -3.9057498086146864e-16,
+        1.7763568394002505e-15,
+        -1.5056895262198352e-15
+      ],
+      "minimum_temperature_k": 299.77983315026887
+    },
+    {
+      "cells": 320,
+      "pressure_amplitude_pa": 223.1243995644909,
+      "global_conservation_residual": [
+        -8.526512829121202e-13,
+        -1.4210854715202004e-14,
+        -2.220446049250313e-16,
+        -1.1641532182693481e-10
+      ],
+      "normalized_global_conservation_residual": [
+        -2.4667893528092734e-15,
+        -7.811499617229374e-16,
+        -2.220446049250313e-16,
+        -3.7642238155495876e-16
+      ],
+      "minimum_temperature_k": 299.7767156028429
+    }
+  ],
+  "acoustic_grid_pressure_l1_differences_pa": {
+    "80_vs_restricted_160_pressure_l1_pa": 1.9152347483624907,
+    "160_vs_restricted_320_pressure_l1_pa": 0.9859955968171562
+  },
+  "physical_validation": false,
+  "qualification": false,
+  "limitations": [
+    "Rusanov numerical diffusion intentionally retained; material-contact pressure defects are expected and recorded",
+    "Ideal-gas verification laws only; no actual NH3 EOS, VLE, absorption or dense-gas property validation",
+    "Periodic 1-D test only; no boundary solution, gravity, entrainment, terrain/obstacles or source handoff",
+    "No concentration, arrival-time, receptor, dose or risk output"
+  ]
+}

@@ -1,0 +1,1277 @@
+{
+  "candidate": "v27_hllc_phase_compatible_long_contact_diagnosis",
+  "scope": "Numerical root-cause diagnosis only; existing strict v27 gate remains unchanged.",
+  "disclosure": {
+    "physical_validation": false,
+    "NH3_air_claim": false,
+    "field_or_receptor_validity": false,
+    "clipping_or_correction": "none"
+  },
+  "records": [
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "offset_mode": "standard",
+      "contract_sha256": "46e59c2ec9c789feee08d7f79f0834fde515d034df3333574593838d84fc4915",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 2698,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 4.3655745685100555e-11,
+          "pressure_error_relative_max": 4.3084871142462923e-16,
+          "pressure_range_pa": [
+            101324.99999999997,
+            101325.00000000004
+          ],
+          "velocity_error_max_m_s": 1.3145040611561853e-13,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            1.8878314689729965e-16,
+            1.6498066668055436e-16
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.002238131652120501,
+          "pressure_error_relative_max": 2.2088642014512714e-08,
+          "pressure_range_pa": [
+            101324.99776186835,
+            101325.00219659225
+          ],
+          "velocity_error_max_m_s": 6.797505736955145e-06,
+          "alpha_range": [
+            9.197187179183042e-11,
+            0.9999999999080283
+          ],
+          "phase_mass_min_kg_m3": [
+            1.0823518974098097e-10,
+            7.638566245018316e-11
+          ],
+          "conservation_relative": [
+            0.0,
+            2.138816031648957e-16,
+            1.8878314689729965e-16,
+            1.6498066668055436e-16
+          ],
+          "alpha_sum_relative_change": 3.575429730062751e-10
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.003310183368739672,
+          "pressure_error_relative_max": 3.266896983705573e-08,
+          "pressure_range_pa": [
+            101324.9968967434,
+            101325.00331018337
+          ],
+          "velocity_error_max_m_s": 8.589614989062966e-06,
+          "alpha_range": [
+            4.18097221063179e-05,
+            0.9999581902789914
+          ],
+          "phase_mass_min_kg_m3": [
+            4.920290411446361e-05,
+            3.472434375271108e-05
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            4.277632063297914e-16,
+            1.8878314689729965e-16,
+            1.6498066668055436e-16
+          ],
+          "alpha_sum_relative_change": 2.5782522783401875e-10
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.003802920851740055,
+          "pressure_error_relative_max": 3.7531910700617366e-08,
+          "pressure_range_pa": [
+            101324.99619707915,
+            101325.00351778658
+          ],
+          "velocity_error_max_m_s": 9.705408608340349e-06,
+          "alpha_range": [
+            0.11148708695759872,
+            0.8885129130461856
+          ],
+          "phase_mass_min_kg_m3": [
+            0.13120126961136636,
+            0.09259368326165644
+          ],
+          "conservation_relative": [
+            0.0,
+            4.277632063297914e-16,
+            5.663494406918989e-16,
+            3.2996133336110873e-16
+          ],
+          "alpha_sum_relative_change": 5.155493809638756e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.003666619159048423,
+          "pressure_error_relative_max": 3.61867175825159e-08,
+          "pressure_range_pa": [
+            101324.99644008861,
+            101325.00366661916
+          ],
+          "velocity_error_max_m_s": 1.032052712801601e-05,
+          "alpha_range": [
+            0.2584999716388021,
+            0.7415000284515384
+          ],
+          "phase_mass_min_kg_m3": [
+            0.3042103384050028,
+            0.21469270588664288
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            4.277632063297914e-16,
+            3.775662937945993e-16,
+            1.6498066668055436e-16
+          ],
+          "alpha_sum_relative_change": 2.481975514001533e-10
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "offset_mode": "zero",
+      "contract_sha256": "5674df6055fc986f4e7980a4e5cad59da781641e0f2db5d75afbfed6198a2436",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 2698,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 2.9103830456733704e-11,
+          "pressure_error_relative_max": 2.8723247428308615e-16,
+          "pressure_range_pa": [
+            101324.99999999997,
+            101325.00000000003
+          ],
+          "velocity_error_max_m_s": 4.796163466380676e-14,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            1.8878314689729965e-16,
+            0.0
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.0005998111882945523,
+          "pressure_error_relative_max": 5.91967617364473e-09,
+          "pressure_range_pa": [
+            101324.99943590132,
+            101325.00059981119
+          ],
+          "velocity_error_max_m_s": 1.8217070927306622e-06,
+          "alpha_range": [
+            9.197188345801143e-11,
+            0.9999999999080283
+          ],
+          "phase_mass_min_kg_m3": [
+            1.0823520453922479e-10,
+            7.638566237096372e-11
+          ],
+          "conservation_relative": [
+            4.528329352253489e-16,
+            2.138816031648957e-16,
+            3.775662937945993e-16,
+            3.322413284587689e-16
+          ],
+          "alpha_sum_relative_change": 1.1850005421365496e-10
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.003907648904714733,
+          "pressure_error_relative_max": 3.856549622220314e-08,
+          "pressure_range_pa": [
+            101324.9960923511,
+            101325.00362102165
+          ],
+          "velocity_error_max_m_s": 1.037023672978421e-05,
+          "alpha_range": [
+            4.180972092084559e-05,
+            0.9999581902781061
+          ],
+          "phase_mass_min_kg_m3": [
+            4.9202903770552267e-05,
+            3.472434410571979e-05
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            2.138816031648957e-16,
+            3.775662937945993e-16,
+            3.322413284587689e-16
+          ],
+          "alpha_sum_relative_change": 2.483396599473053e-10
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.00405706578749232,
+          "pressure_error_relative_max": 4.004012620273693e-08,
+          "pressure_range_pa": [
+            101324.99615290457,
+            101325.00405706579
+          ],
+          "velocity_error_max_m_s": 1.18574704899288e-05,
+          "alpha_range": [
+            0.1114870861151556,
+            0.8885129136461982
+          ],
+          "phase_mass_min_kg_m3": [
+            0.13120126234724452,
+            0.09259367867099909
+          ],
+          "conservation_relative": [
+            3.0188862348356594e-16,
+            4.277632063297914e-16,
+            7.551325875891986e-16,
+            3.322413284587689e-16
+          ],
+          "alpha_sum_relative_change": 1.039688513060355e-09
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.0037383198941824958,
+          "pressure_error_relative_max": 3.689434881996048e-08,
+          "pressure_range_pa": [
+            101324.9962616801,
+            101325.00358158571
+          ],
+          "velocity_error_max_m_s": 9.774801007722544e-06,
+          "alpha_range": [
+            0.2584999709309701,
+            0.7415000290103955
+          ],
+          "phase_mass_min_kg_m3": [
+            0.3042103357331074,
+            0.2146926970776864
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            2.138816031648957e-16,
+            3.775662937945993e-16,
+            1.6612066422938444e-16
+          ],
+          "alpha_sum_relative_change": 6.617787207119363e-10
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "offset_mode": "large_opposed_1e7",
+      "contract_sha256": "edc390b843895e9cabf524baef9ab62b16ef8494163035509e5b877c9dbb91ae",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 2698,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 1.1204974725842476e-09,
+          "pressure_error_relative_max": 1.1058450259898816e-14,
+          "pressure_range_pa": [
+            101324.99999999903,
+            101325.00000000112
+          ],
+          "velocity_error_max_m_s": 2.2239987629291136e-12,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            1.8878314689729965e-16,
+            1.7567535142467398e-15
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.003129829972749576,
+          "pressure_error_relative_max": 3.088902020971701e-08,
+          "pressure_range_pa": [
+            101324.99690193532,
+            101325.00312982997
+          ],
+          "velocity_error_max_m_s": 9.08812808120274e-06,
+          "alpha_range": [
+            9.1971879463944e-11,
+            0.9999999999080282
+          ],
+          "phase_mass_min_kg_m3": [
+            1.0823519867952178e-10,
+            7.638566139994029e-11
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            0.0,
+            1.8878314689729965e-16,
+            1.0979709464042124e-15
+          ],
+          "alpha_sum_relative_change": 7.018114089873962e-10
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.004419730787049048,
+          "pressure_error_relative_max": 4.3619351463597806e-08,
+          "pressure_range_pa": [
+            101324.99665161903,
+            101325.00441973079
+          ],
+          "velocity_error_max_m_s": 1.0760988530478244e-05,
+          "alpha_range": [
+            4.180972381854933e-05,
+            0.9999581902776089
+          ],
+          "phase_mass_min_kg_m3": [
+            4.9202906254987986e-05,
+            3.472434559716028e-05
+          ],
+          "conservation_relative": [
+            3.0188862348356594e-16,
+            2.138816031648957e-16,
+            0.0,
+            8.783767571233699e-16
+          ],
+          "alpha_sum_relative_change": 2.78027023625782e-10
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.004046796879265457,
+          "pressure_error_relative_max": 3.9938779958208315e-08,
+          "pressure_range_pa": [
+            101324.99595320312,
+            101325.00375833642
+          ],
+          "velocity_error_max_m_s": 1.1815744951348961e-05,
+          "alpha_range": [
+            0.11148708853487142,
+            0.8885129127182392
+          ],
+          "phase_mass_min_kg_m3": [
+            0.131201269004071,
+            0.0925936819642086
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            0.0,
+            1.9763477035275823e-15
+          ],
+          "alpha_sum_relative_change": 8.715234756095924e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.004184955891105346,
+          "pressure_error_relative_max": 4.130230339112111e-08,
+          "pressure_range_pa": [
+            101324.99581504411,
+            101325.00412179592
+          ],
+          "velocity_error_max_m_s": 1.1252953227014473e-05,
+          "alpha_range": [
+            0.258499970718316,
+            0.7415000293270803
+          ],
+          "phase_mass_min_kg_m3": [
+            0.30421032456244,
+            0.21469270689592884
+          ],
+          "conservation_relative": [
+            0.0,
+            4.277632063297914e-16,
+            1.8878314689729965e-16,
+            2.195941892808425e-15
+          ],
+          "alpha_sum_relative_change": 4.200828129796719e-10
+        }
+      ]
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 250.0,
+      "offset_mode": "standard",
+      "contract_sha256": "46e59c2ec9c789feee08d7f79f0834fde515d034df3333574593838d84fc4915",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 5458,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.12,
+          "pressure_error_max_pa": 3.2014213502407074e-10,
+          "pressure_error_relative_max": 3.1595572171139478e-15,
+          "pressure_range_pa": [
+            101324.99999999968,
+            101325.0000000003
+          ],
+          "velocity_error_max_m_s": 1.0160761121369433e-12,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            1.8878314689729968e-16,
+            0.0
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 1.0,
+          "pressure_error_max_pa": 0.00349158639437519,
+          "pressure_error_relative_max": 3.445927850357947e-08,
+          "pressure_range_pa": [
+            101324.9965807805,
+            101325.0034915864
+          ],
+          "velocity_error_max_m_s": 8.935492310513382e-06,
+          "alpha_range": [
+            4.260018837338603e-20,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            5.013314802734945e-20,
+            3.538085418920721e-20
+          ],
+          "conservation_relative": [
+            4.52832935225349e-16,
+            2.138816031648956e-16,
+            5.66349440691899e-16,
+            1.6498066668055436e-16
+          ],
+          "alpha_sum_relative_change": 4.830926769727739e-11
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 4.0,
+          "pressure_error_max_pa": 0.003300336713436991,
+          "pressure_error_relative_max": 3.257179090488025e-08,
+          "pressure_range_pa": [
+            101324.99669966329,
+            101325.00310784597
+          ],
+          "velocity_error_max_m_s": 8.688744252083325e-06,
+          "alpha_range": [
+            8.142650963653573e-09,
+            0.9999999918573494
+          ],
+          "phase_mass_min_kg_m3": [
+            9.582509860831969e-09,
+            6.7627383824108985e-09
+          ],
+          "conservation_relative": [
+            7.547215587089151e-16,
+            0.0,
+            1.3214820282810977e-15,
+            3.2996133336110873e-16
+          ],
+          "alpha_sum_relative_change": 3.1111611065171017e-10
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.003785174179938622,
+          "pressure_error_relative_max": 3.73567646675413e-08,
+          "pressure_range_pa": [
+            101324.99621482582,
+            101325.00356598117
+          ],
+          "velocity_error_max_m_s": 1.0603024694688656e-05,
+          "alpha_range": [
+            0.023771711240003993,
+            0.9762282887662493
+          ],
+          "phase_mass_min_kg_m3": [
+            0.027975246210015778,
+            0.01974318607806588
+          ],
+          "conservation_relative": [
+            9.05665870450698e-16,
+            2.138816031648956e-16,
+            1.8878314689729968e-16,
+            8.249033334027719e-16
+          ],
+          "alpha_sum_relative_change": 4.3282923911647233e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 40.0,
+          "pressure_error_max_pa": 0.0036360311933094636,
+          "pressure_error_relative_max": 3.588483783182298e-08,
+          "pressure_range_pa": [
+            101324.9963639688,
+            101325.00309859421
+          ],
+          "velocity_error_max_m_s": 9.313660399357104e-06,
+          "alpha_range": [
+            0.11226337821020647,
+            0.8877366217492596
+          ],
+          "phase_mass_min_kg_m3": [
+            0.13211482627629767,
+            0.0932384145440328
+          ],
+          "conservation_relative": [
+            0.0,
+            2.138816031648956e-16,
+            1.8878314689729968e-16,
+            1.6498066668055436e-16
+          ],
+          "alpha_sum_relative_change": 2.527819731312775e-10
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "offset_mode": "standard",
+      "contract_sha256": "46e59c2ec9c789feee08d7f79f0834fde515d034df3333574593838d84fc4915",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 2460,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 2.9103830456733704e-11,
+          "pressure_error_relative_max": 2.8723247428308615e-16,
+          "pressure_range_pa": [
+            101324.99999999997,
+            101325.00000000003
+          ],
+          "velocity_error_max_m_s": 5.861977570020827e-14,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            1.7110528253191657e-16,
+            0.0,
+            1.319813195811579e-16
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.0001480881910538301,
+          "pressure_error_relative_max": 1.4615168127691101e-09,
+          "pressure_range_pa": [
+            101324.99985740926,
+            101325.00014808819
+          ],
+          "velocity_error_max_m_s": 3.62480900406581e-07,
+          "alpha_range": [
+            8.540794861566785e-11,
+            0.999999999914592
+          ],
+          "phase_mass_min_kg_m3": [
+            1.005105737066176e-10,
+            8.866762611239676e-11
+          ],
+          "conservation_relative": [
+            3.0188862348356594e-16,
+            1.7110528253191657e-16,
+            0.0,
+            3.9594395874347376e-16
+          ],
+          "alpha_sum_relative_change": 3.6773784017896104e-11
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.003907271180651151,
+          "pressure_error_relative_max": 3.856176837553566e-08,
+          "pressure_range_pa": [
+            101324.99609272882,
+            101325.00365306949
+          ],
+          "velocity_error_max_m_s": 9.963108762889306e-06,
+          "alpha_range": [
+            4.1300896038750164e-05,
+            0.999958699103119
+          ],
+          "phase_mass_min_kg_m3": [
+            4.8604103752361734e-05,
+            4.287718550646493e-05
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            0.0,
+            0.0,
+            1.319813195811579e-16
+          ],
+          "alpha_sum_relative_change": 1.3959251532469353e-10
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.004567167838104069,
+          "pressure_error_relative_max": 4.507444202421978e-08,
+          "pressure_range_pa": [
+            101324.99543283216,
+            101325.00384447917
+          ],
+          "velocity_error_max_m_s": 1.1595189992164023e-05,
+          "alpha_range": [
+            0.1113596537073175,
+            0.8886403460383637
+          ],
+          "phase_mass_min_kg_m3": [
+            0.13105130255009176,
+            0.11560980250692111
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            5.132599612759243e-16,
+            3.9594395874347376e-16
+          ],
+          "alpha_sum_relative_change": 1.7400196838934788e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.0040100095939124,
+          "pressure_error_relative_max": 3.957571767986578e-08,
+          "pressure_range_pa": [
+            101324.9959899904,
+            101325.00357359296
+          ],
+          "velocity_error_max_m_s": 1.0596291504683109e-05,
+          "alpha_range": [
+            0.25834109347040984,
+            0.741658907145165
+          ],
+          "phase_mass_min_kg_m3": [
+            0.3040233642863867,
+            0.26820093975081427
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            1.7110528253191657e-16,
+            1.7108665375864145e-16,
+            7.918879174869475e-16
+          ],
+          "alpha_sum_relative_change": 5.047711582051307e-10
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "offset_mode": "zero",
+      "contract_sha256": "5674df6055fc986f4e7980a4e5cad59da781641e0f2db5d75afbfed6198a2436",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 2460,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 7.275957614183426e-11,
+          "pressure_error_relative_max": 7.180811857077153e-16,
+          "pressure_range_pa": [
+            101324.99999999996,
+            101325.00000000007
+          ],
+          "velocity_error_max_m_s": 1.3322676295501878e-13,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.00021215913875494152,
+          "pressure_error_relative_max": 2.0938479028368274e-09,
+          "pressure_range_pa": [
+            101324.99978784086,
+            101325.00020325342
+          ],
+          "velocity_error_max_m_s": 5.193084877674892e-07,
+          "alpha_range": [
+            8.540794868077672e-11,
+            0.999999999914592
+          ],
+          "phase_mass_min_kg_m3": [
+            1.0051057378404785e-10,
+            8.866762607267914e-11
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            0.0,
+            1.3265772541517013e-16
+          ],
+          "alpha_sum_relative_change": 3.3872993299155495e-11
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.004571607045363635,
+          "pressure_error_relative_max": 4.511825359352218e-08,
+          "pressure_range_pa": [
+            101324.99542839295,
+            101325.00437706971
+          ],
+          "velocity_error_max_m_s": 1.2310177076813034e-05,
+          "alpha_range": [
+            4.130089794202909e-05,
+            0.9999586990998965
+          ],
+          "phase_mass_min_kg_m3": [
+            4.860410579925089e-05,
+            4.2877188724140193e-05
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            0.0,
+            3.421733075172829e-16,
+            1.3265772541517013e-16
+          ],
+          "alpha_sum_relative_change": 1.1795291854355128e-09
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.004167781647993252,
+          "pressure_error_relative_max": 4.113280678996547e-08,
+          "pressure_range_pa": [
+            101324.99583221835,
+            101325.00371119022
+          ],
+          "velocity_error_max_m_s": 1.0564057594919518e-05,
+          "alpha_range": [
+            0.111359655105939,
+            0.888640345204546
+          ],
+          "phase_mass_min_kg_m3": [
+            0.1310513031565503,
+            0.11560980366559112
+          ],
+          "conservation_relative": [
+            6.037772469671319e-16,
+            3.4221056506383314e-16,
+            1.7108665375864145e-16,
+            0.0
+          ],
+          "alpha_sum_relative_change": 5.86546278213973e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.003966101197875105,
+          "pressure_error_relative_max": 3.91423755033319e-08,
+          "pressure_range_pa": [
+            101324.9960338988,
+            101325.00375370977
+          ],
+          "velocity_error_max_m_s": 1.0297550852911286e-05,
+          "alpha_range": [
+            0.25834109366931424,
+            0.7416589062347384
+          ],
+          "phase_mass_min_kg_m3": [
+            0.30402335610956666,
+            0.2682009418770346
+          ],
+          "conservation_relative": [
+            1.2075544939342638e-15,
+            6.844211301276663e-16,
+            0.0,
+            6.632886270758506e-16
+          ],
+          "alpha_sum_relative_change": 8.168825615939568e-11
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "offset_mode": "large_opposed_1e7",
+      "contract_sha256": "edc390b843895e9cabf524baef9ab62b16ef8494163035509e5b877c9dbb91ae",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 2460,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.06,
+          "pressure_error_max_pa": 1.2514647096395493e-09,
+          "pressure_error_relative_max": 1.2350996394172705e-14,
+          "pressure_range_pa": [
+            101324.99999999907,
+            101325.00000000125
+          ],
+          "velocity_error_max_m_s": 3.270272941335861e-12,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 0.5,
+          "pressure_error_max_pa": 0.0026022961537819356,
+          "pressure_error_relative_max": 2.5682666210529836e-08,
+          "pressure_range_pa": [
+            101324.9974240842,
+            101325.00260229615
+          ],
+          "velocity_error_max_m_s": 6.541837937135142e-06,
+          "alpha_range": [
+            8.540794013380791e-11,
+            0.999999999914592
+          ],
+          "phase_mass_min_kg_m3": [
+            1.0051056291659484e-10,
+            8.86676314790576e-11
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            0.0,
+            0.0,
+            3.844879800941112e-15
+          ],
+          "alpha_sum_relative_change": 4.5996273456694325e-10
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 2.0,
+          "pressure_error_max_pa": 0.005028111132560298,
+          "pressure_error_relative_max": 4.96235986435756e-08,
+          "pressure_range_pa": [
+            101324.99500029323,
+            101325.00502811113
+          ],
+          "velocity_error_max_m_s": 1.3126872762114772e-05,
+          "alpha_range": [
+            4.130089470348139e-05,
+            0.9999586991029737
+          ],
+          "phase_mass_min_kg_m3": [
+            4.86041009836032e-05,
+            4.287718649275073e-05
+          ],
+          "conservation_relative": [
+            1.5094431174178297e-16,
+            3.4221056506383314e-16,
+            0.0,
+            6.766988449656358e-15
+          ],
+          "alpha_sum_relative_change": 1.983337227784432e-09
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 10.0,
+          "pressure_error_max_pa": 0.003770308176171966,
+          "pressure_error_relative_max": 3.721004861753729e-08,
+          "pressure_range_pa": [
+            101324.99637611017,
+            101325.00377030818
+          ],
+          "velocity_error_max_m_s": 9.792823098209169e-06,
+          "alpha_range": [
+            0.11135965393037793,
+            0.8886403457798022
+          ],
+          "phase_mass_min_kg_m3": [
+            0.13105129808802654,
+            0.1156098071427749
+          ],
+          "conservation_relative": [
+            9.056658704506979e-16,
+            0.0,
+            6.843466150345658e-16,
+            5.998012489468135e-15
+          ],
+          "alpha_sum_relative_change": 4.27800905811182e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.004867362746153958,
+          "pressure_error_relative_max": 4.803713541726087e-08,
+          "pressure_range_pa": [
+            101324.99513263725,
+            101325.00360943447
+          ],
+          "velocity_error_max_m_s": 1.2595792780345505e-05,
+          "alpha_range": [
+            0.25834109301059394,
+            0.7416589067650541
+          ],
+          "phase_mass_min_kg_m3": [
+            0.3040233664930358,
+            0.2682009408391628
+          ],
+          "conservation_relative": [
+            3.0188862348356594e-16,
+            3.4221056506383314e-16,
+            8.554332687932073e-16,
+            3.844879800941112e-15
+          ],
+          "alpha_sum_relative_change": 1.0674128247956105e-10
+        }
+      ]
+    },
+    {
+      "N": 40,
+      "right_temperature_k": 200.0,
+      "offset_mode": "standard",
+      "contract_sha256": "46e59c2ec9c789feee08d7f79f0834fde515d034df3333574593838d84fc4915",
+      "status": "FINITE_NUMERICAL_DIAGNOSIS_ONLY",
+      "steps": 4925,
+      "cfl_max": 0.20000000000000004,
+      "checkpoints": [
+        {
+          "translation_distance_m": 0.003,
+          "time_s": 0.0002,
+          "cell_translations": 0.12,
+          "pressure_error_max_pa": 1.1641532182693481e-10,
+          "pressure_error_relative_max": 1.1489298971323446e-15,
+          "pressure_range_pa": [
+            101324.99999999988,
+            101325.0000000001
+          ],
+          "velocity_error_max_m_s": 3.1086244689504383e-13,
+          "alpha_range": [
+            0.0,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            0.0,
+            0.0
+          ],
+          "conservation_relative": [
+            0.0,
+            0.0,
+            1.7108665375864155e-16,
+            1.3198131958115784e-16
+          ],
+          "alpha_sum_relative_change": 0.0
+        },
+        {
+          "translation_distance_m": 0.025,
+          "time_s": 0.0016666666666666668,
+          "cell_translations": 1.0,
+          "pressure_error_max_pa": 0.0045304914528969675,
+          "pressure_error_relative_max": 4.47124742452205e-08,
+          "pressure_range_pa": [
+            101324.99546950855,
+            101325.00352402915
+          ],
+          "velocity_error_max_m_s": 1.1090212112208064e-05,
+          "alpha_range": [
+            3.6353523010509834e-20,
+            1.0
+          ],
+          "phase_mass_min_kg_m3": [
+            4.278189025629273e-20,
+            3.7740997266899565e-20
+          ],
+          "conservation_relative": [
+            3.0188862348356604e-16,
+            1.7110528253191657e-16,
+            5.132599612759246e-16,
+            2.639626391623157e-16
+          ],
+          "alpha_sum_relative_change": 8.799466044706606e-10
+        },
+        {
+          "translation_distance_m": 0.1,
+          "time_s": 0.006666666666666667,
+          "cell_translations": 4.0,
+          "pressure_error_max_pa": 0.004030209893244319,
+          "pressure_error_relative_max": 3.977507913391876e-08,
+          "pressure_range_pa": [
+            101324.99597597541,
+            101325.0040302099
+          ],
+          "velocity_error_max_m_s": 1.0906009672240202e-05,
+          "alpha_range": [
+            7.933765347631839e-09,
+            0.9999999920662352
+          ],
+          "phase_mass_min_kg_m3": [
+            9.336687363588562e-09,
+            8.236564671086166e-09
+          ],
+          "conservation_relative": [
+            6.037772469671321e-16,
+            3.4221056506383314e-16,
+            5.132599612759246e-16,
+            3.9594395874347356e-16
+          ],
+          "alpha_sum_relative_change": 5.784892564975053e-10
+        },
+        {
+          "translation_distance_m": 0.5,
+          "time_s": 0.03333333333333333,
+          "cell_translations": 20.0,
+          "pressure_error_max_pa": 0.0037479267921298742,
+          "pressure_error_relative_max": 3.6989161531012826e-08,
+          "pressure_range_pa": [
+            101324.99625207321,
+            101325.00362961765
+          ],
+          "velocity_error_max_m_s": 9.744376205489402e-06,
+          "alpha_range": [
+            0.023714082126069246,
+            0.9762859178408557
+          ],
+          "phase_mass_min_kg_m3": [
+            0.027907426355692738,
+            0.024619152836219092
+          ],
+          "conservation_relative": [
+            3.0188862348356604e-16,
+            1.1977369777234158e-15,
+            5.132599612759246e-16,
+            0.0
+          ],
+          "alpha_sum_relative_change": 6.514987660466432e-10
+        },
+        {
+          "translation_distance_m": 1.0,
+          "time_s": 0.06666666666666667,
+          "cell_translations": 40.0,
+          "pressure_error_max_pa": 0.0044291822268860415,
+          "pressure_error_relative_max": 4.3712629922388763e-08,
+          "pressure_range_pa": [
+            101324.99557081777,
+            101325.00414596807
+          ],
+          "velocity_error_max_m_s": 1.0983251556240248e-05,
+          "alpha_range": [
+            0.11212419639751592,
+            0.8878758037970295
+          ],
+          "phase_mass_min_kg_m3": [
+            0.13195103887764423,
+            0.11640352399857226
+          ],
+          "conservation_relative": [
+            3.0188862348356604e-16,
+            6.844211301276663e-16,
+            8.554332687932078e-16,
+            3.9594395874347356e-16
+          ],
+          "alpha_sum_relative_change": 7.969266135887665e-10
+        }
+      ]
+    }
+  ],
+  "offset_comparisons_N20": [
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "translation_distance_m": 0.003,
+      "standard_minus_zero_abs_pressure_error_pa": 1.4551915228366852e-11,
+      "large_minus_standard_abs_pressure_error_pa": 1.076841726899147e-09,
+      "standard_pressure_error_pa": 4.3655745685100555e-11,
+      "large_pressure_error_pa": 1.1204974725842476e-09
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "translation_distance_m": 0.025,
+      "standard_minus_zero_abs_pressure_error_pa": 0.0016383204638259485,
+      "large_minus_standard_abs_pressure_error_pa": 0.0008916983206290752,
+      "standard_pressure_error_pa": 0.002238131652120501,
+      "large_pressure_error_pa": 0.003129829972749576
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "translation_distance_m": 0.1,
+      "standard_minus_zero_abs_pressure_error_pa": 0.0005974655359750614,
+      "large_minus_standard_abs_pressure_error_pa": 0.0011095474183093756,
+      "standard_pressure_error_pa": 0.003310183368739672,
+      "large_pressure_error_pa": 0.004419730787049048
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "translation_distance_m": 0.5,
+      "standard_minus_zero_abs_pressure_error_pa": 0.00025414493575226516,
+      "large_minus_standard_abs_pressure_error_pa": 0.0002438760275254026,
+      "standard_pressure_error_pa": 0.003802920851740055,
+      "large_pressure_error_pa": 0.004046796879265457
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 250.0,
+      "translation_distance_m": 1.0,
+      "standard_minus_zero_abs_pressure_error_pa": 7.17007351340726e-05,
+      "large_minus_standard_abs_pressure_error_pa": 0.0005183367320569232,
+      "standard_pressure_error_pa": 0.003666619159048423,
+      "large_pressure_error_pa": 0.004184955891105346
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "translation_distance_m": 0.003,
+      "standard_minus_zero_abs_pressure_error_pa": 4.3655745685100555e-11,
+      "large_minus_standard_abs_pressure_error_pa": 1.2223608791828156e-09,
+      "standard_pressure_error_pa": 2.9103830456733704e-11,
+      "large_pressure_error_pa": 1.2514647096395493e-09
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "translation_distance_m": 0.025,
+      "standard_minus_zero_abs_pressure_error_pa": 6.407094770111144e-05,
+      "large_minus_standard_abs_pressure_error_pa": 0.0024542079627281055,
+      "standard_pressure_error_pa": 0.0001480881910538301,
+      "large_pressure_error_pa": 0.0026022961537819356
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "translation_distance_m": 0.1,
+      "standard_minus_zero_abs_pressure_error_pa": 0.0006643358647124842,
+      "large_minus_standard_abs_pressure_error_pa": 0.0011208399519091472,
+      "standard_pressure_error_pa": 0.003907271180651151,
+      "large_pressure_error_pa": 0.005028111132560298
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "translation_distance_m": 0.5,
+      "standard_minus_zero_abs_pressure_error_pa": 0.00039938619011081755,
+      "large_minus_standard_abs_pressure_error_pa": 0.0007968596619321033,
+      "standard_pressure_error_pa": 0.004567167838104069,
+      "large_pressure_error_pa": 0.003770308176171966
+    },
+    {
+      "N": 20,
+      "right_temperature_k": 200.0,
+      "translation_distance_m": 1.0,
+      "standard_minus_zero_abs_pressure_error_pa": 4.390839603729546e-05,
+      "large_minus_standard_abs_pressure_error_pa": 0.0008573531522415578,
+      "standard_pressure_error_pa": 0.0040100095939124,
+      "large_pressure_error_pa": 0.004867362746153958
+    }
+  ],
+  "interpretation": [
+    "One periodic translation is a numerical transport stress test, not a release calculation.",
+    "Absolute pressure error, its distance history, and reference-offset sensitivity distinguish roundoff/cancellation from observable growth only for this limited formulation.",
+    "No result here changes the strict 1e-10 relative contact gate in phase_compatible_hllc_audit.json."
+  ]
+}

@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N ress_nh3_drop
+#PBS -q normal
+#PBS -l select=1:ncpus=4:mpiprocs=1:ompthreads=1
+#PBS -l walltime=00:30:00
+#PBS -J 0-7
+#PBS -j oe
+
+# This is a five-fixture independent array.  It never submits itself.
+set -euo pipefail
+: "${RESS_STUDY_ROOT:?portable study root required}"
+: "${RESS_CANDIDATE_ROOT:?candidate snapshot required}"
+: "${RESS_OUTPUT_ROOT:?fresh writable output root required}"
+: "${RESS_PYTHON:?Python with standard library required}"
+CASES=(no_evaporation latent_heat_limited d2_refinement bins flash_adapter dry_air_sweep wet_air_rejection reference_bridge)
+CASE="${CASES[${PBS_ARRAY_INDEX:-0}]}"
+export RESS_STUDY_ROOT PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${RESS_CANDIDATE_ROOT}:${PYTHONPATH:-}"
+mkdir -p "${RESS_OUTPUT_ROOT}"
+"${RESS_PYTHON}" "${RESS_CANDIDATE_ROOT}/run_droplet_contract.py" --case "${CASE}" \
+  --output "${RESS_OUTPUT_ROOT}/droplet_${CASE}.json"

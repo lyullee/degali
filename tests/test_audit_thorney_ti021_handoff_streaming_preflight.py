@@ -4,6 +4,8 @@ from pathlib import Path
 
 from tools.audit_thorney_ti021_handoff_streaming_preflight import (
     SCHEMA,
+    TI021_REPORT_WIND_HEADING_RELATIVE_TO_ARRAY_DEG,
+    TI021_SOLVER_WIND_HEADING_RELATIVE_DEG,
     build_configuration,
 )
 
@@ -33,6 +35,10 @@ def test_streaming_preflight_freezes_actual_inner_and_handoff_coordinates():
     assert coordinates[
         "nested_outer_transverse_q_equals_minus_site_x_bounds_m"
     ] == [-320.0, 320.0]
+    assert TI021_REPORT_WIND_HEADING_RELATIVE_TO_ARRAY_DEG == -6.1
+    assert TI021_SOLVER_WIND_HEADING_RELATIVE_DEG == 6.1
+    assert config.active_inlet_velocity_history is not None
+    assert config.active_inlet_velocity_history.v_m_s[0] > 0.0
     assert closure.species_name == "R12"
     assert config.background_surface_layer_mixing is not None
 

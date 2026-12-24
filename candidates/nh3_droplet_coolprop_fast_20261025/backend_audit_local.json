@@ -1,0 +1,40 @@
+{
+  "status": "PERFORMANCE_BACKEND_PARITY_AUDIT_NOT_WET_AIR_OR_FIELD_VALIDATION",
+  "scope": {
+    "immutable_v1_modified": false,
+    "reference_state_mutated": false,
+    "root_tolerance_changed": false,
+    "wet_air": "WITHHELD",
+    "Stefan_correction": "v1 equation retained; no independent closure claim"
+  },
+  "property_grid": [
+    {
+      "temperature_K": 200.0,
+      "max_abs_difference": 0.0
+    },
+    {
+      "temperature_K": 210.0,
+      "max_abs_difference": 0.0
+    },
+    {
+      "temperature_K": 220.0,
+      "max_abs_difference": 0.0
+    },
+    {
+      "temperature_K": 230.0,
+      "max_abs_difference": 0.0
+    }
+  ],
+  "trajectory": {
+    "until_s": 0.02,
+    "dt_s": 0.001,
+    "max_abs_final_difference": 0.0,
+    "reference_energy_residual_J": 4.810596365700803e-13,
+    "candidate_energy_residual_J": 4.810596365700803e-13
+  },
+  "elapsed_s": {
+    "v1": 0.2927286999984062,
+    "abstract_state_candidate": 0.0034668999942368828,
+    "ratio_candidate_over_v1": 0.011843389439627061
+  }
+}

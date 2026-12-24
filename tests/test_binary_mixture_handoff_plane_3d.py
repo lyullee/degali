@@ -76,6 +76,17 @@ def test_uniform_interior_plane_recovers_all_declared_fluxes():
     assert packet['momentum_x_flux_pa'] == pytest.approx(2.*packet['mixture_mass_flux_kg_m2_s'])
     assert packet['momentum_y_flux_pa'] == pytest.approx(.3*packet['mixture_mass_flux_kg_m2_s'])
     assert packet['momentum_z_flux_pa'] == pytest.approx(-.1*packet['mixture_mass_flux_kg_m2_s'])
+    assert set(frame.material_state) == {
+        'mixture_density_kg_m3', 'species_mass_fraction', 'temperature_k',
+        'normal_velocity_m_s', 'lateral_velocity_m_s',
+        'vertical_velocity_m_s', 'fluid_face_fraction',
+    }
+    assert frame.material_state['mixture_density_kg_m3'] == pytest.approx(rho)
+    assert frame.material_state['species_mass_fraction'] == pytest.approx(
+        state.species_mass_fraction[0, 0, 0])
+    assert frame.material_state['temperature_k'] == pytest.approx(280.0)
+    assert frame.material_state['normal_velocity_m_s'] == pytest.approx(2.0)
+    assert frame.material_state['fluid_face_fraction'] == pytest.approx(1.0)
 
 
 def test_interior_plane_retains_diffusion_and_zeroes_solid_faces():

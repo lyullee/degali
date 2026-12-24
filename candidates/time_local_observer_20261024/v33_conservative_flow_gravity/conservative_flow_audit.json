@@ -1,0 +1,17 @@
+{
+  "uniform_max_change": 0.0,
+  "acoustic_conservation_relative": [
+    0.0,
+    2.168404344971009e-18,
+    1.268489321668501e-16,
+    0.0
+  ],
+  "contact_pressure_relative_defect": 0.059287234111462805,
+  "hydrostatic_internal_residual_max": 5.215401444047529e-10,
+  "disclosure": {
+    "physical_validation": false,
+    "multiphase_or_receptor_validity": false,
+    "gravity_evolution_implemented": false,
+    "diffusion_or_turbulence": false
+  }
+}

@@ -4,7 +4,8 @@ from degali.addons.binary_integral_puff import BinaryPuffThermodynamics
 from degali.addons.binary_mixture_thermodynamics import BinaryIdealGasMixtureClosure
 from degali.addons.dense_layer_patch import (
     solve_dense_layer_patch,_flux_pair,_transport_multilayer_relative,
-    _repair_multilayer_species_bounds,
+    _repair_multilayer_species_bounds,_repair_multilayer_material_nonnegative,
+    _remap_multilayer_species_to_column_target,
     _diffuse_horizontal_through_open_faces,
 )
 
@@ -103,6 +104,22 @@ def test_time_varying_wind_forcing_changes_drag_path_and_keeps_ledgers_closed():
     assert varying.diagnostics['momentum_conservation_gate'] is True
 
 
+def test_obstacle_tke_diffusion_preserves_ledgers_and_requires_wall_faces():
+    result=run_layer(
+        wall=True,duration=.3,wind=(1.,0.),
+        horizontal_diffusion_respect_walls=True,
+        obstacle_tke_enabled=True,obstacle_tke_ambient_m2_s2=.2,
+        obstacle_tke_mixing_length_m=.5,
+        obstacle_tke_maximum_diffusivity_m2_s=.5,
+    )
+    assert result.diagnostics['obstacle_tke_enabled'] is True
+    assert result.diagnostics['maximum_obstacle_tke_m2_s2'] >= .2
+    assert result.diagnostics['maximum_obstacle_tke_diffusivity_m2_s'] > 0.
+    assert result.diagnostics['maximum_relative_species_mass_residual'] < 1.e-12
+    assert abs(result.diagnostics['mixture_mass_residual_kg']) < 1.e-10
+    assert result.diagnostics['momentum_conservation_gate'] is True
+
+
 def test_gravity_spreading_has_density_feedback_and_conserves_species():
     r=run_layer()
     assert r.final_conserved[1,5,4]>0
@@ -111,6 +128,25 @@ def test_gravity_spreading_has_density_feedback_and_conserves_species():
     assert r.diagnostics['maximum_relative_species_mass_residual']<1e-12
     assert abs(r.diagnostics['mixture_mass_residual_kg'])<1e-10
     assert r.diagnostics['density_momentum_feedback'] is True
+
+
+def test_obstacle_pressure_drop_entrainment_adds_only_ambient_carrier():
+    thermo=BinaryPuffThermodynamics(BinaryIdealGasMixtureClosure('R12',.120913,606.))
+    rho=thermo._density_from_temperature(291.15,.6)
+    q=np.zeros((4,7,7));q[0,3,2]=rho;q[1,3,2]=.6*rho;q[2,3,2]=rho
+    wx=np.zeros((7,8));wx[:,3]=100.
+    kwargs=dict(initial_conserved=q,thermo=thermo,origin_xy_m=(0.,0.),
+        cell_size_m=1.,duration_s=.1,wind_xy_m_s=(0.,0.),wall_x_height_m=wx,
+        wall_y_height_m=np.zeros((8,7)),receptor_points_m=np.array([[2.5,3.5,.4]]),
+        max_dt_s=.01,entrainment_coefficient=0.,drag_coefficient=0.,gravity_scale=0.)
+    base=solve_dense_layer_patch(**kwargs)
+    enhanced=solve_dense_layer_patch(
+        **kwargs,obstacle_pressure_drop_entrainment_coefficient=.1)
+    assert enhanced.diagnostics['maximum_obstacle_pressure_drop_velocity_m_s']>0.
+    assert enhanced.diagnostics['obstacle_pressure_drop_entrained_air_kg']>0.
+    assert enhanced.final_conserved[0].sum()>base.final_conserved[0].sum()
+    assert enhanced.final_conserved[1].sum()==pytest.approx(base.final_conserved[1].sum())
+    assert enhanced.diagnostics['maximum_relative_species_mass_residual']<1.e-12
 
 
 def test_continuous_layer_observer_distinguishes_point_heights():
@@ -308,6 +344,27 @@ def test_multilayer_species_bound_repair_moves_excess_without_changing_column():
     assert repaired[1].sum(axis=0)==pytest.approx(before)
     assert np.min(repaired[1])>=0.0
     assert np.max(repaired[1]-repaired[0])<=1.e-12
+
+
+def test_multilayer_material_bound_repair_moves_deficit_without_changing_column():
+    state=np.zeros((4,3,1,1),dtype=float)
+    state[0,:,0,0]=(1.0,-.1,.3)
+    before=state[0].sum(axis=0).copy()
+    repaired,moved=_repair_multilayer_material_nonnegative(state)
+    assert moved==pytest.approx(.1)
+    assert repaired[0].sum(axis=0)==pytest.approx(before)
+    assert np.min(repaired[0])>=0.0
+
+
+def test_multilayer_species_remap_preserves_target_and_layer_bounds():
+    old_mass=np.array([[[1.]],[[2.]]])
+    old_species=np.array([[[.8]],[[.2]]])
+    new_mass=np.array([[[.5]],[[3.5]]])
+    remapped=_remap_multilayer_species_to_column_target(
+        old_mass,old_species,new_mass,np.array([[2.]]))
+    assert remapped.sum(axis=0)==pytest.approx(np.array([[2.]]))
+    assert np.min(remapped)>=0.0
+    assert np.max(remapped-new_mass)<=1.e-12
 
 
 def test_obstacle_lift_advects_multilayer_mass_upward_conservatively():
@@ -746,6 +803,24 @@ def test_height_resolved_wall_flux_uses_vertical_mass_above_wall_and_closes_ledg
     assert r.diagnostics['momentum_conservation_gate'] is True
 
 
+def test_coupled_multilayer_species_flux_preserves_layer_bounds_without_repair():
+    thermo=BinaryPuffThermodynamics(BinaryIdealGasMixtureClosure('R12',.120913,606.))
+    rho=thermo._density_from_temperature(291.15,.6)
+    q=np.zeros((4,5,5));q[0,2:4,1:4]=rho;q[1]=.6*q[0]
+    r=solve_dense_layer_patch(
+        initial_conserved=q,thermo=thermo,origin_xy_m=(0.,0.),cell_size_m=1.,
+        duration_s=.2,wind_xy_m_s=(1.,0.),wall_x_height_m=np.full((5,6),.75),
+        wall_y_height_m=np.zeros((6,5)),receptor_points_m=np.array([[2.5,2.5,.4]]),
+        max_dt_s=.02,entrainment_coefficient=0.,drag_coefficient=0.,
+        vertical_observation_profile='multilayer',vertical_layers=4,
+        vertical_mixing_diffusivity_m2_s=.5,height_resolved_wall_flux=True,
+        multilayer_species_flux_scheme='coupled_carrier_upwind')
+    assert r.diagnostics['multilayer_species_flux_scheme']=='coupled_carrier_upwind'
+    assert r.diagnostics['multilayer_species_bound_redistributed_kg']==pytest.approx(0.)
+    assert r.diagnostics['maximum_relative_species_mass_residual']<1.e-12
+    assert r.diagnostics['momentum_conservation_gate'] is True
+
+
 def test_tangential_wall_bypass_is_conservative_and_records_wall_impulse():
     thermo=BinaryPuffThermodynamics(BinaryIdealGasMixtureClosure('R12',.120913,606.))
     rho=thermo._density_from_temperature(291.15,.6)
@@ -1042,6 +1117,32 @@ def test_conserved_prompt_elevated_branch_carries_full_state_and_age():
     assert result.diagnostics['wall_impulse_elevated_reservoir_transport_moved_kg']>0.
     assert result.diagnostics['wall_impulse_wake_captured_species_kg']>0.
     assert result.species_traces_vol_percent[1,-1]>0.
+    assert result.diagnostics['maximum_relative_species_mass_residual']<1e-12
+    assert abs(result.diagnostics['mixture_mass_residual_kg'])<1e-10
+    assert result.diagnostics['momentum_conservation_gate'] is True
+
+
+def test_blocked_face_flux_branch_transfers_only_conservative_wall_packets():
+    thermo=BinaryPuffThermodynamics(BinaryIdealGasMixtureClosure('R12',.120913,606.))
+    rho=thermo._density_from_temperature(291.15,.6)
+    q=np.zeros((4,8,10));q[0,3:5,1:4]=rho;q[1]=.6*q[0];q[2]=q[0]
+    wx=np.zeros((8,11));wx[:,4]=10.0
+    result=solve_dense_layer_patch(
+        initial_conserved=q,thermo=thermo,origin_xy_m=(0.,0.),cell_size_m=1.,
+        duration_s=.6,wind_xy_m_s=(1.,0.),wall_x_height_m=wx,
+        wall_y_height_m=np.zeros((9,10)),
+        receptor_points_m=np.array([[3.5,3.5,.4],[3.5,3.5,2.5]]),
+        max_dt_s=.02,entrainment_coefficient=0.,drag_coefficient=0.,
+        wall_impulse_elevated_transfer_fraction=1.,
+        wall_impulse_elevated_capture_mode='blocked_face_flux',
+        wall_impulse_elevated_state_mode='conserved',
+        wall_impulse_reattached_fraction=1.,
+        wall_impulse_reattached_return_rate_s_inv=.1,
+        wall_impulse_elevated_return_rate_s_inv=.1,
+        cavity_center_xy_m=(3.,4.),cavity_radius_m=4.)
+    assert result.diagnostics['wall_impulse_elevated_capture_mode']=='blocked_face_flux'
+    assert result.diagnostics['wall_impulse_blocked_face_captured_total_kg']>0.
+    assert result.diagnostics['wall_impulse_reattached_captured_total_kg']>0.
     assert result.diagnostics['maximum_relative_species_mass_residual']<1e-12
     assert abs(result.diagnostics['mixture_mass_residual_kg'])<1e-10
     assert result.diagnostics['momentum_conservation_gate'] is True

@@ -84,7 +84,10 @@ from .subgrid_viscosity_3d import (
     subgrid_eddy_viscosity_physical,
     subgrid_relaxation_time_lattice,
 )
-from .atmospheric_surface_layer_mixing import NeutralSurfaceLayerMixing
+from .atmospheric_surface_layer_mixing import (
+    NeutralSurfaceLayerMixing,
+    StableMoninObukhovSurfaceLayerMixing,
+)
 from .dense_gas_stratification_3d import (
     diagnose_gradient_richardson_3d,
     stratification_damped_diffusivity_tensor_3d,
@@ -484,7 +487,9 @@ class ResolvedObstacleFlow3DConfig:
     initial_binary_cloud: RegularPolygonPrismInitialCloud | None = None
     binary_mixture_closure: BinaryIdealGasMixtureClosure | None = None
     initial_binary_cloud_momentum: str = "ambient_carried"
-    background_surface_layer_mixing: NeutralSurfaceLayerMixing | None = None
+    background_surface_layer_mixing: (
+        NeutralSurfaceLayerMixing | StableMoninObukhovSurfaceLayerMixing | None
+    ) = None
     stratification_damping_alpha: float | None = None
     stratification_damping_exponent: float = 1.0
     stratification_shear_regularization_s_inv: float | None = None
@@ -1169,13 +1174,13 @@ class ResolvedObstacleFlow3DConfig:
                 "finite_volume_projection active momentum solver"
             )
         if self.background_surface_layer_mixing is not None:
-            if not isinstance(
-                self.background_surface_layer_mixing,
+            if not isinstance(self.background_surface_layer_mixing, (
                 NeutralSurfaceLayerMixing,
-            ):
+                StableMoninObukhovSurfaceLayerMixing,
+            )):
                 raise TypeError(
-                    "background_surface_layer_mixing must be "
-                    "NeutralSurfaceLayerMixing"
+                    "background_surface_layer_mixing must be a supported "
+                    "surface-layer mixing closure"
                 )
             if self.active_momentum_solver != "finite_volume_projection":
                 raise ValueError(

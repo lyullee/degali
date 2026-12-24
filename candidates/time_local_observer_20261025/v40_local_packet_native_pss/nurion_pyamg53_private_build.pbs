@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+#PBS -N degali_pyamg53
+#PBS -l select=1:ncpus=8:mpiprocs=1
+#PBS -l walltime=00:30:00
+#PBS -j oe
+# Build PyAMG 5.3.0 only in a new private scratch prefix.  This script does
+# not install into, upgrade, or otherwise alter the supplied virtualenv.
+set -euo pipefail
+
+PY="${NURION_PYTHON:?Set NURION_PYTHON to the existing Python 3.12 environment}"
+ROOT="${NURION_PYAMG_ROOT:-/scratch/$USER/ress_pyamg53_private_$(date +%Y%m%d_%H%M%S)}"
+GCC_ROOT="${NURION_GCC_ROOT:-/apps/compiler/gcc/13.4.0}"
+URL="https://files.pythonhosted.org/packages/54/f1/e7f0466af00dc59b6592f03499a8ca1c839d5265a045d0b010b574f67143/pyamg-5.3.0.tar.gz"
+SHA256="5323d0f1a4cd999be246a90d580c9e1e9b584b98887f6298d397611087ef860b"
+
+[[ ! -e "$ROOT" ]] || { echo "Refusing to overwrite $ROOT" >&2; exit 2; }
+[[ -x "$PY" ]] || { echo "Python not executable: $PY" >&2; exit 2; }
+[[ -x "$GCC_ROOT/bin/gcc" && -x "$GCC_ROOT/bin/g++" ]] || { echo "Need GCC with C++ compiler: $GCC_ROOT" >&2; exit 2; }
+mkdir -p "$ROOT"/{src,wheel,site,logs}
+export PATH="$GCC_ROOT/bin:$PATH"
+# NuRION's gcc/13.4.0 module also provides the newer MPFR/GMP/MPC runtime
+# needed by cc1plus.  A bare PATH/GCC_ROOT override leaves libmpfr.so.6
+# unresolved on the login environment.  Prefer the site's module command;
+# retain its published paths as a non-interactive PBS fallback.
+MODULECMD="/cm/local/apps/environment-modules/3.2.10/bin/modulecmd"
+if [[ -x "$MODULECMD" ]]; then
+  eval "$("$MODULECMD" bash load gcc/13.4.0)"
+else
+  export LD_LIBRARY_PATH="/apps/common/mpc/1.1.0/lib:/apps/common/mpfr/4.0.1/lib:/apps/common/gmp/6.1.2/lib:$GCC_ROOT/lib/gcc/x86_64-unknown-linux-gnu/13.4.0:$GCC_ROOT/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+export CC="$GCC_ROOT/bin/gcc" CXX="$GCC_ROOT/bin/g++"
+export TMPDIR="$ROOT/tmp"; mkdir -p "$TMPDIR"
+
+{
+  hostname; "$PY" --version; "$CC" --version | head -1; "$CXX" --version | head -1
+  "$PY" -m pip --version
+  "$PY" -c 'import numpy, scipy; print("numpy", numpy.__version__, "scipy", scipy.__version__)'
+} | tee "$ROOT/logs/environment.txt"
+
+# Download the pinned source using stdlib only, then verify its public PyPI SHA.
+"$PY" - "$URL" "$ROOT/src/pyamg-5.3.0.tar.gz" "$SHA256" <<'PY'
+import hashlib, sys, urllib.request
+url, target, expected = sys.argv[1:]
+with urllib.request.urlopen(url) as response, open(target, 'wb') as stream:
+    while chunk := response.read(1 << 20): stream.write(chunk)
+actual = hashlib.sha256(open(target, 'rb').read()).hexdigest()
+if actual != expected: raise SystemExit(f'PyAMG sdist SHA mismatch: {actual}')
+print('verified_sdist_sha256=' + actual)
+PY
+
+# PEP 517 build isolation obtains exactly the PyAMG 5.3.0 declared build
+# requirements (setuptools>=42, setuptools_scm[toml]==8.3.0, pybind11>=2.8,
+# wheel) in a temporary environment. It does not mutate $PY.
+"$PY" -m pip wheel --no-deps --wheel-dir "$ROOT/wheel" "$ROOT/src/pyamg-5.3.0.tar.gz" 2>&1 | tee "$ROOT/logs/pip-wheel.log"
+WHEEL="$(find "$ROOT/wheel" -maxdepth 1 -type f -name 'pyamg-5.3.0-*.whl' | head -1)"
+[[ -n "$WHEEL" ]] || { echo 'PyAMG wheel not produced' >&2; exit 2; }
+"$PY" -m pip install --no-deps --target "$ROOT/site" "$WHEEL" 2>&1 | tee "$ROOT/logs/pip-target-install.log"
+
+PYTHONPATH="$ROOT/site" "$PY" - <<'PY' | tee "$ROOT/logs/import-smoke.log"
+import pyamg
+from pyamg.amg_core import graph
+print('pyamg_version=' + pyamg.__version__)
+print('graph_module=' + graph.__file__)
+PY
+find "$ROOT" -type f -print0 | sort -z | xargs -0 sha256sum > "$ROOT/SHA256SUMS"
+echo "COMPLETE private_pyamg_site=$ROOT/site wheel=$WHEEL"

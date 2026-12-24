@@ -1,0 +1,124 @@
+{
+  "scope": "Synthetic causal time-local parcel/observer surrogate; not DEGADIS reproduction, NH3 model, or physical validation.",
+  "physics": {
+    "implemented": [
+      "chronological piecewise mass emission",
+      "past-only birth radius",
+      "mass-carrying parcels",
+      "ambient advection",
+      "normalized Gaussian spreading",
+      "source-parcel-outflow ledger"
+    ],
+    "not_implemented": [
+      "NH3 thermodynamics",
+      "condensation",
+      "absorption heat",
+      "jet momentum",
+      "dense-gas gravity current",
+      "terrain/obstacles",
+      "validated turbulent dispersion",
+      "external dynamic validation"
+    ]
+  },
+  "causal_prefix_test": {
+    "cutoff_exclusive_s": 30.0,
+    "samples": 480,
+    "max_absolute_difference_kg_m3": 0,
+    "prefix_invariant": true
+  },
+  "mass_ledger_at_80_s": {
+    "emitted_kg": 60.0,
+    "active_kg": 60.0,
+    "outflow_kg": 0.0,
+    "residual_kg": 0.0,
+    "parcels_emitted": 120,
+    "parcels_active": 120
+  },
+  "constant_rate_release_interval_refinement": [
+    {
+      "release_dt_s": 1.0,
+      "at_30_s_kg_m3": {
+        "R3": 0.13317140270960254,
+        "R5": 0.09708445230900829,
+        "R10": 0.054950279698264874,
+        "R20": 0.02981005752894257
+      },
+      "ledger_at_60_s": {
+        "emitted_kg": 60.0,
+        "active_kg": 60.0,
+        "outflow_kg": 0.0,
+        "residual_kg": 0.0,
+        "parcels_emitted": 60,
+        "parcels_active": 60
+      },
+      "max_abs_difference_from_0p125_s_reference_kg_m3": 0.0023377066821950038
+    },
+    {
+      "release_dt_s": 0.5,
+      "at_30_s_kg_m3": {
+        "R3": 0.1335324222822894,
+        "R5": 0.09474303516314461,
+        "R10": 0.054933892994493846,
+        "R20": 0.029810061013767094
+      },
+      "ledger_at_60_s": {
+        "emitted_kg": 60.0,
+        "active_kg": 60.0,
+        "outflow_kg": 0.0,
+        "residual_kg": 0.0,
+        "parcels_emitted": 120,
+        "parcels_active": 120
+      },
+      "max_abs_difference_from_0p125_s_reference_kg_m3": 0.0004269404216209749
+    },
+    {
+      "release_dt_s": 0.25,
+      "at_30_s_kg_m3": {
+        "R3": 0.1331059402832342,
+        "R5": 0.09474674598995746,
+        "R10": 0.054933893054249644,
+        "R20": 0.029810061013767097
+      },
+      "ledger_at_60_s": {
+        "emitted_kg": 60.0,
+        "active_kg": 60.0,
+        "outflow_kg": 0.0,
+        "residual_kg": 0.0,
+        "parcels_emitted": 240,
+        "parcels_active": 240
+      },
+      "max_abs_difference_from_0p125_s_reference_kg_m3": 4.5842256576889007e-07
+    },
+    {
+      "release_dt_s": 0.125,
+      "at_30_s_kg_m3": {
+        "R3": 0.13310548186066842,
+        "R5": 0.09474674562681329,
+        "R10": 0.05493389305424964,
+        "R20": 0.029810061013767097
+      },
+      "ledger_at_60_s": {
+        "emitted_kg": 60.0,
+        "active_kg": 60.0,
+        "outflow_kg": 0.0,
+        "residual_kg": 0.0,
+        "parcels_emitted": 480,
+        "parcels_active": 480
+      },
+      "max_abs_difference_from_0p125_s_reference_kg_m3": 0.0
+    }
+  ],
+  "observer_interval_refinement": {
+    "meaning": "one mass-carrying parcel is released every release_dt_s; not legacy DEGADIS SSSUP observers",
+    "intervals_s": [
+      1.0,
+      0.5,
+      0.25,
+      0.125
+    ]
+  },
+  "artifacts": {
+    "time_local_observer.py_sha256": "f0c32ca8b53227d3139cfaa54a40e6150ed0d690e0debc435ed1075668706036",
+    "run_experiments.py_sha256": "3197105074a9ad98489adff99dcf720ae6c57cb756b120d70638e6af11b7509a"
+  }
+}

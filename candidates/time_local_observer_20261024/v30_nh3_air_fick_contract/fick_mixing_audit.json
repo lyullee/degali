@@ -1,0 +1,109 @@
+{
+  "candidate": "v30_nh3_air_fick_contract",
+  "diffusion_contract": {
+    "D_m2_s": 2e-05,
+    "model_id": "constant_Fick_numerical_benchmark_only",
+    "evidence_id": "NO_EMPIRICAL_NH3_AIR_DIFFUSIVITY_EVIDENCE",
+    "physical_qualification": false
+  },
+  "disclosure": {
+    "constant_D": "numerical benchmark only; no empirical NH3-air diffusivity validation",
+    "constant_density": "does not prove constant pressure, buoyancy, or compressible advection",
+    "source_handoff_approval": false,
+    "field_approval": false
+  },
+  "periodic_sine_analytic_diffusion": [
+    {
+      "N": 32,
+      "steps": 2,
+      "time_s": 20.0,
+      "L1_y_error": 4.316220038838581e-06,
+      "species_mass_relative_error": 0.0,
+      "J_sum_max": 0.0,
+      "total_energy_flux_divergence_sum": 1.9984014443252818e-15,
+      "total_reference_energy_j_m2": -1206689.891925395,
+      "min_y": 0.40204745321685165,
+      "max_y": 0.5979525467831484
+    },
+    {
+      "N": 64,
+      "steps": 5,
+      "time_s": 20.0,
+      "L1_y_error": 1.0747821874834002e-06,
+      "species_mass_relative_error": 0.0,
+      "J_sum_max": 0.0,
+      "total_energy_flux_divergence_sum": -1.1102230246251565e-15,
+      "total_reference_energy_j_m2": -1206689.891925395,
+      "min_y": 0.401686986446408,
+      "max_y": 0.598313013553592
+    },
+    {
+      "N": 128,
+      "steps": 17,
+      "time_s": 20.0,
+      "L1_y_error": 2.7145080790189763e-07,
+      "species_mass_relative_error": 0.0,
+      "J_sum_max": 0.0,
+      "total_energy_flux_divergence_sum": -4.440892098500626e-16,
+      "total_reference_energy_j_m2": -1206689.891925395,
+      "min_y": 0.40159680619526555,
+      "max_y": 0.5984031938047344
+    }
+  ],
+  "reference_energy_balance": {
+    "shifted_closed_domain_energy_balance_error": 2.020605904817785e-14,
+    "common_shift_flux_change_max": 7.105427357601002e-15
+  },
+  "rejections": [
+    {
+      "case": "liquid",
+      "status": "REJECTED",
+      "reason": "LIQUID_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "aerosol",
+      "status": "REJECTED",
+      "reason": "AEROSOL_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "water",
+      "status": "REJECTED",
+      "reason": "WATER_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "ice",
+      "status": "REJECTED",
+      "reason": "ICE_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "phase",
+      "status": "REJECTED",
+      "reason": "DECLARED_SOURCE_PHASE_NOT_GAS"
+    },
+    {
+      "case": "bad_y",
+      "status": "REJECTED",
+      "reason": "INVALID_COMPOSITION"
+    },
+    {
+      "case": "unstable_dt",
+      "status": "REJECTED",
+      "reason": "DIFFUSION_STABILITY_LIMIT_EXCEEDED"
+    }
+  ],
+  "advection_status": {
+    "status": "CONSTANT_DENSITY_SCALAR_EXECUTED_NOT_COMPRESSIBLE_QUALIFIED",
+    "advection_cfl": 0.15625,
+    "compressible_advection_qualification": false
+  },
+  "summary": {
+    "all_rejections": true,
+    "L1_errors": [
+      4.316220038838581e-06,
+      1.0747821874834002e-06,
+      2.7145080790189763e-07
+    ],
+    "max_J_sum": 0.0,
+    "max_species_mass_error": 0.0
+  }
+}

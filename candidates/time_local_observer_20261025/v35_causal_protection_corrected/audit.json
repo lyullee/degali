@@ -1,0 +1,45 @@
+{
+  "candidate": "v35_causal_protection_corrected",
+  "disclosure": {
+    "native_transport_replacement": false,
+    "NH3_field_validation": false,
+    "residual_leak_claim": false
+  },
+  "analytic_detection_s": 5.6020599913279625,
+  "refinement": [
+    {
+      "dt": 1.0,
+      "detection": 5.6020599913279625,
+      "detection_error": 0.0,
+      "repeat_identical": true,
+      "input_unchanged": true
+    },
+    {
+      "dt": 0.5,
+      "detection": 5.6020599913279625,
+      "detection_error": 0.0,
+      "repeat_identical": true,
+      "input_unchanged": true
+    },
+    {
+      "dt": 0.25,
+      "detection": 5.6020599913279625,
+      "detection_error": 0.0,
+      "repeat_identical": true,
+      "input_unchanged": true
+    }
+  ],
+  "prefix": {
+    "past_indicated_identical": true,
+    "past_detection_identical": true
+  },
+  "boundary_opening": {
+    "floor": 0.1,
+    "post_closure_boundary_rate": 0.1,
+    "unmitigated_rate": 1.0
+  },
+  "zero_source": {
+    "detection": null,
+    "output_rate_max": 0.0
+  }
+}

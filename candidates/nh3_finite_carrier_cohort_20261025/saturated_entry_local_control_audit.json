@@ -1,0 +1,295 @@
+{
+  "candidate": "exact-saturated-entry finite-carrier released-fraction reference",
+  "controls": [
+    {
+      "accepted_fraction_steps": 43,
+      "dry_air_mass_change_kg": 0.0,
+      "final": {
+        "dry_air_mass_kg": 5e-06,
+        "gas_temperature_K": 299.9347467482205,
+        "generated_vapour_nh3_mass_kg": 1.5903005143555979e-09,
+        "liquid_mass_kg": 4.3022582506027435e-08,
+        "liquid_temperature_K": 229.01242040929066,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.03564666541790206,
+        "time_s": 0.02,
+        "vapour_nh3_mass_kg": 1.5903005143555979e-09
+      },
+      "max_fraction_step": 0.002,
+      "status": "COMPLETED_SATURATED_ENTRY_FINITE_CARRIER_SCREEN_NOT_PHYSICALLY_VALIDATED",
+      "temperature_nudge_applied": false,
+      "terminal_reason": "REACHED_REQUESTED_TIME",
+      "total_enthalpy_residual_J": 4.440892098500626e-16,
+      "total_enthalpy_residual_normalized": 2.0750262785995365e-16
+    },
+    {
+      "accepted_fraction_steps": 59,
+      "dry_air_mass_change_kg": 0.0,
+      "final": {
+        "dry_air_mass_kg": 5e-06,
+        "gas_temperature_K": 299.9347467482206,
+        "generated_vapour_nh3_mass_kg": 1.590300514348363e-09,
+        "liquid_mass_kg": 4.302258250603467e-08,
+        "liquid_temperature_K": 229.01242040934332,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.03564666541773989,
+        "time_s": 0.020000000000000163,
+        "vapour_nh3_mass_kg": 1.590300514348363e-09
+      },
+      "max_fraction_step": 0.001,
+      "status": "COMPLETED_SATURATED_ENTRY_FINITE_CARRIER_SCREEN_NOT_PHYSICALLY_VALIDATED",
+      "temperature_nudge_applied": false,
+      "terminal_reason": "REACHED_REQUESTED_TIME",
+      "total_enthalpy_residual_J": 4.440892098500626e-16,
+      "total_enthalpy_residual_normalized": 2.0750262785995365e-16
+    },
+    {
+      "accepted_fraction_steps": 92,
+      "dry_air_mass_change_kg": 0.0,
+      "final": {
+        "dry_air_mass_kg": 5e-06,
+        "gas_temperature_K": 299.9347467482206,
+        "generated_vapour_nh3_mass_kg": 1.5903005143549047e-09,
+        "liquid_mass_kg": 4.3022582506028123e-08,
+        "liquid_temperature_K": 229.01242040929586,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.035646665417886525,
+        "time_s": 0.020000000000000104,
+        "vapour_nh3_mass_kg": 1.5903005143549047e-09
+      },
+      "max_fraction_step": 0.0005,
+      "status": "COMPLETED_SATURATED_ENTRY_FINITE_CARRIER_SCREEN_NOT_PHYSICALLY_VALIDATED",
+      "temperature_nudge_applied": false,
+      "terminal_reason": "REACHED_REQUESTED_TIME",
+      "total_enthalpy_residual_J": -4.440892098500626e-16,
+      "total_enthalpy_residual_normalized": -2.075026278599536e-16
+    },
+    {
+      "accepted_fraction_steps": 373,
+      "dry_air_mass_change_kg": 0.0,
+      "final": {
+        "dry_air_mass_kg": 5e-06,
+        "gas_temperature_K": 299.9347467482201,
+        "generated_vapour_nh3_mass_kg": 1.5903005143541877e-09,
+        "liquid_mass_kg": 4.3022582506028845e-08,
+        "liquid_temperature_K": 229.0124204093009,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.035646665417870455,
+        "time_s": 0.019999999999999997,
+        "vapour_nh3_mass_kg": 1.5903005143541877e-09
+      },
+      "max_fraction_step": 0.0001,
+      "status": "COMPLETED_SATURATED_ENTRY_FINITE_CARRIER_SCREEN_NOT_PHYSICALLY_VALIDATED",
+      "temperature_nudge_applied": false,
+      "terminal_reason": "REACHED_REQUESTED_TIME",
+      "total_enthalpy_residual_J": 2.6645352591003757e-15,
+      "total_enthalpy_residual_normalized": 1.2450157671597217e-15
+    }
+  ],
+  "finite_extinction_tail_controls": [
+    {
+      "accepted_fraction_steps": 640,
+      "carrier_air_mass_predicted": false,
+      "final": {
+        "dry_air_mass_kg": 1e-06,
+        "gas_temperature_K": 238.67662151907325,
+        "generated_vapour_nh3_mass_kg": 4.461288302038303e-08,
+        "liquid_mass_kg": 0.0,
+        "liquid_temperature_K": null,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 1.0,
+        "time_s": 0.2,
+        "vapour_nh3_mass_kg": 4.461288302038303e-08
+      },
+      "initial": {
+        "dry_air_mass_kg": 1e-06,
+        "gas_temperature_K": 300.0,
+        "generated_vapour_nh3_mass_kg": 0.0,
+        "liquid_mass_kg": 4.461288302038303e-08,
+        "liquid_temperature_K": 239.8343186197901,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.0,
+        "time_s": 0.0,
+        "vapour_nh3_mass_kg": 0.0
+      },
+      "max_fraction_step": 0.002,
+      "physical_validation": false,
+      "recipient_qualified": false,
+      "rtol": 2.5e-09,
+      "scope": "Explicit local-asymptotic finite-extinction tail; gas state remains static only because this candidate has no post-extinction entrainment, heating, or pressure dynamics.",
+      "status": "COMPLETED_FINITE_LIQUID_EXTINCTION_STATIC_GAS_TAIL_NOT_PHYSICALLY_VALIDATED",
+      "tail": {
+        "all_gas_temperature_K": 238.67662151907325,
+        "bulk_gas_saturation_margin_Pa": 88424.43483307428,
+        "final_vapour_nh3_mass_kg": 4.461288302038303e-08,
+        "he_phase_branch": {
+          "all_gas_bulk_saturation_margin_Pa": 88424.43483307428,
+          "all_gas_temperature_K": 238.67662151907325,
+          "phase_branch": "ALL_GAS_HE",
+          "physical_validation": false
+        },
+        "liquid_extinction_time_s": 0.02694813504734719,
+        "tail_duration_s": 4.489508369840116e-06,
+        "tail_rate_coefficient_kg_s": 1.4905713280637146e-06,
+        "tail_start_liquid_mass_kg": 4.4612883021665904e-14,
+        "tail_start_released_fraction": 0.999999,
+        "total_enthalpy_residual_J": 2.0761170560490427e-14
+      },
+      "tail_liquid_fraction": 1e-06,
+      "temperature_nudge_applied": false,
+      "terminal_reason": "FINITE_LIQUID_EXTINCTION_THEN_STATIC_GAS_TAIL",
+      "total_enthalpy_residual_J": 2.0761170560490427e-14,
+      "total_enthalpy_residual_normalized": 2.0761170560490427e-14
+    },
+    {
+      "accepted_fraction_steps": 705,
+      "carrier_air_mass_predicted": false,
+      "final": {
+        "dry_air_mass_kg": 1e-06,
+        "gas_temperature_K": 238.67662151907325,
+        "generated_vapour_nh3_mass_kg": 4.461288302038303e-08,
+        "liquid_mass_kg": 0.0,
+        "liquid_temperature_K": null,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 1.0,
+        "time_s": 0.2,
+        "vapour_nh3_mass_kg": 4.461288302038303e-08
+      },
+      "initial": {
+        "dry_air_mass_kg": 1e-06,
+        "gas_temperature_K": 300.0,
+        "generated_vapour_nh3_mass_kg": 0.0,
+        "liquid_mass_kg": 4.461288302038303e-08,
+        "liquid_temperature_K": 239.8343186197901,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.0,
+        "time_s": 0.0,
+        "vapour_nh3_mass_kg": 0.0
+      },
+      "max_fraction_step": 0.002,
+      "physical_validation": false,
+      "recipient_qualified": false,
+      "rtol": 2.5e-09,
+      "scope": "Explicit local-asymptotic finite-extinction tail; gas state remains static only because this candidate has no post-extinction entrainment, heating, or pressure dynamics.",
+      "status": "COMPLETED_FINITE_LIQUID_EXTINCTION_STATIC_GAS_TAIL_NOT_PHYSICALLY_VALIDATED",
+      "tail": {
+        "all_gas_temperature_K": 238.67662151907325,
+        "bulk_gas_saturation_margin_Pa": 88424.43483307428,
+        "final_vapour_nh3_mass_kg": 4.461288302038303e-08,
+        "he_phase_branch": {
+          "all_gas_bulk_saturation_margin_Pa": 88424.43483307428,
+          "all_gas_temperature_K": 238.67662151907325,
+          "phase_branch": "ALL_GAS_HE",
+          "physical_validation": false
+        },
+        "liquid_extinction_time_s": 0.026948135052276792,
+        "tail_duration_s": 2.0838489818905299e-07,
+        "tail_rate_coefficient_kg_s": 1.4905686219772443e-06,
+        "tail_start_liquid_mass_kg": 4.461288324455203e-16,
+        "tail_start_released_fraction": 0.99999999,
+        "total_enthalpy_residual_J": 2.0761170560490427e-14
+      },
+      "tail_liquid_fraction": 1e-08,
+      "temperature_nudge_applied": false,
+      "terminal_reason": "FINITE_LIQUID_EXTINCTION_THEN_STATIC_GAS_TAIL",
+      "total_enthalpy_residual_J": 2.0761170560490427e-14,
+      "total_enthalpy_residual_normalized": 2.0761170560490427e-14
+    }
+  ],
+  "flash_fixture_admission": {
+    "carrier_air_mass_predicted": false,
+    "carrier_allocation_id": "local-explicit-fixture",
+    "continuum_unit_multiplicity": 8966019.968206165,
+    "explicit_dry_air_mass_per_unit_kg": 5e-06,
+    "flash_entrained_liquid_enthalpy_J": 77762.1776739431,
+    "flash_entrained_liquid_kg": 0.4,
+    "initial_common_gas_temperature_K": 299.9541335111303,
+    "initial_temperature_K": 239.8343186197901,
+    "physical_validation": false,
+    "primary_vapour_allocation_id": "local-explicit-primary-fixture",
+    "primary_vapour_enthalpy_per_unit_J": 0.009261620343937692,
+    "primary_vapour_mass_per_unit_kg": 5.576610377547879e-09,
+    "recipient_qualified": false,
+    "status": "SATURATED_FLASH_BIN_ADMITTED_TO_FINITE_CARRIER_REFERENCE_NOT_RECIPIENT_VALIDATED",
+    "temperature_nudge_applied": false,
+    "unit_initial_liquid_mass_kg": 4.461288302038303e-08
+  },
+  "he_limit_control": {
+    "liquid_temperature_difference_K": -9.275387640172994e-06,
+    "rapid_transfer": {
+      "accepted_fraction_steps": 80,
+      "carrier_air_mass_predicted": false,
+      "equilibrium_temperature_tolerance_K": 0.001,
+      "final": {
+        "dry_air_mass_kg": 1e-08,
+        "gas_temperature_K": 220.85923334730725,
+        "generated_vapour_nh3_mass_kg": 3.176645370959345e-09,
+        "liquid_mass_kg": 4.143623764942369e-08,
+        "liquid_temperature_K": 220.85823334730725,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.07120466456982792,
+        "time_s": 0.02818528892649163,
+        "vapour_nh3_mass_kg": 3.176645370959345e-09
+      },
+      "final_bulk_gas_saturation_margin_Pa": 2.2099317294705543,
+      "initial": {
+        "dry_air_mass_kg": 1e-08,
+        "gas_temperature_K": 300.0,
+        "generated_vapour_nh3_mass_kg": 0.0,
+        "liquid_mass_kg": 4.461288302038303e-08,
+        "liquid_temperature_K": 239.8343186197901,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.0,
+        "time_s": 0.0,
+        "vapour_nh3_mass_kg": 0.0
+      },
+      "initial_gas_enthalpy_root_residual_J": 0.0,
+      "initial_gas_enthalpy_target_J": 0.004262977743916914,
+      "initial_gas_temperature_root_tolerance_K": 1e-10,
+      "initial_primary_vapour_enthalpy_ledger_J": 0.0,
+      "max_fraction_step": 0.002,
+      "physical_validation": false,
+      "recipient_qualified": false,
+      "rtol": 2.5e-09,
+      "saturated_entry_analytic_limit": {
+        "heat_per_mass_J_kg": 0.0,
+        "interpretation": "derivative at x=0 only; no finite temperature jump modelled",
+        "inverse_mass_rate_s_kg": 0.0
+      },
+      "scope": "Exact saturated entry with finite, explicit dry carrier; additive pure-component caloric references plus ideal-mixture density approximation; no condensation, mixture EOS/VLE, pressure dynamics, nozzle, plume, or recipient handoff.",
+      "status": "COMPLETED_SATURATED_ENTRY_SCREEN_NEAR_EQUILIBRIUM_NOT_PHYSICALLY_VALIDATED",
+      "tail_liquid_fraction": 1e-08,
+      "temperature_nudge_applied": false,
+      "terminal_reason": "REACHED_DECLARED_NEAR_THERMAL_EQUILIBRIUM",
+      "total_enthalpy_residual_J": 1.573394192710964e-15,
+      "total_enthalpy_residual_normalized": 1.573394192710964e-15,
+      "water_mass_kg": 0.0
+    },
+    "reference": {
+      "common_temperature_K": 220.8582426226949,
+      "released_fraction": 0.07120489227044617,
+      "scope": "Liquid-retaining dry HE limit only; all-vapour equilibrium needs explicit finite-extinction/tail closure.",
+      "state": {
+        "dry_air_mass_kg": 1e-08,
+        "gas_temperature_K": 220.8582426226949,
+        "generated_vapour_nh3_mass_kg": 3.1766555293403907e-09,
+        "liquid_mass_kg": 4.143622749104264e-08,
+        "liquid_temperature_K": 220.8582426226949,
+        "primary_vapour_nh3_mass_kg": 0.0,
+        "released_fraction": 0.07120489227044617,
+        "time_s": null,
+        "vapour_nh3_mass_kg": 3.1766555293403907e-09
+      },
+      "status": "HE_LIQUID_EQUILIBRIUM_REFERENCE_NOT_PHYSICALLY_VALIDATED",
+      "total_enthalpy_residual_J": -5.157436977487606e-13
+    },
+    "released_fraction_difference": -2.2770061824939347e-07
+  },
+  "scope": [
+    "Exact T_sat(P) is retained at initialization; no temperature nudge.",
+    "Analytic endpoint assumes inverse mass rate and heat-per-mass vanish at x=0 under this closure.",
+    "HE comparison is an internal limiting-behaviour control following HSE R1003, not independent physical validation.",
+    "Finite-extinction tail is admitted only after all-gas HE branch classification and is a local-asymptotic numerical closure.",
+    "Dry-air mass per unit is explicit. No entrainment, air allocation, water, condensation, VLE, nozzle, plume, PSS handoff, recipient, or physical-validation claim."
+  ]
+}

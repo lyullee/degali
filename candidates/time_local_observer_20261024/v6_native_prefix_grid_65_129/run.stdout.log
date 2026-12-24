@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETED_SYNTHETIC_NATIVE_GRID_65_129",
+  "common_supported_65_to_129_count": 12,
+  "all_common_supported_65_to_129_pass_1pct": true,
+  "observer_failure_counts": {
+    "n65_a_300": 0,
+    "n65_b_300": 0,
+    "n65_a_600": 0,
+    "n65_b_600": 0,
+    "n129_a_300": 0,
+    "n129_b_300": 0,
+    "n129_a_600": 0,
+    "n129_b_600": 0
+  }
+}

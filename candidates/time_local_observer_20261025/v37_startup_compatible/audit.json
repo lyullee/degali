@@ -1,0 +1,6 @@
+{
+  "startup_detection": 0.0,
+  "startup_command": 3.0,
+  "schema_keys_present": true,
+  "opening_scope": "boundary-opening command only; caller owns leak/pool/source physics"
+}

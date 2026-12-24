@@ -1,0 +1,118 @@
+{
+  "schema": "frozen-namespace-parity-candidate/v1",
+  "purpose": "Run unchanged public legacy parity declarations against the actual frozen package under a namespace-only adapter. This is not automatic validation transfer from public DEGALI to the frozen CausalNativeSource branch.",
+  "evidence": {
+    "original_test_path": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\tests\\test_reference_parity.py",
+    "original_test_sha256": "717d23ef6dbdd23113a6e3f7116df958d0f9becd94c41636b1f492defb0553c0",
+    "frozen_package_path": "C:\\Users\\lyul\\Desktop\\DocuData\\암모니아_혼소\\07_위험성평가\\results\\ress_revision_20261023\\causal_native_source_candidate\\degadisx_pkg\\degadisx",
+    "frozen_package_tree_sha256": "027c72f8f761399708b5765dadde3af1ffbfc6b55d0e77620522eb9607875ecd",
+    "public_oracle_reference_path": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\src\\degali\\validation\\reference.py",
+    "public_oracle_reference_sha256": "5a04db77c5a91a2684b0cb6d24507a6595bad7761ff5fe184af3caf1966d1a3e",
+    "native_oracle_root_path": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\reference",
+    "native_fortran_inputs_sha256": "558c9befc6bf6964fa500556e4d0a4bca3582c4c8dac0d55d9b0c350ec5b49cb",
+    "native_testcase_corpus_sha256": "2b69eb1964670ed54433d0de741f4ff4496516f7f5b4a620b6a1177cbf2cf963",
+    "native_oracle_hash_scope": "fortran/ source inputs excluding mutable fortran/bin and fortran/obj, plus testcases/ corpus; runtime include-case aliases and build products are intentionally outside these immutable-input digests. Files are ordered by lower-cased relative path components before hashing, so the digest is invariant to Windows versus case-sensitive Linux path ordering.",
+    "path_order_portability_evidence": {
+      "path": "C:\\Users\\lyul\\Desktop\\DocuData\\암모니아_혼소\\07_위험성평가\\results\\ress_revision_20261024\\nurion_frozen_parity_20261025\\hash_order_diagnosis.json",
+      "sha256": "eb2b4a7d23f75744dd9ecde95f2b4d1cddf8d4f27c57766ccf86ef4bceaf88c5",
+      "finding": "102 immutable native input files had identical bytes. Windows-normalized order reproduces manifest 558c9bef..., while raw POSIX order produces 0ce47dc4.... The initial NuRION stop was preflight only, not a numerical or physical test failure."
+    },
+    "frozen_blanket_sha256": "3da0cd833abb1737007e6bc8420bc51fd87d1b55813b272c1b6aa4b23069098d",
+    "frozen_thermo_sha256": "7c8314b049611f053b45c5695f248b881e30385e4ab7534772af73b981c66984",
+    "frozen_python_files_sha256": {
+      "__init__.py": "218145fc60be7b880dbedc69ec96a5a1715f0347a887eceb791654d1fc240d18",
+      "cli.py": "5c71d538525d3405a25be0e60db4b6d1c6e844784c4ad74d73f5edd37e8f92c5",
+      "core/__init__.py": "1161ec44bf90562ef13f20434cd766a2eccdbb858eb8a4d9982dfa61bb9d2596",
+      "core/atmosphere.py": "47e1ddecfe49651a94f0f2a646c3f5f3466d3d1ee52290134a891bb71dc410b9",
+      "core/blanket.py": "3da0cd833abb1737007e6bc8420bc51fd87d1b55813b272c1b6aa4b23069098d",
+      "core/closures.py": "5e1aad0e3caf031bd78de9af8d686720ef332da4fcf045d7c18ce937c11e0315",
+      "core/constants.py": "24319cc3b3202f778be34153e4a6ee7a542568cb5ecef3c364da205525aa5daf",
+      "core/crfg.py": "cfde40c9185b142b8f09afae71082894d38f7dd181aa974da58d29661d4c582d",
+      "core/dose.py": "80a8de94ec07545de938eec650426bfd959d7a374f05979c9a1bce1501851363",
+      "core/downwind.py": "1e477a852994c25dd877e70c53fc9ad2fe9321e8f4e67761b0a90ae3669b9f36",
+      "core/driver.py": "6f490a84ed0d27ffbdc54652f1111b4c5e169b1578442022b50b6270524b130d",
+      "core/entrainment.py": "0caf9b7c2fd29a15952231794a76e440eef4a73733b0febd0a07f57b203d56a7",
+      "core/fluids.py": "72ac3d349bbb72096d2871d1f8e8ef54af267a42a8f3cfe4d7cb6f777f9a8217",
+      "core/jetplume.py": "865a2c7c4d1999c6ced300f72df1e219000d9e5ae98e8591ed9665d957d8dc3c",
+      "core/numerics.py": "08415ff4d2ea6363f4b6eb33f9b36a86c1aa22ee8ea53ea3a2d40c77b519c7c1",
+      "core/observer.py": "4f29bdb18c498333759f3743bf07983ac62563a3fb2d43ac3d2b03a4f85aaeca",
+      "core/rkgst.py": "79b49b7f18b20a8a3aa0935045188d979f2660ee22b6969486183a3b1f1b5932",
+      "core/steady.py": "86bfa7b7404b160ae184d10f7bbc06ac4836aa4d6ca828b7ac19832b08fc28c8",
+      "core/szf.py": "c7507b4adb803a56a1829f80fb6185415ea7c97b56955db1c5f9ce0e53c533d4",
+      "core/thermo.py": "7c8314b049611f053b45c5695f248b881e30385e4ab7534772af73b981c66984",
+      "core/timesort.py": "2c91fad9cf91228400c981c618080c8f786fe815e4b1b4bb5666fd1c162c7ad3",
+      "core/transient.py": "04843c01f43cdf78497912177ec155a8e703194f83ceb3427f9444f02a419059",
+      "io/__init__.py": "a386137a77be0d79d7b10e7aad853b9096d723a64237fbd2c662452c1892ef33",
+      "io/bridge.py": "5006d912fc8221efa0a1833f9230c67812138153695b95aeb06cba401478d696",
+      "io/inp.py": "34cffaaa1ee9da50380cbbf48cdbb213c55ae93d9287b34aa567262f8bcd08d8",
+      "io/jetdeck.py": "0b7661874ab8e3b200c491255c015ba46cced851e8e10503fc13502adecc7dae",
+      "io/params.py": "69e738b7d7d9bb74f7a7898fd4ce77015cb03fda0d6e75639d3d25827f29b0ca",
+      "io/tr2.py": "e8e4b073660c65f88a438d21fa50740b37f9ff3d49b52b86f54440da3958bb28",
+      "lh2pool.py": "8f4ffd9f17f4e74515bf4da5836212a94f732563c3f45522d1307769a9c31e00",
+      "run.py": "0ab08a838d8bb75e1fcad24047cd5fba663e82016665eb88461b074dd48722c7",
+      "source_ledger.py": "4542eba9caaacce9fcec2e312967de9d1da12bbae6dffe39f703d5e8a7652135"
+    }
+  },
+  "harness_contract": {
+    "original_assertion_values_changed": false,
+    "original_tolerances_changed": false,
+    "original_fixture_parameters_changed": false,
+    "frozen_package_modified": false,
+    "zero_value_fixture_substitution": false,
+    "skip_substitution": false,
+    "sole_non_frozen_import": "The original immutable degali.validation.reference native-Fortran oracle helper is explicitly mapped because frozen DEGADISx contains no validation package. It supplies Reference and TEST_CASES only; no public DEGALI solver module is imported.",
+    "field_trial_section": "not loaded; it depends on an absent frozen validation package and is outside all declared groups"
+  },
+  "groups": {
+    "direct_component": {
+      "classification": "PACKAGE_COMPONENT_IDENTITY_ONLY",
+      "reason": "The named core and I/O modules are byte-identical in public and frozen packages. Passing does not validate CausalNativeSource.",
+      "tests": [
+        "test_stability_defaults_table", "test_psi_neutral_is_zero", "test_friction_velocity", "test_alpha_legacy_matches_fortran", "test_alpha_modern_within_original_tolerance", "test_gammaf", "test_phif_all_prescriptions", "test_phif_rejects_bad_flag", "test_phihat", "test_phihat_neutral_cloud", "test_surfac_all_prescriptions", "test_surfac_no_transfer_when_surface_colder", "test_surfac_disabled_paths", "test_rkgst_quadrature", "test_zbrent_precision_floor", "test_inp_reader_scalars", "test_inp_reader_source_table", "test_inp_round_trip", "test_er2_reader", "test_tr2_reader", "test_gaminc_is_unregularised", "test_series_overflow_guard", "test_fluid_resolver"
+      ]
+    },
+    "legacy_route": {
+      "classification": "FROZEN_LEGACY_ROUTE_REQUIRES_ACTUAL_ORACLE_RUN",
+      "reason": "Frozen blanket, thermo, driver, observer, transient and run differ from public. Keep original values and tolerances; classify only actual results as pass/fail. These tests do not validate the CausalNativeSource own-RK path.",
+      "tests": [
+        "test_fortran_reproduces_epa_golden", "test_reference_enthalpies", "test_adiabatic_table_matches_setden", "test_setden_single_precision_grid_quirk", "test_adiabatic_lookups_are_self_consistent", "test_blanket_initial_conditions", "test_blanket_derivatives_gravity_slumping", "test_blanket_derivatives_momentum_balance", "test_blanket_clamps_radius_to_pool", "test_rkgst_step_sequence_matches", "test_source_parameter_table", "test_gen3_vectors_match_handoff", "test_secondary_source_summary", "test_steady_exit_recomputes_qstar_from_primary_rate", "test_szf", "test_adiabat_treats_wa_as_input", "test_pss_derivatives", "test_ssg_derivatives", "test_deg2s_rebuilds_the_mixing_table", "test_downwind_profile", "test_flammable_mass", "test_lfl_distance", "test_added_heat_integral_is_tolerance_limited", "test_transient_case_is_not_steady_state", "test_observer_release_window", "test_observer_kinematics_and_crossings", "test_ob_derivatives", "test_obout_keeps_the_last_valid_layer", "test_plume_seeding_per_observer", "test_rhoe_is_a_fixed_scalar_not_the_table", "test_transient_field", "test_sort_times_match", "test_snapshot_structure", "test_snapshot_extent", "test_snapshot_peak_concentration", "test_flammable_mass_history", "test_along_wind_correction_can_be_disabled", "test_receptor_times", "test_dose_history", "test_dose_matches_snapshot_peak", "test_run_steady_matches_the_staged_path", "test_run_steady_uses_shipped_defaults", "test_run_transient_and_dose"
+      ]
+    },
+    "jet": {
+      "classification": "SEPARATE_FROZEN_JET_ROUTE",
+      "reason": "Frozen jetplume.py differs from public and CausalNativeSource does not invoke JETPLU. Preserve current ex1/ex3 failures separately; do not infer causal-source behavior.",
+      "tests": [
+        "test_jet_initial_conditions", "test_jet_trajectory", "test_jet_touchdown", "test_ellipse_against_closed_forms", "test_ino_reader", "test_bridge_scalars", "test_bridge_source_table", "test_bridge_density_table", "test_bridge_refuses_a_plume_that_never_lands", "test_jet_to_ground_pipeline", "test_run_jet_and_bridge", "test_run_jet_to_ground_refuses_a_plume_that_stays_aloft"
+      ]
+    },
+    "api_inapplicable": {
+      "classification": "API_INAPPLICABLE",
+      "reason": "Frozen run._require_legacy deliberately rejects non-legacy/CoolProp routes. These cannot be hidden behind a skip, xfail, altered threshold, or substitute backend.",
+      "tests": [
+        "test_coolprop_backend_selection", "test_coolprop_runs_every_case_type", "test_jet_decks_ignore_the_backend", "test_cli_backend_option", "test_coolprop_grid_survives_a_two_phase_gap", "test_coolprop_grid_is_built_once"
+      ]
+    }
+  },
+  "unavailable_fixture": {
+    "test": "test_measured_pipe_source_is_topology_aware",
+    "required_path": "reference/preslhy/measured_pipe_source_2026-09-05.json",
+    "policy": "Do not synthesize a value, do not replace it with zero, and do not mark it skipped. Record it as a portable-package fixture failure until the original artifact is supplied."
+  },
+  "causal_native_source_handoff": {
+    "source_file": "C:\\Users\\lyul\\Desktop\\DocuData\\암모니아_혼소\\07_위험성평가\\results\\ress_revision_20261023\\causal_native_source_candidate\\causal_native_source.py",
+    "source_sha256": "af79a125fc248fd0ac09a0d0d1a3d6cd85b617b2b0608d8f991b42b0f8e730aa",
+    "test_file": "C:\\Users\\lyul\\Desktop\\DocuData\\암모니아_혼소\\07_위험성평가\\results\\ress_revision_20261023\\causal_native_source_candidate\\test_causal_native_source.py",
+    "test_sha256": "97ea4dfc4d77d50fedbc31c226d31f3ff205299498073a5c7265fecf0673bb8d",
+    "current_execution_evidence": {
+      "path": "C:\\Users\\lyul\\Desktop\\DocuData\\암모니아_혼소\\07_위험성평가\\results\\ress_revision_20261024\\actual_causal_source_tests_20261025.json",
+      "sha256": "5c15e72bcc66be8e3790813c61c9cda95884749a743ae18d1c9b0c6e8fd61f97",
+      "result": "15 passed in 2.41s under PYTHONDONTWRITEBYTECODE=1, PYTEST_DISABLE_PLUGIN_AUTOLOAD=1, and no cache provider",
+      "scope": "Causality, conservation, and refusal checks only; not native legacy parity or field concentration validation."
+    },
+    "frozen_source_consistency": "CausalNativeSource imports the frozen Blanket and its frozen Thermo dependency from the package hash above. It does not call frozen SourceRun, Downwind/PSS, TransientRun/observer, JETPLU, SourceLedger, or lh2pool.",
+    "actual_test_names": [
+      "test_same_prefix_different_future_native_states_raw_and_ledger_exact", "test_future_end_time_does_not_set_source_time_grid", "test_actual_dense_blanket_evolves_radius_and_inventory_without_seed", "test_streamed_checkpoints_match_same_anchored_grid", "test_native_radius_derivative_never_queries_future", "test_actual_variable_cold_enthalpy_not_clipped_at_fixed_gastem", "test_heat_and_water_exchange_accounted_in_dense_source", "test_local_handoff_species_flux_matches_native_wind_profile_integral", "test_invalid_enthalpy_fails_instead_of_clamping_or_returning_zero", "test_future_query_global_tend_and_invalid_advance_rejected", "test_default_native_blanket_does_not_enable_candidate_energy_flags", "test_native_srccut_residual_exported_as_mass_packet_not_discarded", "test_held_telemetry_prefix_unchanged_by_future_samples", "test_two_phase_primary_is_withheld_not_silently_treated_as_gas", "test_actual_variable_cold_prefix_same_with_changed_future_forcing"
+    ],
+    "note": "The file currently contains 15 test functions including a two-phase-withholding test; do not describe it as 14 without stating the counted scope. None provides PSS or field-concentration qualification."
+  }
+}

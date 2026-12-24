@@ -33,11 +33,11 @@ from degali.validation.thorney_ti021 import (
 )
 try:
     from tools.audit_thorney_ti021_handoff_streaming_preflight import (
-        build_configuration,
+        TI021_SOLVER_WIND_HEADING_RELATIVE_DEG, build_configuration,
     )
 except ModuleNotFoundError:  # Direct ``python tools/<script>.py`` execution.
     from audit_thorney_ti021_handoff_streaming_preflight import (
-        build_configuration,
+        TI021_SOLVER_WIND_HEADING_RELATIVE_DEG, build_configuration,
     )
 
 
@@ -125,7 +125,7 @@ def run_inner_transient(
     finite_source_momentum_velocity_m_s: tuple[float, float, float] = (0.0, 0.0, 0.0),
     finite_source_total_mass_to_species_mass_ratio: float = 1.0,
     wind_speed_m_s: float = 3.9,
-    wind_heading_relative_deg: float = 6.1,
+    wind_heading_relative_deg: float = TI021_SOLVER_WIND_HEADING_RELATIVE_DEG,
     receptor_vertical_sampling: str = "cell_center",
     finite_source_release_shape: str = "constant",
     finite_source_sigma_xyz_m: tuple[float, float, float] | None = None,
@@ -702,8 +702,12 @@ def main() -> int:
         help="explicit wind prior; default is the report-scale 3.9 m/s",
     )
     parser.add_argument(
-        "--wind-heading-relative-deg", type=float, default=6.1,
-        help="explicit wind heading relative to solver +x; default is report-scale 6.1 deg",
+        "--wind-heading-relative-deg", type=float,
+        default=TI021_SOLVER_WIND_HEADING_RELATIVE_DEG,
+        help=(
+            "explicit heading in solver +x/+q coordinates; default +6.1 deg "
+            "is the report's site-frame -6.1 deg after q=-site_x conversion"
+        ),
     )
     parser.add_argument(
         "--receptor-vertical-sampling",

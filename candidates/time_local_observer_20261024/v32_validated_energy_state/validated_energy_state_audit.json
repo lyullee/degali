@@ -1,0 +1,58 @@
+{
+  "candidate": "v32_validated_energy_state",
+  "disclosure": {
+    "mixture_VLE": false,
+    "pdiag_policy": "bounded ideal-gas diagnostic plus pure-NH3 saturation screen; not NH3-air VLE",
+    "source_handoff": false
+  },
+  "malformed_state_regression": [
+    {
+      "case": "nan_energy",
+      "status": "REJECTED",
+      "reason": "SUPPLIED_ENERGY_NONFINITE"
+    },
+    {
+      "case": "energy_shape",
+      "status": "REJECTED",
+      "reason": "SUPPLIED_ENERGY_SHAPE_MISMATCH"
+    },
+    {
+      "case": "energy_mismatch",
+      "status": "REJECTED",
+      "reason": "SUPPLIED_ENERGY_TEMPERATURE_COMPOSITION_INCONSISTENT"
+    },
+    {
+      "case": "fingerprint_missing",
+      "status": "REJECTED",
+      "reason": "SUPPLIED_ENERGY_CONTRACT_FINGERPRINT_MISMATCH"
+    },
+    {
+      "case": "fingerprint_wrong",
+      "status": "REJECTED",
+      "reason": "SUPPLIED_ENERGY_CONTRACT_FINGERPRINT_MISMATCH"
+    },
+    {
+      "case": "pdiag_high",
+      "status": "REJECTED",
+      "reason": "DIAGNOSTIC_PRESSURE_OUTSIDE_CONTRACT"
+    },
+    {
+      "case": "pure_saturation",
+      "status": "REJECTED",
+      "reason": "PURE_NH3_SATURATION_DIAGNOSTIC_REJECTED"
+    }
+  ],
+  "valid_initialise_and_increment": {
+    "explicit_none_initialisation_fingerprint_matches": true,
+    "increment_advance_energy_reconstruction": 4.656612873077393e-10,
+    "output_fingerprint_matches": true,
+    "pdiag_range_pa": [
+      110712.24729970776,
+      116570.33612362185
+    ],
+    "closed_energy_change_abs": 0.0
+  },
+  "summary": {
+    "all_malformed_rejected": true
+  }
+}

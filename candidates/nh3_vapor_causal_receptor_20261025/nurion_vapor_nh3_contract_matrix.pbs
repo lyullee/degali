@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N ress_nh3_contract
+#PBS -q normal
+#PBS -l select=1:ncpus=8:mpiprocs=1:ompthreads=1
+#PBS -l walltime=01:00:00
+#PBS -J 0-4
+#PBS -j oe
+
+# Independent software-contract checks; this file never submits itself.
+set -euo pipefail
+: "${DEGALI_REPOSITORY_ROOT:?portable repository copy required}"
+: "${RESS_STUDY_ROOT:?portable study-input root required}"
+: "${RESS_CANDIDATE_ROOT:?portable candidate directory required}"
+: "${RESS_OUTPUT_ROOT:?new writable output directory required}"
+: "${RESS_PYTHON:?Python with numpy/scipy required}"
+
+CASES=(time_refinement space_refinement field_slice thermo_phase prefix_isolation)
+INDEX="${PBS_ARRAY_INDEX:-0}"
+CASE="${CASES[$INDEX]}"
+export PYTHONDONTWRITEBYTECODE=1
+export DEGALI_REPOSITORY_ROOT RESS_STUDY_ROOT
+export PYTHONPATH="${RESS_CANDIDATE_ROOT}:${DEGALI_REPOSITORY_ROOT}/candidates/time_local_observer_20261025/v40_local_packet_native_pss:${DEGALI_REPOSITORY_ROOT}/tools:${RESS_STUDY_ROOT}/results/ress_revision_20261023/causal_native_source_candidate:${RESS_STUDY_ROOT}/results/ress_revision_20261023/causal_native_source_candidate/degadisx_pkg:${PYTHONPATH:-}"
+
+mkdir -p "${RESS_OUTPUT_ROOT}"
+"${RESS_PYTHON}" "${RESS_CANDIDATE_ROOT}/run_contract_matrix.py" \
+  --case "${CASE}" --output "${RESS_OUTPUT_ROOT}/contract_${CASE}.json"

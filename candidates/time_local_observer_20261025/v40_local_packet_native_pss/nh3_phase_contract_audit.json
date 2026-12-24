@@ -1,0 +1,30 @@
+{
+  "schema": "nh3-legacy-pss-phase-capability-audit/v1",
+  "candidate": "v40 local packet native PSS",
+  "native_thermo_backend": "legacy (fixed by CausalNativeSource)",
+  "fixture_fracv_nonzero_count": 0,
+  "fixture_fracv_values": [
+    0.0
+  ],
+  "fixture_phase_status": "WITHHELD_NH3_PHASE_AND_ENTHALPY_REFERENCE_UNDECLARED",
+  "reason": "fracv field is not an NH3 liquid/aerosol mass contract and legacy thermo has no distinct liquid-NH3 transport phase",
+  "required_for_any_gas_only_bridge": [
+    "declared vapor-NH3 mass",
+    "legacy ambient-mixture enthalpy conversion",
+    "legacy contaminant-gas density/source-state conversion"
+  ],
+  "captured_liquid_note": "all-liquid-captured is not selected or treated as a PSS pass; it requires a separate pool/evaporation route",
+  "airborne_liquid_rejection_regression": true,
+  "gas_only_unmapped_reference_status": "WITHHELD_ENTHALPY_REFERENCE_TRANSFORM_REQUIRED",
+  "source_hashes": {
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\causal_native_source_candidate\\degadisx_pkg\\degadisx\\core\\thermo.py": "7c8314b049611f053b45c5695f248b881e30385e4ab7534772af73b981c66984",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\causal_native_source_candidate\\causal_native_source.py": "af79a125fc248fd0ac09a0d0d1a3d6cd85b617b2b0608d8f991b42b0f8e730aa"
+  },
+  "input_hashes": {
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\design.json": "f2f570f8cec6bec45a93880043deb9f25c39acd91e41387b2e674a2d067ace89",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\case_template.json": "343e1151521b9eecd9549423a29339f5575b3df3077691f0641360a0a3b06960",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak.npz": "fab9aabeba575c5a6a4287772b6d6bab4137e5980e52c78fbd0995dfde2b1e18",
+    "C:\\Users\\lyul\\Desktop\\DocuData\\\uc554\ubaa8\ub2c8\uc544_\ud63c\uc18c\\07_\uc704\ud5d8\uc131\ud3c9\uac00\\results\\ress_revision_20261023\\source_history_comparison\\cold\\rectangle_peak\\transport\\rectangle_peak_f2f570f8_63e86cb8_v174.er1": "c8d5035479bf7c853c2f992be9a624bcea83a4e29597fd609c170d8d70d6641b"
+  },
+  "promotion": "WITHHELD; v40 numerical packet closure does not establish NH3 multiphase physical applicability"
+}

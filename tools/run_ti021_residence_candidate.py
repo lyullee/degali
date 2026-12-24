@@ -86,6 +86,14 @@ def main() -> None:
     parser.add_argument("--return-offset-m", type=float, default=None)
     parser.add_argument("--return-sigma-m", type=float, default=None)
     parser.add_argument("--shelter-strength", type=float, default=None)
+    parser.add_argument(
+        "--cavity-stagnation-strength", type=float, default=None,
+        help=(
+            "front-tip obstacle stagnation fraction in [0, 1]; this slows "
+            "the carrier only inside the registered cavity before it splits "
+            "around the wall"
+        ),
+    )
     parser.add_argument("--entrainment-coefficient", type=float, default=None)
     parser.add_argument("--entrainment-far-coefficient", type=float, default=None)
     parser.add_argument("--entrainment-relaxation-time-s", type=float, default=None)
@@ -441,6 +449,7 @@ def main() -> None:
         "wake_length_m",
         "wake_base_width_m",
         "wake_spread_slope",
+        "cavity_stagnation_strength",
     )
     aliased_overrides.update({
         name: getattr(args, name) for name in direct_overrides

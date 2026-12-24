@@ -1,0 +1,31 @@
+{
+  "schema": "NH3_COOLPROP_DRY_AIR_DROPLET_V1",
+  "screen_case": {
+    "ambient_pressure_Pa": 101325.0,
+    "ambient_temperature_K": 300.0,
+    "liquid_temperature_K": 220.0,
+    "diameter_m": 0.001
+  },
+  "dry_air_grid": {
+    "liquid_temperature_K": [200.0, 210.0, 220.0, 230.0],
+    "ambient_temperature_K": [260.0, 300.0, 340.0],
+    "diameter_m": [0.00025, 0.0005, 0.001],
+    "pressure_Pa": 101325.0,
+    "until_s": 0.01,
+    "dt_s": 0.001
+  },
+  "refinement": {
+    "liquid_temperature_K": 220.0,
+    "ambient_temperature_K": 300.0,
+    "diameter_m": 0.001,
+    "pressure_Pa": 101325.0,
+    "until_s": 0.02,
+    "dt_s": [0.002, 0.001, 0.0005]
+  },
+  "criteria": {
+    "energy_residual_abs_J_max": 1e-09,
+    "property_relative_error_max": 1e-10,
+    "refined_diameter_relative_delta_max": 0.002
+  },
+  "scope": "CoolProp saturation NH3 and CoolProp air; RH=0; 0.8--2 bar and 200--350 K air only; no boiling/wet-air/fog/spray/rainout/PSS validation"
+}

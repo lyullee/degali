@@ -20,7 +20,9 @@ from degali.addons.binary_mixture_thermodynamics import BinaryIdealGasMixtureClo
 from degali.addons.finite_puff import GaussianPuffConfig,integrate_finite_gaussian_puff
 from degali.addons.finite_volume_initial_cloud_3d import RegularPolygonPrismInitialCloud
 from degali.addons.dense_layer_patch import solve_dense_layer_patch
-from degali.addons.hdf5_dense_layer_interface import Hdf5DenseLayerPacketSource
+from degali.addons.hdf5_dense_layer_interface import (
+    Hdf5DenseLayerPacketSource, Hdf5MultilayerPacketSource,
+)
 from degali.addons.dense_prism_integral import integrate_inertial_prism, prism_layer_inventory
 from degali.validation.thorney_ti021 import read_thorney_ti021_workbook
 
@@ -137,6 +139,7 @@ def exterior_trace(result,point,wind,h,handoff_time,transport='ambient_wind',
 def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         entrainment='constant',entrainment_coefficient=.1,
         entrainment_far_coefficient=None,entrainment_relaxation_time_s=60.0,
+        obstacle_pressure_drop_entrainment_coefficient=0.0,
         drag_coefficient=.2,
         domain_mode='local',source_mass_scale=1.0,
         source_spread_scale=1.0,
@@ -167,6 +170,7 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         initial_vertical_gaussian=True,
         vertical_mixing_diffusivity_m2_s=0.0,height_resolved_wall_flux=False,
          multilayer_entrainment_placement='top',
+        multilayer_species_flux_scheme='independent_rusanov',
         multilayer_horizontal_shear_fraction=0.0,
         multilayer_obstacle_crosswind_shear_rate_s_inv=0.0,
         multilayer_obstacle_crosswind_decay_length_m=70.0,
@@ -175,6 +179,7 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         obstacle_vertical_lift_decay_m=30.0,
         wall_impulse_vertical_lift_fraction=0.0,
         wall_impulse_elevated_transfer_fraction=0.0,
+        wall_impulse_elevated_capture_mode='adjacent_inventory',
         wall_impulse_elevated_state_mode='species_marker',
         wall_impulse_elevated_conserved_fraction=1.0,
         wall_flux_elevated_transfer_fraction=0.0,
@@ -245,6 +250,14 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         horizontal_diffusivity_m2_s=0.0,
         horizontal_diffusion_respect_walls=False,
         crosswind_diffusivity_factor=1.0,
+        obstacle_tke_enabled=False,
+        obstacle_tke_ambient_m2_s2=0.0,
+        obstacle_tke_mixing_length_m=1.0,
+        obstacle_tke_wall_production_coefficient=1.0,
+        obstacle_tke_shear_production_coefficient=1.0,
+        obstacle_tke_dissipation_coefficient=0.16431676725154984,
+        obstacle_tke_turbulent_schmidt_number=0.7,
+        obstacle_tke_maximum_diffusivity_m2_s=10.0,
         wake_deficit_strength=0.0,wake_length_m=1.0,wake_base_width_m=1.0,
         wake_spread_slope=0.0,wake_recirculation_strength=0.0,
         wake_meander_strength=0.0,wake_shedding_strouhal=0.2,
@@ -299,6 +312,8 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         exterior_lateral_diffusivity_factor=1.0,
         exterior_transport='ambient_wind',density_current_strength=1.0,
         handoff_interface_path=None,interface_x_m=None,
+        handoff_interface_z_resolved=False,interface_vertical_top_m=None,
+        handoff_interface_require_material_packet_provenance=True,
         wind_history_path=None,wind_history_component_mode='measured',
         wind_history_direction_offset_deg=0.0,
         wind_history_advection_reference_x_m=None,
@@ -365,6 +380,11 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
             or entrainment_far_coefficient < 0.0):
         raise ValueError(
             'entrainment_far_coefficient must be finite and non-negative')
+    if (not math.isfinite(obstacle_pressure_drop_entrainment_coefficient)
+            or obstacle_pressure_drop_entrainment_coefficient<0.0):
+        raise ValueError(
+            'obstacle_pressure_drop_entrainment_coefficient must be finite '
+            'and non-negative')
     if (not math.isfinite(entrainment_relaxation_time_s)
             or entrainment_relaxation_time_s <= 0.0):
         raise ValueError('entrainment_relaxation_time_s must be positive and finite')
@@ -699,6 +719,16 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
             'handoff_time_s':float(handoff_time),'footprint_sigma_m':sigma}
     wx,wy=curved_fence_faces(xe,ye,radius=wall_radius_m,height=wall_height_m)
     positions=np.array([(60.+s.local_y_m,320.-s.local_x_m,s.height_m) for s in dataset.dose_sensors])
+    if handoff_interface_z_resolved and handoff_interface_path is None:
+        raise ValueError('z-resolved interface requires handoff_interface_path')
+    if handoff_interface_z_resolved and vertical_layers <= 1:
+        raise ValueError('z-resolved interface requires vertical_layers > 1')
+    if handoff_interface_z_resolved and vertical_observation_profile != 'multilayer':
+        raise ValueError("z-resolved interface requires vertical_observation_profile='multilayer'")
+    if interface_vertical_top_m is not None and (
+            not math.isfinite(float(interface_vertical_top_m))
+            or float(interface_vertical_top_m) <= 0.0):
+        raise ValueError('interface_vertical_top_m must be positive and finite')
     interface_source=None
     if handoff_interface_path is not None:
         if interface_x_m is None:
@@ -707,8 +737,19 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         # (metadata ``inner_crosswind_origin_m=320``), whereas the layer patch
         # uses the global site y coordinate.
         interface_y_edges=(origin[1]+np.arange(ny+1,dtype=float)*h)-320.0
-        interface_source=Hdf5DenseLayerPacketSource(
-            handoff_interface_path,target_y_edges_m=interface_y_edges)
+        if handoff_interface_z_resolved:
+            vertical_top = float(interface_vertical_top_m)
+            interface_z_edges=np.linspace(0.0,vertical_top,vertical_layers+1)
+            interface_source=Hdf5MultilayerPacketSource(
+                handoff_interface_path,target_z_edges_m=interface_z_edges,
+                target_y_edges_m=interface_y_edges,
+                require_material_packet_provenance=(
+                    handoff_interface_require_material_packet_provenance))
+        else:
+            interface_source=Hdf5DenseLayerPacketSource(
+                handoff_interface_path,target_y_edges_m=interface_y_edges,
+                require_material_packet_provenance=(
+                    handoff_interface_require_material_packet_provenance))
     handoff_vertical_gaussian, handoff_vertical_top = _handoff_vertical_geometry(
         source_model, state, puff)
     resolved_initial_vertical_gaussian = (
@@ -732,6 +773,8 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         entrainment_coefficient=entrainment_coefficient,
         entrainment_far_coefficient=entrainment_far_coefficient,
         entrainment_relaxation_time_s=entrainment_relaxation_time_s,
+        obstacle_pressure_drop_entrainment_coefficient=(
+            obstacle_pressure_drop_entrainment_coefficient),
         drag_coefficient=drag_coefficient,
         vertical_observation_profile=vertical_observation_profile,
         dense_vertical_exponent=dense_vertical_exponent,
@@ -751,6 +794,7 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         vertical_layers=vertical_layers,
         vertical_mixing_diffusivity_m2_s=vertical_mixing_diffusivity_m2_s,
         multilayer_entrainment_placement=multilayer_entrainment_placement,
+        multilayer_species_flux_scheme=multilayer_species_flux_scheme,
         multilayer_horizontal_shear_fraction=(
             multilayer_horizontal_shear_fraction),
         multilayer_obstacle_crosswind_shear_rate_s_inv=(
@@ -763,6 +807,7 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         obstacle_vertical_lift_decay_m=obstacle_vertical_lift_decay_m,
         wall_impulse_vertical_lift_fraction=wall_impulse_vertical_lift_fraction,
         wall_impulse_elevated_transfer_fraction=wall_impulse_elevated_transfer_fraction,
+        wall_impulse_elevated_capture_mode=wall_impulse_elevated_capture_mode,
         wall_impulse_elevated_state_mode=wall_impulse_elevated_state_mode,
         wall_impulse_elevated_conserved_fraction=(
             wall_impulse_elevated_conserved_fraction),
@@ -882,11 +927,24 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         wall_overflow_side_gate_length_m=wall_overflow_side_gate_length_m,
         initial_vertical_gaussian=resolved_initial_vertical_gaussian,
         vertical_domain_top_m=(
-            handoff_vertical_top if source_model != 'gaussian' else None
+            float(interface_vertical_top_m) if handoff_interface_z_resolved
+            else (handoff_vertical_top if source_model != 'gaussian' else None)
         ),
         horizontal_diffusivity_m2_s=horizontal_diffusivity_m2_s,
         horizontal_diffusion_respect_walls=horizontal_diffusion_respect_walls,
         crosswind_diffusivity_factor=crosswind_diffusivity_factor,
+        obstacle_tke_enabled=obstacle_tke_enabled,
+        obstacle_tke_ambient_m2_s2=obstacle_tke_ambient_m2_s2,
+        obstacle_tke_mixing_length_m=obstacle_tke_mixing_length_m,
+        obstacle_tke_wall_production_coefficient=(
+            obstacle_tke_wall_production_coefficient),
+        obstacle_tke_shear_production_coefficient=(
+            obstacle_tke_shear_production_coefficient),
+        obstacle_tke_dissipation_coefficient=obstacle_tke_dissipation_coefficient,
+        obstacle_tke_turbulent_schmidt_number=(
+            obstacle_tke_turbulent_schmidt_number),
+        obstacle_tke_maximum_diffusivity_m2_s=(
+            obstacle_tke_maximum_diffusivity_m2_s),
         wake_deficit_strength=wake_deficit_strength,wake_length_m=wake_length_m,
         wake_base_width_m=wake_base_width_m,wake_spread_slope=wake_spread_slope,
         wake_center_xy_m=(60.,320.),wake_radius_m=50.,
@@ -952,7 +1010,8 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         exterior_reentry_delay_s=exterior_reentry_delay_s,
         exterior_reentry_sigma_m=exterior_reentry_sigma_m,
         interface_x_m=interface_x_m,
-        interface_source_callback=interface_source,
+        interface_source_callback=(None if handoff_interface_z_resolved else interface_source),
+        interface_multilayer_source_callback=(interface_source if handoff_interface_z_resolved else None),
         interface_time_offset_s=handoff_time,
         source_injection_callback=source_injection,
         cavity_geometry=cavity_geometry,
@@ -963,6 +1022,11 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
     if interface_source is not None:
         interface_diagnostics={
             'packet_schema':'degali.marked-layer-donor-packet.v1',
+            'material_packet_provenance_required':bool(
+                handoff_interface_require_material_packet_provenance),
+            'material_packet_provenance':interface_source.material_packet_provenance,
+            'packet_projection':('z-resolved conservative overlap' if handoff_interface_z_resolved
+                                 else 'vertically collapsed'),
             'component_order':['mixture_mass','species_mass','momentum_x','momentum_y'],
             'time_integration':'exact integral of piecewise linear donor rates',
             'donor_history_start_s':float(interface_source.time_s[0]),
@@ -1065,6 +1129,7 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         'handoff_vertical_domain_top_m':(
             None if handoff_vertical_top is None else float(handoff_vertical_top)),
         'multilayer_entrainment_placement':multilayer_entrainment_placement,
+        'multilayer_species_flux_scheme':multilayer_species_flux_scheme,
         'vertical_mixing_diffusivity_m2_s':float(vertical_mixing_diffusivity_m2_s),
         'multilayer_horizontal_shear_fraction':float(
             multilayer_horizontal_shear_fraction),
@@ -1080,6 +1145,7 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
             wall_impulse_vertical_lift_fraction),
         'wall_impulse_elevated_transfer_fraction':float(
             wall_impulse_elevated_transfer_fraction),
+        'wall_impulse_elevated_capture_mode':wall_impulse_elevated_capture_mode,
         'wall_impulse_elevated_state_mode':wall_impulse_elevated_state_mode,
         'wall_impulse_elevated_conserved_fraction':float(
             wall_impulse_elevated_conserved_fraction),
@@ -1221,6 +1287,19 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         'horizontal_diffusivity_m2_s':float(horizontal_diffusivity_m2_s),
         'horizontal_diffusion_respect_walls':horizontal_diffusion_respect_walls,
         'crosswind_diffusivity_factor':float(crosswind_diffusivity_factor),
+        'obstacle_tke_enabled':bool(obstacle_tke_enabled),
+        'obstacle_tke_ambient_m2_s2':float(obstacle_tke_ambient_m2_s2),
+        'obstacle_tke_mixing_length_m':float(obstacle_tke_mixing_length_m),
+        'obstacle_tke_wall_production_coefficient':float(
+            obstacle_tke_wall_production_coefficient),
+        'obstacle_tke_shear_production_coefficient':float(
+            obstacle_tke_shear_production_coefficient),
+        'obstacle_tke_dissipation_coefficient':float(
+            obstacle_tke_dissipation_coefficient),
+        'obstacle_tke_turbulent_schmidt_number':float(
+            obstacle_tke_turbulent_schmidt_number),
+        'obstacle_tke_maximum_diffusivity_m2_s':float(
+            obstacle_tke_maximum_diffusivity_m2_s),
         'wake_deficit_strength':float(wake_deficit_strength),
         'wake_length_m':float(wake_length_m),
         'wake_base_width_m':float(wake_base_width_m),
@@ -1362,6 +1441,8 @@ def run(output,*,h=5.,dt=.25,source_dt=.025,layer_wind='neutral_log',
         'entrainment_far_coefficient':(
             None if entrainment_far_coefficient is None
             else float(entrainment_far_coefficient)),
+        'obstacle_pressure_drop_entrainment_coefficient':float(
+            obstacle_pressure_drop_entrainment_coefficient),
         'entrainment_relaxation_time_s':float(entrainment_relaxation_time_s),
         'drag_coefficient':float(drag_coefficient),
         'source_momentum_and_mixture_mass_transferred':True,'energy_model':'isothermal; source enthalpy not advanced',
@@ -1422,6 +1503,7 @@ if __name__=='__main__':
     p.add_argument('--layer-wind',choices=['uniform','neutral_log'],default='neutral_log')
     p.add_argument('--entrainment',choices=['constant','parker_bulk_suppression'],default='constant')
     p.add_argument('--entrainment-coefficient',type=float,default=.1)
+    p.add_argument('--obstacle-pressure-drop-entrainment-coefficient',type=float,default=0.0)
     p.add_argument('--drag-coefficient',type=float,default=.2)
     p.add_argument('--domain-mode',choices=['local','sensor_envelope'],default='local')
     p.add_argument('--source-mass-scale',type=float,default=1.0)
@@ -1471,6 +1553,9 @@ if __name__=='__main__':
     p.add_argument('--vertical-mixing-diffusivity-m2-s',type=float,default=0.0)
     p.add_argument('--multilayer-entrainment-placement',
                    choices=['top','legacy_ground'],default='top')
+    p.add_argument('--multilayer-species-flux-scheme',
+                   choices=['independent_rusanov','coupled_carrier_upwind'],
+                   default='independent_rusanov')
     p.add_argument('--multilayer-horizontal-shear-fraction',type=float,default=0.0)
     p.add_argument('--multilayer-obstacle-crosswind-shear-rate-s-inv',type=float,default=0.0)
     p.add_argument('--multilayer-obstacle-crosswind-decay-length-m',type=float,default=70.0)
@@ -1530,9 +1615,13 @@ if __name__=='__main__':
     p.add_argument('--density-current-strength',type=float,default=1.0)
     p.add_argument('--handoff-interface-path',type=Path,default=None)
     p.add_argument('--interface-x-m',type=float,default=None)
+    p.add_argument('--handoff-interface-z-resolved',action='store_true',
+                   help='retain donor z bins in a multilayer receiver; pz remains audited, not evolved')
+    p.add_argument('--interface-vertical-top-m',type=float,default=None,
+                   help='receiver z extent for --handoff-interface-z-resolved')
     p.add_argument('--wind-speed-m-s',type=float,default=3.9);p.add_argument('--wind-angle-deg',type=float,default=6.1)
     p.add_argument('--layer-wind-speed-m-s',type=float,default=None)
     p.add_argument('--wall-height-m',type=float,default=5.0)
     p.add_argument('--wall-radius-m',type=float,default=50.0)
     p.add_argument('--gravity-scale',type=float,default=1.0)
-    a=p.parse_args();run(a.output,h=a.cell_size_m,dt=a.time_step_s,source_dt=a.source_time_step_s,layer_wind=a.layer_wind,entrainment=a.entrainment,entrainment_coefficient=a.entrainment_coefficient,drag_coefficient=a.drag_coefficient,domain_mode=a.domain_mode,source_mass_scale=a.source_mass_scale,source_spread_scale=a.source_spread_scale,source_longitudinal_scale=a.source_longitudinal_scale,source_crosswind_scale=a.source_crosswind_scale,source_initial_velocity_scale=a.source_initial_velocity_scale,source_release_duration_s=a.source_release_duration_s,puff_shear_entrainment_coefficient=a.puff_shear_entrainment_coefficient,puff_ambient_turbulence_coefficient=a.puff_ambient_turbulence_coefficient,puff_top_shear_entrainment_coefficient=a.puff_top_shear_entrainment_coefficient,puff_top_ambient_turbulence_coefficient=a.puff_top_ambient_turbulence_coefficient,puff_side_shear_entrainment_coefficient=a.puff_side_shear_entrainment_coefficient,puff_side_ambient_turbulence_coefficient=a.puff_side_ambient_turbulence_coefficient,puff_gravity_spreading_coefficient=a.puff_gravity_spreading_coefficient,puff_form_drag_coefficient=a.puff_form_drag_coefficient,handoff_radius_m=a.handoff_radius_m,vertical_observation_profile=a.vertical_observation_profile,dense_vertical_exponent=a.dense_vertical_exponent,vertical_grounding_exponent=a.vertical_grounding_exponent,vertical_elevated_fraction=a.vertical_elevated_fraction,wake_vertical_elevated_fraction=a.wake_vertical_elevated_fraction,wake_vertical_elevated_decay_m=a.wake_vertical_elevated_decay_m,wall_overtop_exponent=a.wall_overtop_exponent,wall_blockage_fraction=a.wall_blockage_fraction,vertical_tail_extension_m=a.vertical_tail_extension_m,vertical_tail_diffusivity_m2_s=a.vertical_tail_diffusivity_m2_s,mass_conserving_vertical_profile=a.mass_conserving_vertical_profile,vertical_observation_mode=a.vertical_observation_mode,vertical_observation_bins=a.vertical_observation_bins,vertical_observation_component_diagnostics=a.vertical_observation_component_diagnostics,vertical_layers=a.vertical_layers,initial_vertical_gaussian=a.initial_vertical_gaussian,vertical_mixing_diffusivity_m2_s=a.vertical_mixing_diffusivity_m2_s,multilayer_entrainment_placement=a.multilayer_entrainment_placement,multilayer_horizontal_shear_fraction=a.multilayer_horizontal_shear_fraction,multilayer_obstacle_crosswind_shear_rate_s_inv=a.multilayer_obstacle_crosswind_shear_rate_s_inv,multilayer_obstacle_crosswind_decay_length_m=a.multilayer_obstacle_crosswind_decay_length_m,multilayer_relative_transport_interval_s=a.multilayer_relative_transport_interval_s,height_resolved_wall_flux=a.height_resolved_wall_flux,wall_tangential_bypass_fraction=a.wall_tangential_bypass_fraction,wall_tip_bypass_fraction=a.wall_tip_bypass_fraction,wall_tip_bypass_power=a.wall_tip_bypass_power,wall_overflow_capture_fraction=a.wall_overflow_capture_fraction,wall_overflow_return_rate_s_inv=a.wall_overflow_return_rate_s_inv,wall_overflow_side_gate_length_m=a.wall_overflow_side_gate_length_m,horizontal_diffusivity_m2_s=a.horizontal_diffusivity_m2_s,horizontal_diffusion_respect_walls=a.horizontal_diffusion_respect_walls,crosswind_diffusivity_factor=a.crosswind_diffusivity_factor,wake_deficit_strength=a.wake_deficit_strength,wake_length_m=a.wake_length_m,wake_base_width_m=a.wake_base_width_m,wake_spread_slope=a.wake_spread_slope,wake_recirculation_strength=a.wake_recirculation_strength,wake_meander_strength=a.wake_meander_strength,wake_shedding_strouhal=a.wake_shedding_strouhal,wake_meander_phase_deg=a.wake_meander_phase_deg,cavity_shelter_strength=a.cavity_shelter_strength,cavity_entrainment_factor=a.cavity_entrainment_factor,cavity_core_entrainment_reduction=a.cavity_core_entrainment_reduction,cavity_vertical_exponent=a.cavity_vertical_exponent,cavity_vertical_mixing_factor=a.cavity_vertical_mixing_factor,cavity_backflow_strength=a.cavity_backflow_strength,cavity_backflow_rate_s_inv=a.cavity_backflow_rate_s_inv,cavity_backflow_frame=a.cavity_backflow_frame,cavity_stagnation_strength=a.cavity_stagnation_strength,cavity_radius_m=a.cavity_radius_m,cavity_vortex_rate_s_inv=a.cavity_vortex_rate_s_inv,cavity_vortex_strength=a.cavity_vortex_strength,cavity_reservoir_capture_rate_s_inv=a.cavity_reservoir_capture_rate_s_inv,cavity_reservoir_return_rate_s_inv=a.cavity_reservoir_return_rate_s_inv,cavity_reservoir_capture_mode=a.cavity_reservoir_capture_mode,cavity_reservoir_vertical_capture_mode=a.cavity_reservoir_vertical_capture_mode,cavity_reservoir_return_sigma_m=a.cavity_reservoir_return_sigma_m,cavity_reservoir_return_radius_m=a.cavity_reservoir_return_radius_m,cavity_reservoir_return_offset_m=a.cavity_reservoir_return_offset_m,cavity_reservoir_return_crosswind_scale=a.cavity_reservoir_return_crosswind_scale,cavity_reservoir_face_return_fraction=a.cavity_reservoir_face_return_fraction,cavity_reservoir_capture_radius_m=a.cavity_reservoir_capture_radius_m,cavity_reservoir_start_time_s=a.cavity_reservoir_start_time_s,cavity_return_streamwise_bias=a.cavity_return_streamwise_bias,cavity_align_with_wind=a.cavity_align_with_wind,exterior_lateral_diffusivity_factor=a.exterior_lateral_diffusivity_factor,exterior_transport=a.exterior_transport,density_current_strength=a.density_current_strength,handoff_interface_path=a.handoff_interface_path,interface_x_m=a.interface_x_m,wind_speed_m_s=a.wind_speed_m_s,layer_wind_speed_m_s=a.layer_wind_speed_m_s,wind_angle_deg=a.wind_angle_deg,wall_height_m=a.wall_height_m,wall_radius_m=a.wall_radius_m,gravity_scale=a.gravity_scale,source_model=a.source_model,source_front_profile=a.source_front_profile,source_initial_radius_m=a.source_initial_radius_m,observation_species_mode=a.observation_species_mode,source_radial_damping_coefficient=a.source_radial_damping_coefficient,source_radial_damping_aspect_ratio=a.source_radial_damping_aspect_ratio,source_minimum_height_m=a.source_minimum_height_m,source_wind_scale=a.source_wind_scale)
+    a=p.parse_args();run(a.output,h=a.cell_size_m,dt=a.time_step_s,source_dt=a.source_time_step_s,layer_wind=a.layer_wind,entrainment=a.entrainment,entrainment_coefficient=a.entrainment_coefficient,obstacle_pressure_drop_entrainment_coefficient=a.obstacle_pressure_drop_entrainment_coefficient,drag_coefficient=a.drag_coefficient,domain_mode=a.domain_mode,source_mass_scale=a.source_mass_scale,source_spread_scale=a.source_spread_scale,source_longitudinal_scale=a.source_longitudinal_scale,source_crosswind_scale=a.source_crosswind_scale,source_initial_velocity_scale=a.source_initial_velocity_scale,source_release_duration_s=a.source_release_duration_s,puff_shear_entrainment_coefficient=a.puff_shear_entrainment_coefficient,puff_ambient_turbulence_coefficient=a.puff_ambient_turbulence_coefficient,puff_top_shear_entrainment_coefficient=a.puff_top_shear_entrainment_coefficient,puff_side_shear_entrainment_coefficient=a.puff_side_shear_entrainment_coefficient,puff_top_ambient_turbulence_coefficient=a.puff_top_ambient_turbulence_coefficient,puff_side_ambient_turbulence_coefficient=a.puff_side_ambient_turbulence_coefficient,puff_gravity_spreading_coefficient=a.puff_gravity_spreading_coefficient,puff_form_drag_coefficient=a.puff_form_drag_coefficient,handoff_radius_m=a.handoff_radius_m,vertical_observation_profile=a.vertical_observation_profile,dense_vertical_exponent=a.dense_vertical_exponent,vertical_grounding_exponent=a.vertical_grounding_exponent,vertical_elevated_fraction=a.vertical_elevated_fraction,wake_vertical_elevated_fraction=a.wake_vertical_elevated_fraction,wake_vertical_elevated_decay_m=a.wake_vertical_elevated_decay_m,wall_overtop_exponent=a.wall_overtop_exponent,wall_blockage_fraction=a.wall_blockage_fraction,vertical_tail_extension_m=a.vertical_tail_extension_m,vertical_tail_diffusivity_m2_s=a.vertical_tail_diffusivity_m2_s,mass_conserving_vertical_profile=a.mass_conserving_vertical_profile,vertical_observation_mode=a.vertical_observation_mode,vertical_observation_bins=a.vertical_observation_bins,vertical_observation_component_diagnostics=a.vertical_observation_component_diagnostics,vertical_layers=a.vertical_layers,initial_vertical_gaussian=a.initial_vertical_gaussian,vertical_mixing_diffusivity_m2_s=a.vertical_mixing_diffusivity_m2_s,multilayer_entrainment_placement=a.multilayer_entrainment_placement,multilayer_horizontal_shear_fraction=a.multilayer_horizontal_shear_fraction,multilayer_obstacle_crosswind_shear_rate_s_inv=a.multilayer_obstacle_crosswind_shear_rate_s_inv,multilayer_obstacle_crosswind_decay_length_m=a.multilayer_obstacle_crosswind_decay_length_m,multilayer_relative_transport_interval_s=a.multilayer_relative_transport_interval_s,height_resolved_wall_flux=a.height_resolved_wall_flux,wall_tangential_bypass_fraction=a.wall_tangential_bypass_fraction,wall_tip_bypass_fraction=a.wall_tip_bypass_fraction,wall_tip_bypass_power=a.wall_tip_bypass_power,wall_overflow_capture_fraction=a.wall_overflow_capture_fraction,wall_overflow_return_rate_s_inv=a.wall_overflow_return_rate_s_inv,wall_overflow_side_gate_length_m=a.wall_overflow_side_gate_length_m,horizontal_diffusivity_m2_s=a.horizontal_diffusivity_m2_s,horizontal_diffusion_respect_walls=a.horizontal_diffusion_respect_walls,crosswind_diffusivity_factor=a.crosswind_diffusivity_factor,wake_deficit_strength=a.wake_deficit_strength,wake_length_m=a.wake_length_m,wake_base_width_m=a.wake_base_width_m,wake_spread_slope=a.wake_spread_slope,wake_recirculation_strength=a.wake_recirculation_strength,wake_meander_strength=a.wake_meander_strength,wake_shedding_strouhal=a.wake_shedding_strouhal,wake_meander_phase_deg=a.wake_meander_phase_deg,cavity_shelter_strength=a.cavity_shelter_strength,cavity_entrainment_factor=a.cavity_entrainment_factor,cavity_core_entrainment_reduction=a.cavity_core_entrainment_reduction,cavity_vertical_exponent=a.cavity_vertical_exponent,cavity_vertical_mixing_factor=a.cavity_vertical_mixing_factor,cavity_backflow_strength=a.cavity_backflow_strength,cavity_backflow_rate_s_inv=a.cavity_backflow_rate_s_inv,cavity_backflow_frame=a.cavity_backflow_frame,cavity_stagnation_strength=a.cavity_stagnation_strength,cavity_radius_m=a.cavity_radius_m,cavity_vortex_rate_s_inv=a.cavity_vortex_rate_s_inv,cavity_reservoir_capture_rate_s_inv=a.cavity_reservoir_capture_rate_s_inv,cavity_reservoir_return_rate_s_inv=a.cavity_reservoir_return_rate_s_inv,cavity_reservoir_capture_mode=a.cavity_reservoir_capture_mode,cavity_reservoir_vertical_capture_mode=a.cavity_reservoir_vertical_capture_mode,cavity_reservoir_return_sigma_m=a.cavity_reservoir_return_sigma_m,cavity_reservoir_return_radius_m=a.cavity_reservoir_return_radius_m,cavity_reservoir_return_offset_m=a.cavity_reservoir_return_offset_m,cavity_reservoir_return_crosswind_scale=a.cavity_reservoir_return_crosswind_scale,cavity_reservoir_face_return_fraction=a.cavity_reservoir_face_return_fraction,cavity_reservoir_capture_radius_m=a.cavity_reservoir_capture_radius_m,cavity_reservoir_start_time_s=a.cavity_reservoir_start_time_s,cavity_return_streamwise_bias=a.cavity_return_streamwise_bias,cavity_align_with_wind=a.cavity_align_with_wind,exterior_lateral_diffusivity_factor=a.exterior_lateral_diffusivity_factor,exterior_transport=a.exterior_transport,density_current_strength=a.density_current_strength,handoff_interface_path=a.handoff_interface_path,interface_x_m=a.interface_x_m,handoff_interface_z_resolved=a.handoff_interface_z_resolved,interface_vertical_top_m=a.interface_vertical_top_m,wind_speed_m_s=a.wind_speed_m_s,layer_wind_speed_m_s=a.layer_wind_speed_m_s,wind_angle_deg=a.wind_angle_deg,wall_height_m=a.wall_height_m,wall_radius_m=a.wall_radius_m,gravity_scale=a.gravity_scale,source_model=a.source_model,source_front_profile=a.source_front_profile,source_initial_radius_m=a.source_initial_radius_m,observation_species_mode=a.observation_species_mode,source_radial_damping_coefficient=a.source_radial_damping_coefficient,source_radial_damping_aspect_ratio=a.source_radial_damping_aspect_ratio,source_minimum_height_m=a.source_minimum_height_m,source_wind_scale=a.source_wind_scale)

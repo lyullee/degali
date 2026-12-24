@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N ress_nh3_vapor_prefix
+#PBS -q normal
+#PBS -l select=1:ncpus=8:mpiprocs=1:ompthreads=1
+#PBS -l walltime=01:00:00
+#PBS -J 0-3
+#PBS -j oe
+
+# Submission is intentionally left to the study owner.  This job array runs
+# independent receptor distances only; no shared mutable output is used.
+set -euo pipefail
+
+: "${DEGALI_REPOSITORY_ROOT:?set to the portable repository copy}"
+: "${RESS_STUDY_ROOT:?set to the portable study-input root}"
+: "${RESS_CANDIDATE_ROOT:?set to this candidate's portable directory}"
+: "${RESS_OUTPUT_ROOT:?set to a new writable results directory}"
+: "${RESS_PYTHON:?set to a Python with numpy, scipy and pytest-compatible dependencies}"
+
+DISTANCES=(10 30 100 300)
+INDEX="${PBS_ARRAY_INDEX:-0}"
+DISTANCE="${DISTANCES[$INDEX]}"
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="${RESS_CANDIDATE_ROOT}:${DEGALI_REPOSITORY_ROOT}/candidates/time_local_observer_20261025/v40_local_packet_native_pss:${DEGALI_REPOSITORY_ROOT}/tools:${RESS_STUDY_ROOT}/results/ress_revision_20261023/causal_native_source_candidate:${RESS_STUDY_ROOT}/results/ress_revision_20261023/causal_native_source_candidate/degadisx_pkg:${PYTHONPATH:-}"
+
+"${RESS_PYTHON}" "${RESS_CANDIDATE_ROOT}/run_audit.py" \
+  --until-s 10 --distance-m "${DISTANCE}" --source-step-s 0.1 \
+  --pss-distance-step-m 0.25 --declared-vapour-nh3-kg 1.0 \
+  --output "${RESS_OUTPUT_ROOT}/vapor_nh3_prefix_distance_${DISTANCE}m.json"

@@ -14,6 +14,7 @@ import numpy as np
 from scipy.special import erfc,ndtr,erf
 from .binary_integral_puff import BinaryPuffThermodynamics
 from .conservative_column_observation import reconstruct_column
+from .obstacle_tke import ObstacleOneEquationTKE
 
 
 @dataclass
@@ -112,9 +113,23 @@ def _diffuse_horizontal_through_open_faces(q, height, *, dxx, dyy, dt_s,
     Outer faces have zero flux.  The returned blocked species throughput is
     an accumulated absolute transfer diagnostic, not a unique mass inventory.
     """
-    if min(dxx,dyy,dt_s)<0.0 or cell_size_m<=0.0:
+    dxx=np.asarray(dxx,float);dyy=np.asarray(dyy,float)
+    if dxx.ndim==0:
+        dxx=np.full(q.shape[1:],float(dxx))
+    if dyy.ndim==0:
+        dyy=np.full(q.shape[1:],float(dyy))
+    if dxx.shape!=q.shape[1:] or dyy.shape!=q.shape[1:]:
+        raise ValueError('diffusivity fields must match q horizontal shape')
+    if (np.any(~np.isfinite(dxx)) or np.any(~np.isfinite(dyy))
+            or min(float(np.min(dxx)),float(np.min(dyy)),dt_s)<0.0
+            or cell_size_m<=0.0):
         raise ValueError('diffusion coefficients and step must be nonnegative')
-    if (dxx+dyy)*dt_s/(cell_size_m*cell_size_m)>.5+1.e-12:
+    face_dxx=.5*(dxx[:,:-1]+dxx[:,1:])
+    face_dyy=.5*(dyy[:-1,:]+dyy[1:,:])
+    cell_rate=np.zeros(q.shape[1:],dtype=float)
+    cell_rate[:,:-1]+=face_dxx;cell_rate[:,1:]+=face_dxx
+    cell_rate[:-1,:]+=face_dyy;cell_rate[1:,:]+=face_dyy
+    if float(np.max(cell_rate))*dt_s/(cell_size_m*cell_size_m)>.5+1.e-12:
         raise ValueError('horizontal face diffusion violates positivity CFL')
     if not 0.0<=wall_blockage_fraction<=1.0:
         raise ValueError('wall_blockage_fraction must lie in [0,1]')
@@ -126,8 +141,8 @@ def _diffuse_horizontal_through_open_faces(q, height, *, dxx, dyy, dt_s,
                         1.0-wall_blockage_fraction*(1.0-above),1.0)
     open_x=openness(height[:,:-1],height[:,1:],wall_x_height_m[:,1:-1])
     open_y=openness(height[:-1,:],height[1:,:],wall_y_height_m[1:-1,:])
-    tx=dxx*dt_s/(cell_size_m*cell_size_m)*(q[:,:,:-1]-q[:,:,1:])
-    ty=dyy*dt_s/(cell_size_m*cell_size_m)*(q[:,:-1,:]-q[:,1:,:])
+    tx=face_dxx[None,:,:]*dt_s/(cell_size_m*cell_size_m)*(q[:,:,:-1]-q[:,:,1:])
+    ty=face_dyy[None,:,:]*dt_s/(cell_size_m*cell_size_m)*(q[:,:-1,:]-q[:,1:,:])
     blocked_species=float((np.sum(np.abs(tx[1])*(1.0-open_x))
                            +np.sum(np.abs(ty[1])*(1.0-open_y)))
                           *cell_size_m*cell_size_m)
@@ -324,12 +339,87 @@ def _repair_multilayer_species_bounds(vertical_q):
     return state,moved
 
 
+def _repair_multilayer_material_nonnegative(vertical_q):
+    """Remove layer-local roundoff deficits without changing column mass.
+
+    A column FV update can leave a vanishing negative layer inventory when a
+    face is split between an almost empty donor layer and an adjacent occupied
+    layer.  This is not a mass source/sink: the bounded projection transfers
+    the deficit from occupied layers in the same column and keeps the exact
+    aggregate mixture state used by the horizontal solver.
+    """
+    state=np.asarray(vertical_q,float)
+    mass=state[0]
+    target=mass.sum(axis=0)
+    if np.min(target)<-1.e-10:
+        raise RuntimeError('multilayer material repair received negative column mass')
+    bounded=np.maximum(mass,0.0)
+    excess=np.maximum(bounded.sum(axis=0)-target,0.0)
+    available=bounded.sum(axis=0)
+    bounded-=bounded*np.divide(
+        excess,available,out=np.zeros_like(excess),where=available>1.e-30)[None,:,:]
+    residual=target-bounded.sum(axis=0)
+    if np.max(np.abs(residual))>1.e-10 or np.min(bounded)<-1.e-12:
+        raise RuntimeError('multilayer material repair could not close column inventory')
+    moved=.5*float(np.abs(bounded-mass).sum())
+    state[0]=bounded
+    return state,moved
+
+
+def _multilayer_species_bound_violation(vertical_q):
+    """Return the maximum local violation of ``0 <= species <= mixture``."""
+    state=np.asarray(vertical_q,float)
+    return float(max(0.0,-np.min(state[1]),np.max(state[1]-state[0])))
+
+
+def _remap_multilayer_species_to_column_target(previous_mass,previous_species,
+                                               new_mass,target_species):
+    """Map aggregate species change into layers without breaking bounds.
+
+    Aggregate-only operations (for example horizontal turbulent diffusion)
+    can change a column's mixture and species inventory between layer steps.
+    Scaling the two fields independently changes their layer composition and
+    can make ``species > mixture`` although the aggregate column is valid.
+    This conservative remap retains the previous layer composition wherever
+    possible, then water-fills/removes only the aggregate residual subject to
+    each layer's new carrier capacity.
+    """
+    old_mass=np.asarray(previous_mass,float)
+    old_species=np.asarray(previous_species,float)
+    mass=np.asarray(new_mass,float)
+    target=np.asarray(target_species,float)
+    if (np.any(~np.isfinite(mass)) or np.any(~np.isfinite(target))
+            or np.min(mass)<-1.e-10 or np.min(target)<-1.e-10
+            or np.max(target-mass.sum(axis=0))>1.e-10):
+        raise RuntimeError('invalid aggregate target for multilayer species remap')
+    composition=np.divide(old_species,old_mass,out=np.zeros_like(old_species),
+                          where=old_mass>1.e-30)
+    composition=np.clip(composition,0.0,1.0)
+    bounded=np.maximum(mass,0.0)*composition
+    current=bounded.sum(axis=0)
+    add=np.maximum(target-current,0.0)
+    capacity=np.maximum(mass-bounded,0.0)
+    capacity_total=capacity.sum(axis=0)
+    bounded+=capacity*np.divide(
+        add,capacity_total,out=np.zeros_like(add),where=capacity_total>1.e-30)[None,:,:]
+    remove=np.maximum(current-target,0.0)
+    available=bounded.sum(axis=0)
+    bounded-=bounded*np.divide(
+        remove,available,out=np.zeros_like(remove),where=available>1.e-30)[None,:,:]
+    residual=target-bounded.sum(axis=0)
+    if (np.max(np.abs(residual))>1.e-10 or np.min(bounded)<-1.e-12
+            or np.max(bounded-mass)>1.e-10):
+        raise RuntimeError('multilayer species remap could not close column inventory')
+    return bounded
+
+
 def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                             origin_xy_m,cell_size_m,duration_s,wind_xy_m_s,
                             wall_x_height_m,wall_y_height_m,receptor_points_m,
                             max_dt_s=.25,entrainment_coefficient=.1,
                             entrainment_far_coefficient=None,
                             entrainment_relaxation_time_s=60.0,
+                            obstacle_pressure_drop_entrainment_coefficient=0.0,
                             drag_coefficient=.2,
                             friction_velocity_m_s=None,roughness_length_m=.005,
                             dense_entrainment_model='constant',gravity_scale=1.,
@@ -350,6 +440,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                             vertical_layers=1,
                             vertical_mixing_diffusivity_m2_s=0.0,
                              multilayer_entrainment_placement='top',
+                            multilayer_species_flux_scheme='independent_rusanov',
                             multilayer_horizontal_shear_fraction=0.0,
                             multilayer_obstacle_crosswind_shear_rate_s_inv=0.0,
                             multilayer_obstacle_crosswind_decay_length_m=70.0,
@@ -358,6 +449,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                             obstacle_vertical_lift_decay_m=30.0,
                             wall_impulse_vertical_lift_fraction=0.0,
                             wall_impulse_elevated_transfer_fraction=0.0,
+                            wall_impulse_elevated_capture_mode='adjacent_inventory',
                              wall_impulse_elevated_state_mode='species_marker',
                              wall_impulse_elevated_conserved_fraction=1.0,
                             wall_flux_elevated_transfer_fraction=0.0,
@@ -426,6 +518,14 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                             horizontal_diffusivity_m2_s=0.0,
                             horizontal_diffusion_respect_walls=False,
                             crosswind_diffusivity_factor=1.0,
+                            obstacle_tke_enabled=False,
+                            obstacle_tke_ambient_m2_s2=0.0,
+                            obstacle_tke_mixing_length_m=1.0,
+                            obstacle_tke_wall_production_coefficient=1.0,
+                            obstacle_tke_shear_production_coefficient=1.0,
+                            obstacle_tke_dissipation_coefficient=0.16431676725154984,
+                            obstacle_tke_turbulent_schmidt_number=0.7,
+                            obstacle_tke_maximum_diffusivity_m2_s=10.0,
                             wake_deficit_strength=0.0,wake_length_m=1.0,
                             wake_base_width_m=1.0,wake_spread_slope=0.0,
                             wake_center_xy_m=None,wake_radius_m=0.0,
@@ -479,6 +579,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                             cavity_backflow_frame='cavity',
                             interface_x_m=None,
                             interface_source_callback: Callable | None = None,
+                            interface_multilayer_source_callback: Callable | None = None,
                             interface_time_offset_s=0.0,
                             source_injection_callback: Callable | None = None,
                             cavity_stagnation_strength=0.0,
@@ -521,6 +622,11 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 or entrainment_relaxation_time_s <= 0.0):
             raise ValueError(
                 'entrainment_relaxation_time_s must be positive and finite')
+    if (not math.isfinite(obstacle_pressure_drop_entrainment_coefficient)
+            or obstacle_pressure_drop_entrainment_coefficient < 0.0):
+        raise ValueError(
+            'obstacle_pressure_drop_entrainment_coefficient must be finite '
+            'and non-negative')
     if not math.isfinite(gravity_scale) or gravity_scale<0:
         raise ValueError('gravity_scale must be finite and nonnegative')
     if vertical_observation_profile not in {'top_hat','dense_power','exponential_tail','diffusive_tail','handoff_gaussian','multilayer'}:
@@ -813,6 +919,14 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         raise ValueError('interface_x_m must be finite when provided')
     if interface_source_callback is not None and not callable(interface_source_callback):
         raise TypeError('interface_source_callback must be callable')
+    if (interface_multilayer_source_callback is not None
+            and not callable(interface_multilayer_source_callback)):
+        raise TypeError('interface_multilayer_source_callback must be callable')
+    if (interface_source_callback is not None
+            and interface_multilayer_source_callback is not None):
+        raise ValueError('only one interface packet callback may be provided')
+    if interface_multilayer_source_callback is not None and vertical_layers <= 1:
+        raise ValueError('a z-resolved interface requires vertical_layers > 1')
     if not math.isfinite(float(interface_time_offset_s)):
         raise ValueError('interface_time_offset_s must be finite')
     if not math.isfinite(cavity_stagnation_strength) or not 0.0 <= cavity_stagnation_strength <= 1.0:
@@ -896,6 +1010,16 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
     if (not math.isfinite(wall_impulse_elevated_transfer_fraction)
             or not 0.0<=wall_impulse_elevated_transfer_fraction<=1.0):
         raise ValueError('wall_impulse_elevated_transfer_fraction must lie in [0,1]')
+    if wall_impulse_elevated_capture_mode not in {
+            'adjacent_inventory', 'blocked_face_flux'}:
+        raise ValueError(
+            'wall_impulse_elevated_capture_mode must be adjacent_inventory '
+            'or blocked_face_flux')
+    if (wall_impulse_elevated_capture_mode=='blocked_face_flux'
+            and wall_impulse_elevated_state_mode not in {'conserved','hybrid'}):
+        raise ValueError(
+            'blocked_face_flux capture requires a conserved or hybrid '
+            'wall-impulse elevated state')
     if wall_impulse_elevated_state_mode not in {
             'species_marker','conserved','hybrid'}:
         raise ValueError(
@@ -1039,6 +1163,11 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
     if multilayer_entrainment_placement not in {'top','legacy_ground'}:
         raise ValueError(
             "multilayer_entrainment_placement must be 'top' or 'legacy_ground'")
+    if multilayer_species_flux_scheme not in {
+            'independent_rusanov','coupled_carrier_upwind'}:
+        raise ValueError(
+            'multilayer_species_flux_scheme must be independent_rusanov or '
+            'coupled_carrier_upwind')
     if ((multilayer_horizontal_shear_fraction>0.0
          or multilayer_obstacle_crosswind_shear_rate_s_inv!=0.0)
             and vertical_layers<=1):
@@ -1065,6 +1194,28 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         raise TypeError('horizontal_diffusion_respect_walls must be boolean')
     if not math.isfinite(crosswind_diffusivity_factor) or crosswind_diffusivity_factor <= 0.0:
         raise ValueError('crosswind_diffusivity_factor must be positive and finite')
+    if not isinstance(obstacle_tke_enabled,bool):
+        raise TypeError('obstacle_tke_enabled must be boolean')
+    for value,name,positive in (
+            (obstacle_tke_ambient_m2_s2,'obstacle_tke_ambient_m2_s2',False),
+            (obstacle_tke_mixing_length_m,'obstacle_tke_mixing_length_m',True),
+            (obstacle_tke_wall_production_coefficient,
+             'obstacle_tke_wall_production_coefficient',False),
+            (obstacle_tke_shear_production_coefficient,
+             'obstacle_tke_shear_production_coefficient',False),
+            (obstacle_tke_dissipation_coefficient,
+             'obstacle_tke_dissipation_coefficient',True),
+            (obstacle_tke_turbulent_schmidt_number,
+             'obstacle_tke_turbulent_schmidt_number',True),
+            (obstacle_tke_maximum_diffusivity_m2_s,
+             'obstacle_tke_maximum_diffusivity_m2_s',True)):
+        if (not math.isfinite(value) or (value<=0.0 if positive else value<0.0)):
+            qualifier='positive' if positive else 'non-negative'
+            raise ValueError(f'{name} must be finite and {qualifier}')
+    if obstacle_tke_enabled and obstacle_tke_ambient_m2_s2<=0.0:
+        raise ValueError('enabled obstacle TKE requires positive ambient TKE')
+    if obstacle_tke_enabled and not horizontal_diffusion_respect_walls:
+        raise ValueError('obstacle TKE requires wall-respecting diffusion')
     if vertical_domain_top_m is not None and (
             not math.isfinite(vertical_domain_top_m) or vertical_domain_top_m <= 0.0):
         raise ValueError('vertical_domain_top_m must be positive and finite')
@@ -1345,10 +1496,29 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
     wall_impulse_reattached_captured=np.zeros(4,dtype=float)
     wall_impulse_elevated_captured=np.zeros(4,dtype=float)
     wall_impulse_elevated_returned=np.zeros(4,dtype=float)
+    wall_impulse_blocked_face_captured=np.zeros(4,dtype=float)
     wall_impulse_elevated_reservoir_transport_moved=0.0
     wall_impulse_reattached_reservoir_transport_moved=0.0
     cell_wall_height=np.maximum.reduce((
         wx[:,:-1],wx[:,1:],wy[:-1,:],wy[1:,:]))
+    obstacle_tke_closure=(
+        ObstacleOneEquationTKE(
+            mixing_length_m=float(obstacle_tke_mixing_length_m),
+            wall_production_coefficient=float(
+                obstacle_tke_wall_production_coefficient),
+            shear_production_coefficient=float(
+                obstacle_tke_shear_production_coefficient),
+            dissipation_coefficient=float(obstacle_tke_dissipation_coefficient),
+            turbulent_schmidt_number=float(
+                obstacle_tke_turbulent_schmidt_number),
+            maximum_eddy_diffusivity_m2_s=float(
+                obstacle_tke_maximum_diffusivity_m2_s),
+        ) if obstacle_tke_enabled else None)
+    obstacle_tke=(np.full((ny,nx),float(obstacle_tke_ambient_m2_s2))
+                  if obstacle_tke_enabled else None)
+    maximum_obstacle_tke_m2_s2=(float(obstacle_tke_ambient_m2_s2)
+                                 if obstacle_tke_enabled else 0.0)
+    maximum_obstacle_tke_diffusivity_m2_s=0.0
     # Directional face stores for material that has physically crossed the
     # finite-height part of an obstacle face.  Direction 0 is positive x/y;
     # direction 1 is negative x/y.  Values are conserved amounts (kg or
@@ -1540,8 +1710,18 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
     multilayer_relative_transport_pending_s=0.0
     multilayer_relative_transport_update_count=0
     multilayer_relative_transport_substeps=0
+    multilayer_material_bound_redistributed=0.0
     multilayer_species_bound_redistributed=0.0
+    multilayer_horizontal_species_bound_redistributed=0.0
+    multilayer_vertical_species_bound_redistributed=0.0
+    maximum_multilayer_species_bound_redistribution_step_kg=0.0
+    multilayer_species_bound_redistribution_event_count=0
+    maximum_pre_vertical_advection_species_bound_violation=0.0
+    maximum_post_vertical_advection_species_bound_violation=0.0
+    maximum_post_vertical_diffusion_species_bound_violation=0.0
     maximum_obstacle_vertical_velocity=0.0
+    maximum_obstacle_pressure_drop_velocity=0.0
+    obstacle_pressure_drop_entrained_air=0.0
     maximum_wall_impulse_vertical_velocity=0.0
     wall_impulse_lifted_species_kg=0.0
     height_resolved_wall_steps=0
@@ -1554,6 +1734,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
     interface_exported=np.zeros(4,dtype=float)
     interface_injected=np.zeros(4,dtype=float)
     interface_negative_mass=0.0
+    interface_multilayer_injected=np.zeros(4,dtype=float)
     bx=np.concatenate((np.full(ny,x[0]-h/2),np.full(ny,x[-1]+h/2),x,x))
     by=np.concatenate((y,y,np.full(nx,y[0]-h/2),np.full(nx,y[-1]+h/2)))
     boundary_positions=np.column_stack((bx,by))
@@ -2117,7 +2298,8 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             values=np.where(
                 inside,np.clip(values+wake_vol_percent,0.0,100.0),0.0)
         traces.append(values)
-    def split_multilayer_face_flux(face_flux,component,axis,wall_height):
+    def split_multilayer_face_flux(face_flux,component,axis,wall_height,
+                                   mass_direction_flux=None):
         """Allocate a solved column flux to donor-side fixed vertical layers.
 
         The aggregate Rusanov solve remains authoritative.  This operator
@@ -2126,10 +2308,16 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         above the wall is eligible, and eligible weights are renormalized to
         the already-computed aggregate overtopping flux.
         """
-        layer_state=vertical_q[component]
+        # Momentum is carried on the same material layers as the mixture,
+        # rather than being reconstructed from a signed momentum fraction.
+        # A signed fraction is undefined for a locally stationary or
+        # recirculating layer and used to erase every layer's distinct
+        # horizontal momentum immediately after the transport step.
+        layer_state=(vertical_q[0] if component>=2 else vertical_q[component])
+        column_state=(q[0] if component>=2 else q[component])
         fraction=np.divide(
-            layer_state,q[component][None,:,:],out=np.zeros_like(layer_state),
-            where=q[component][None,:,:]>1.e-30)
+            layer_state,column_state[None,:,:],out=np.zeros_like(layer_state),
+            where=column_state[None,:,:]>1.e-30)
         if axis==0:
             dry=np.zeros((vertical_layers,ny,1),dtype=float)
             left=np.concatenate((dry,fraction),axis=2)
@@ -2138,8 +2326,29 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             dry=np.zeros((vertical_layers,1,nx),dtype=float)
             left=np.concatenate((dry,fraction),axis=1)
             right=np.concatenate((fraction,dry),axis=1)
-        donor=np.where(face_flux[None,:,:]>=0.0,left,right)
-        if height_resolved_wall_flux:
+        direction=(face_flux if mass_direction_flux is None
+                   else mass_direction_flux)
+        donor=np.where(direction[None,:,:]>=0.0,left,right)
+        if component>=2:
+            # A Rusanov momentum face can have a sign different from the
+            # accompanying mixture face because of its pressure term.  The
+            # material donor selected above can therefore be empty even
+            # though the aggregate momentum face is non-zero.  Use the
+            # opposite material side as a fallback and normalize the chosen
+            # occupied column, ensuring that every solved momentum flux is
+            # represented in the layer ledger.  A final ground-layer fallback
+            # is only for a numerically non-zero momentum face between two
+            # empty material columns; it preserves the aggregate FV state.
+            opposite=np.where(direction[None,:,:]>=0.0,right,left)
+            donor_sum=donor.sum(axis=0,keepdims=True)
+            opposite_sum=opposite.sum(axis=0,keepdims=True)
+            chosen=np.where(donor_sum>1.e-30,donor,opposite)
+            chosen_sum=np.where(donor_sum>1.e-30,donor_sum,opposite_sum)
+            weights=np.divide(chosen,chosen_sum,out=np.zeros_like(chosen),
+                              where=chosen_sum>1.e-30)
+            empty=chosen_sum[0]<=1.e-30
+            weights[0,empty]=1.0
+        elif height_resolved_wall_flux:
             layer_above=np.clip(
                 (z_edges[1:,None,None]
                  -np.maximum(z_edges[:-1,None,None],wall_height[None,:,:]))
@@ -2154,6 +2363,25 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         # full column flux through a small elevated inventory and can remove
         # more mass from that layer than it contains.
         return face_flux[None,:,:]*weights
+    def multilayer_species_carrier_fraction(axis,mass_direction_flux,
+                                            layer_fraction):
+        """Return the donor-layer species fraction for a material face.
+
+        This is the low-order invariant-domain flux for the optional coupled
+        scheme: species travels only with its own layer's solved carrier
+        packet.  It avoids independently splitting a Rusanov species face
+        into a layer whose carrier face was closed by the wall geometry.
+        """
+        fraction=np.clip(layer_fraction,0.0,1.0)
+        if axis==0:
+            dry=np.zeros((vertical_layers,ny,1),dtype=float)
+            left=np.concatenate((dry,fraction),axis=2)
+            right=np.concatenate((fraction,dry),axis=2)
+        else:
+            dry=np.zeros((vertical_layers,1,nx),dtype=float)
+            left=np.concatenate((dry,fraction),axis=1)
+            right=np.concatenate((fraction,dry),axis=1)
+        return np.where(mass_direction_flux[None,:,:]>=0.0,left,right)
     def split_elevated_species_flux(face_flux,axis,field=None):
         if field is None:
             field=elevated_species
@@ -2499,8 +2727,11 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             mass_y_r=np.concatenate((vertical_q[0],zero_y),axis=1)
             openness_y=face_openness(mass_y_l,mass_y_r,wy)
             height_resolved_wall_steps+=1
-        if horizontal_diffusivity_m2_s>0.:
-            dt=min(dt,.20*h*h/(horizontal_diffusivity_m2_s
+        diffusion_limit=float(horizontal_diffusivity_m2_s)
+        if obstacle_tke_closure is not None:
+            diffusion_limit+=float(obstacle_tke_maximum_diffusivity_m2_s)
+        if diffusion_limit>0.:
+            dt=min(dt,.20*h*h/(diffusion_limit
                                 *(1.0+crosswind_diffusivity_factor)))
         ex=np.pad(q,((0,0),(0,0),(1,1)))
         ey=np.pad(q,((0,0),(1,1),(0,0)))
@@ -2519,6 +2750,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         if ((vertical_q is not None and (
                 height_resolved_wall_flux
                 or wall_impulse_vertical_lift_fraction>0.0))
+                or obstacle_pressure_drop_entrainment_coefficient>0.0
                 or elevated_species is not None
                 or (wall_impulse_elevated_state_mode in {'conserved','hybrid'}
                     and wall_impulse_elevated_transfer_fraction>0.0)
@@ -2587,8 +2819,10 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             -h*np.sum((fx_left[2,:,1:-1]-fx_right[2,:,1:-1])*wall_x_mask),
             -h*np.sum((fy_left[3,1:-1,:]-fy_right[3,1:-1,:])*wall_y_mask)])
         wall_impulse_approach_speed=np.zeros((ny,nx),dtype=float)
+        wall_impulse_pressure_drop_velocity=np.zeros((ny,nx),dtype=float)
         wall_impulse_lift_velocity=np.zeros((ny,nx),dtype=float)
         if (wall_impulse_vertical_lift_fraction>0.0
+                or obstacle_pressure_drop_entrainment_coefficient>0.0
                 or elevated_species is not None
                 or (wall_impulse_elevated_state_mode in {'conserved','hybrid'}
                     and wall_impulse_elevated_transfer_fraction>0.0)
@@ -2612,6 +2846,18 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     np.abs(raw_mass),out=np.zeros_like(raw_mass),
                     where=np.abs(raw_mass)>1.e-30),0.0,1.0)
                 candidate=normal_speed*blocked_fraction*wall_faces
+                donor_height,*_= _primitive(donor,thermo,gravity_scale)
+                donor_density=np.divide(
+                    donor_mass,donor_height,
+                    out=np.full_like(donor_mass,thermo.ambient_density),
+                    where=donor_height>1.e-30)
+                # DISPLAY-2 uses a characteristic velocity derived from the
+                # local obstacle pressure drop and cloud height to enhance
+                # post-obstacle entrainment.  Here Delta-p is the blocked
+                # donor dynamic pressure; v_pd=sqrt(Delta-p/rho_air).
+                pressure_velocity=(normal_speed*np.sqrt(np.maximum(
+                    .5*donor_density/thermo.ambient_density*blocked_fraction,
+                    0.0))*wall_faces)
                 if axis==0:
                     positive=raw_mass[:,1:nx]>=0.0
                     face=candidate[:,1:nx]
@@ -2621,6 +2867,13 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     wall_impulse_approach_speed[:,1:]=np.maximum(
                         wall_impulse_approach_speed[:,1:],
                         np.where(~positive,face,0.0))
+                    pressure_face=pressure_velocity[:,1:nx]
+                    wall_impulse_pressure_drop_velocity[:,:-1]=np.maximum(
+                        wall_impulse_pressure_drop_velocity[:,:-1],
+                        np.where(positive,pressure_face,0.0))
+                    wall_impulse_pressure_drop_velocity[:,1:]=np.maximum(
+                        wall_impulse_pressure_drop_velocity[:,1:],
+                        np.where(~positive,pressure_face,0.0))
                 else:
                     positive=raw_mass[1:ny,:]>=0.0
                     face=candidate[1:ny,:]
@@ -2630,6 +2883,13 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     wall_impulse_approach_speed[1:,:]=np.maximum(
                         wall_impulse_approach_speed[1:,:],
                         np.where(~positive,face,0.0))
+                    pressure_face=pressure_velocity[1:ny,:]
+                    wall_impulse_pressure_drop_velocity[:-1,:]=np.maximum(
+                        wall_impulse_pressure_drop_velocity[:-1,:],
+                        np.where(positive,pressure_face,0.0))
+                    wall_impulse_pressure_drop_velocity[1:,:]=np.maximum(
+                        wall_impulse_pressure_drop_velocity[1:,:],
+                        np.where(~positive,pressure_face,0.0))
             internal_wall_x=wx>0.0
             internal_wall_x[:,0]=False;internal_wall_x[:,-1]=False
             internal_wall_y=wy>0.0
@@ -2644,6 +2904,62 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             maximum_wall_impulse_vertical_velocity=max(
                 maximum_wall_impulse_vertical_velocity,
                 float(np.max(wall_impulse_lift_velocity)))
+            maximum_obstacle_pressure_drop_velocity=max(
+                maximum_obstacle_pressure_drop_velocity,
+                float(np.max(wall_impulse_pressure_drop_velocity)))
+        blocked_face_capture_demand=np.zeros_like(q[0])
+        if (wall_impulse_elevated_capture_mode=='blocked_face_flux'
+                and wall_impulse_elevated_transfer_fraction>0.0):
+            # Unlike the legacy adjacent-inventory closure, this branch may
+            # only draw material represented by an *actually blocked* finite
+            # wall face.  ``raw_shared`` is the wall-free Rusanov face and
+            # ``shared`` is the finite-wall face advanced by the main FV
+            # state. Their non-negative flux difference is a local,
+            # geometry-and-flow-defined demand; it has no receptor input.
+            # The donor-side state is sampled after the FV update below so
+            # every captured packet remains admissible and conservative.
+            def add_blocked_face_capture_demand(raw_shared,wall_shared,
+                                                left_state,right_state,
+                                                wall_faces,axis):
+                raw_mass=raw_shared[0]
+                blocked=np.clip(np.divide(
+                    np.maximum(np.abs(raw_mass)-np.abs(wall_shared[0]),0.0),
+                    np.abs(raw_mass),out=np.zeros_like(raw_mass),
+                    where=np.abs(raw_mass)>1.e-30),0.0,1.0)
+                positive=raw_mass>=0.0
+                donor=np.where(positive[None,:,:],left_state,right_state)
+                donor_mass=donor[0]
+                donor_normal_velocity=np.abs(np.divide(
+                    donor[2+axis],donor_mass,out=np.zeros_like(donor_mass),
+                    where=donor_mass>1.e-30))
+                # Rusanov's total mass flux includes an acoustic pressure
+                # contribution. A blocked physical packet may contain only
+                # donor material advected by its own normal velocity.
+                material_flux=donor_mass*donor_normal_velocity
+                demand=(float(wall_impulse_elevated_transfer_fraction)
+                        *material_flux*blocked*wall_faces*dt/h)
+                if axis==0:
+                    positive=positive[:,1:nx]
+                    face=demand[:,1:nx]
+                    blocked_face_capture_demand[:,:-1]+=np.where(
+                        positive,face,0.0)
+                    blocked_face_capture_demand[:,1:]+=np.where(
+                        ~positive,face,0.0)
+                else:
+                    positive=positive[1:ny,:]
+                    face=demand[1:ny,:]
+                    blocked_face_capture_demand[:-1,:]+=np.where(
+                        positive,face,0.0)
+                    blocked_face_capture_demand[1:,:]+=np.where(
+                        ~positive,face,0.0)
+            wall_mask_x=wx>0.0
+            wall_mask_x[:,0]=False;wall_mask_x[:,-1]=False
+            wall_mask_y=wy>0.0
+            wall_mask_y[0,:]=False;wall_mask_y[-1,:]=False
+            add_blocked_face_capture_demand(
+                raw_shared_fx,shared_fx,ex[:,:,:-1],ex[:,:,1:],wall_mask_x,0)
+            add_blocked_face_capture_demand(
+                raw_shared_fy,shared_fy,ey[:,:-1,:],ey[:,1:,:],wall_mask_y,1)
         if wall_overflow_capture_fraction>0.0:
             wall_mask_x=wx>0.0
             wall_mask_x[:,0]=False;wall_mask_x[:,-1]=False
@@ -2781,6 +3097,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         totalout=float(rates.sum()*dt)
         mixtureout=float((-fx_right[0,:,0].sum()+fx_left[0,:,-1].sum()-fy_right[0,0,:].sum()+fy_left[0,-1,:].sum())*h*dt)
         interface_step_injected=np.zeros(4,dtype=float)
+        interface_step_multilayer_injected=None
         if interface_face_index is not None:
             # The upstream side remains an open outlet; the downstream side
             # receives only the declared time-resolved packet.  This prevents
@@ -2817,29 +3134,95 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     raise ValueError('interface species packet must lie in [0, total]')
                 interface_step_injected=provided.copy()*dt
                 interface_injected += interface_step_injected.sum(axis=1)
+            elif interface_multilayer_source_callback is not None:
+                provided=interface_multilayer_source_callback(
+                    float(interface_time_offset_s+times[-1]), float(dt),
+                    int(vertical_layers), int(ny), float(h), float(vertical_dz),
+                )
+                provided=np.asarray(provided,dtype=float)
+                if provided.shape != (4,vertical_layers,ny):
+                    raise ValueError('multilayer interface callback must return shape (4, layers, ny)')
+                if np.any(~np.isfinite(provided)) or np.any(provided[0] < -1.0e-12):
+                    raise ValueError('multilayer interface total packet must be finite and non-negative')
+                if np.any(provided[1] < -1.0e-12) or np.any(provided[1] > provided[0] + 1.0e-10):
+                    raise ValueError('multilayer interface species packet must lie in [0, total]')
+                interface_step_multilayer_injected=provided.copy()*dt
+                interface_step_injected=interface_step_multilayer_injected.sum(axis=1)
+                interface_injected += interface_step_injected.sum(axis=1)
+                interface_multilayer_injected += interface_step_injected.sum(axis=1)
         if vertical_q is not None:
             # Carry the actual donor-side vertical distribution through every
             # solved horizontal face.  The previous implementation updated
             # only the aggregate column and deposited every newly populated
             # column into layer zero, erasing obstacle-overtopping and source
             # elevation information after each horizontal step.
-            for component in (0,1):
+            material_fx_left=(np.where(wx>0.0,raw_fx_left[0],fx_left[0])
+                              if raw_fx_left is not None else fx_left[0])
+            material_fx_right=(np.where(wx>0.0,raw_fx_right[0],fx_right[0])
+                               if raw_fx_right is not None else fx_right[0])
+            material_fy_left=(np.where(wy>0.0,raw_fy_left[0],fy_left[0])
+                              if raw_fy_left is not None else fy_left[0])
+            material_fy_right=(np.where(wy>0.0,raw_fy_right[0],fy_right[0])
+                               if raw_fy_right is not None else fy_right[0])
+            material_vfx_left=material_vfx_right=None
+            material_vfy_left=material_vfy_right=None
+            species_fraction_before_transport=np.divide(
+                vertical_q[1],vertical_q[0],out=np.zeros_like(vertical_q[1]),
+                where=vertical_q[0]>1.e-30)
+            for component in range(4):
+                # Material components use the unrestricted donor flux and
+                # their z-resolved open fraction at a finite wall.  Momentum
+                # instead uses the solved wall-reaction flux, distributed
+                # across material layers; otherwise a blocked-face impulse
+                # would disappear from the layer momentum ledger.
+                material_component=component<2
                 scalar_fx_left=(np.where(wx>0.0,raw_fx_left[component],fx_left[component])
-                                if raw_fx_left is not None else fx_left[component])
+                                if material_component and raw_fx_left is not None else fx_left[component])
                 scalar_fx_right=(np.where(wx>0.0,raw_fx_right[component],fx_right[component])
-                                 if raw_fx_right is not None else fx_right[component])
+                                 if material_component and raw_fx_right is not None else fx_right[component])
                 scalar_fy_left=(np.where(wy>0.0,raw_fy_left[component],fy_left[component])
-                                if raw_fy_left is not None else fy_left[component])
+                                if material_component and raw_fy_left is not None else fy_left[component])
                 scalar_fy_right=(np.where(wy>0.0,raw_fy_right[component],fy_right[component])
-                                 if raw_fy_right is not None else fy_right[component])
-                vfx_left=split_multilayer_face_flux(
-                    scalar_fx_left,component,0,wx)
-                vfx_right=split_multilayer_face_flux(
-                    scalar_fx_right,component,0,wx)
-                vfy_left=split_multilayer_face_flux(
-                    scalar_fy_left,component,1,wy)
-                vfy_right=split_multilayer_face_flux(
-                    scalar_fy_right,component,1,wy)
+                                 if material_component and raw_fy_right is not None else fy_right[component])
+                if (component==1 and
+                        multilayer_species_flux_scheme=='coupled_carrier_upwind'):
+                    # The mixture layer faces were resolved immediately
+                    # beforehand.  Couple species to those faces rather than
+                    # independently allocating a Rusanov scalar flux.
+                    vfx_left=(material_vfx_left
+                              *multilayer_species_carrier_fraction(
+                                  0,material_fx_left,
+                                  species_fraction_before_transport))
+                    vfx_right=(material_vfx_right
+                               *multilayer_species_carrier_fraction(
+                                   0,material_fx_right,
+                                   species_fraction_before_transport))
+                    vfy_left=(material_vfy_left
+                              *multilayer_species_carrier_fraction(
+                                  1,material_fy_left,
+                                  species_fraction_before_transport))
+                    vfy_right=(material_vfy_right
+                               *multilayer_species_carrier_fraction(
+                                   1,material_fy_right,
+                                   species_fraction_before_transport))
+                else:
+                    vfx_left=split_multilayer_face_flux(
+                        scalar_fx_left,component,0,wx,
+                        mass_direction_flux=material_fx_left)
+                    vfx_right=split_multilayer_face_flux(
+                        scalar_fx_right,component,0,wx,
+                        mass_direction_flux=material_fx_right)
+                    vfy_left=split_multilayer_face_flux(
+                        scalar_fy_left,component,1,wy,
+                        mass_direction_flux=material_fy_left)
+                    vfy_right=split_multilayer_face_flux(
+                        scalar_fy_right,component,1,wy,
+                        mass_direction_flux=material_fy_right)
+                if component==0:
+                    material_vfx_left=vfx_left.copy()
+                    material_vfx_right=vfx_right.copy()
+                    material_vfy_left=vfy_left.copy()
+                    material_vfy_right=vfy_right.copy()
                 fx_left[component]=vfx_left.sum(axis=0)
                 fx_right[component]=vfx_right.sum(axis=0)
                 fy_left[component]=vfy_left.sum(axis=0)
@@ -2847,11 +3230,38 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 vertical_q[component]-=dt/h*(
                     vfx_left[:,:,1:]-vfx_right[:,:,:-1]
                     +vfy_left[:,1:,:]-vfy_right[:,:-1,:])
+            if np.any(~np.isfinite(vertical_q)):
+                raise RuntimeError('multilayer horizontal transport produced non-finite state')
+            vertical_q,redistributed_material=(
+                _repair_multilayer_material_nonnegative(vertical_q))
+            multilayer_material_bound_redistributed+=redistributed_material*area
+            # Apply the same conservative bounded projection before any
+            # later source/vertical operator reads the layer state.  Waiting
+            # until the end of the step allowed an O(1e-10) species deficit
+            # from an almost-empty horizontal donor layer to trip the
+            # positivity gate even though its column inventory was admissible.
+            vertical_q,redistributed_species=(
+                _repair_multilayer_species_bounds(vertical_q))
+            multilayer_species_bound_redistributed+=redistributed_species*area
+            multilayer_horizontal_species_bound_redistributed+=(
+                redistributed_species*area)
+            if redistributed_species>1.e-18:
+                multilayer_species_bound_redistribution_event_count+=1
+                maximum_multilayer_species_bound_redistribution_step_kg=max(
+                    maximum_multilayer_species_bound_redistribution_step_kg,
+                    redistributed_species*area)
             if np.min(vertical_q[:2]) < -1.e-10:
                 raise RuntimeError(
                     'multilayer horizontal transport positivity gate failed: '
                     f'min={float(np.min(vertical_q[:2])):.17g}, '
                     f'time_s={float(times[-1]):.17g}, dt_s={float(dt):.17g}')
+            # The layer-resolved momentum faces above contain the final wall
+            # reaction.  Re-evaluate the impulse from those faces, rather
+            # than retaining the pre-split estimate, so the global momentum
+            # ledger uses exactly the fluxes that advanced vertical_q.
+            wall_momentum_rate=np.array([
+                -h*np.sum((fx_left[2,:,1:-1]-fx_right[2,:,1:-1])*wall_x_mask),
+                -h*np.sum((fy_left[3,1:-1,:]-fy_right[3,1:-1,:])*wall_y_mask)])
         if elevated_species is not None:
             efx_left=split_elevated_species_flux(fx_left[1],0)
             efx_right=split_elevated_species_flux(fx_right[1],0)
@@ -2997,11 +3407,15 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             wall_overflow_returned+=released_x.sum(axis=(0,2,3))
             wall_overflow_returned+=released_y.sum(axis=(0,2,3))
         if vertical_q is not None:
-            horizontal_sum=vertical_q[:2].sum(axis=1)
+            horizontal_sum=vertical_q.sum(axis=1)
             maximum_multilayer_horizontal_closure_residual=max(
                 maximum_multilayer_horizontal_closure_residual,
-                float(np.max(np.abs(horizontal_sum-q[:2]))))
-            if maximum_multilayer_horizontal_closure_residual>1.e-8:
+                float(np.max(np.abs(horizontal_sum[:2]-q[:2]))))
+            maximum_vertical_momentum_residual=max(
+                maximum_vertical_momentum_residual,
+                float(np.max(np.abs(horizontal_sum[2:4]-q[2:4]))))
+            if (maximum_multilayer_horizontal_closure_residual>1.e-8
+                    or maximum_vertical_momentum_residual>1.e-8):
                 raise RuntimeError('multilayer horizontal column closure gate failed')
             old_vertical=vertical_q.sum(axis=1)
         step_reentry_impulse=np.zeros(2,dtype=float)
@@ -3045,7 +3459,8 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                         exterior_reentry_returned+=returned
                         step_reentry_impulse+=returned[2:4]
                         exterior_reentry_momentum_impulse+=returned[2:4]
-        if interface_face_index is not None and interface_source_callback is not None:
+        if interface_face_index is not None and (interface_source_callback is not None
+                                                 or interface_multilayer_source_callback is not None):
             q[:,:,interface_face_index] += interface_step_injected / area
         wall_bypass_impulse=np.zeros(2)
         if wall_tangential_bypass_fraction>0.0:
@@ -3587,18 +4002,32 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 'source_impulse':step_source_impulse.tolist(),
                 'reentry_impulse':step_reentry_impulse.tolist(),
             }
-        if horizontal_diffusivity_m2_s>0.:
+        if horizontal_diffusivity_m2_s>0. or obstacle_tke_closure is not None:
             # Diagnostic unresolved turbulent mixing.  Edge padding imposes
             # zero normal diffusive flux at the patch boundary; the same
             # conservative operator is applied to mixture, species and
             # momentum so 0<=species<=mixture remains an invariant under the
             # explicit stability bound below.
-            diffusion_number=(horizontal_diffusivity_m2_s
+            if obstacle_tke_closure is not None:
+                _,tke_u,tke_v,_,_,_=_primitive(q,thermo,gravity_scale)
+                obstacle_tke=obstacle_tke_closure.advance(
+                    obstacle_tke,velocity_x_m_s=tke_u,velocity_y_m_s=tke_v,
+                    wall_height_m=cell_wall_height,cell_size_m=h,dt_s=dt)
+                turbulent_diffusivity=obstacle_tke_closure.eddy_diffusivity_m2_s(
+                    obstacle_tke)
+                maximum_obstacle_tke_m2_s2=max(
+                    maximum_obstacle_tke_m2_s2,float(np.max(obstacle_tke)))
+                maximum_obstacle_tke_diffusivity_m2_s=max(
+                    maximum_obstacle_tke_diffusivity_m2_s,
+                    float(np.max(turbulent_diffusivity)))
+            else:
+                turbulent_diffusivity=0.0
+            dpar=float(horizontal_diffusivity_m2_s)+turbulent_diffusivity
+            diffusion_number=(float(np.max(dpar))
                               *(1.0+crosswind_diffusivity_factor)*dt/(h*h))
             if diffusion_number>0.25+1.0e-12:
                 raise RuntimeError('horizontal diffusion timestep stability gate failed')
             direction=wind/np.linalg.norm(wind)
-            dpar=horizontal_diffusivity_m2_s
             dcross=dpar*crosswind_diffusivity_factor
             dxx=dpar*direction[0]**2+dcross*direction[1]**2
             dyy=dpar*direction[1]**2+dcross*direction[0]**2
@@ -3627,20 +4056,47 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         if np.any(~np.isfinite(q)) or np.min(q[:2])<-1e-10 or np.max(q[1]-q[0])>1e-10:
             raise RuntimeError('layer positivity/finite gate failed; no clipping applied')
         if vertical_q is not None:
-            for component in (0,1):
-                ratio=np.divide(q[component],old_vertical[component],
-                                out=np.zeros_like(q[component]),
-                                where=old_vertical[component]>1e-30)
-                vertical_q[component]*=ratio[None,:,:]
-                # A Rusanov step can populate a previously dry column. Put
-                # that newly transported conserved amount in the ground layer
-                # before vertical mixing; never silently lose it.
-                vertical_q[component,0]+=q[component]-vertical_q[component].sum(axis=0)
+            # A z-resolved donor is inserted after aggregate horizontal
+            # operations.  Subtract its aggregate packet from the ratio below
+            # so the existing column update transports only the resident
+            # inventory; then restore the donor's exact z distribution.
+            resident_q = q
+            if interface_step_multilayer_injected is not None:
+                resident_q = q.copy()
+                resident_q[:,:,interface_face_index] -= interface_step_injected / area
+            previous_vertical_mass=vertical_q[0].copy()
+            previous_vertical_species=vertical_q[1].copy()
+            ratio=np.divide(resident_q[0],old_vertical[0],
+                            out=np.zeros_like(resident_q[0]),
+                            where=old_vertical[0]>1e-30)
+            vertical_q[0]*=ratio[None,:,:]
+            # A Rusanov step can populate a previously dry column. Put that
+            # newly transported carrier in the ground layer before vertical
+            # mixing; never silently lose it.
+            vertical_q[0,0]+=resident_q[0]-vertical_q[0].sum(axis=0)
+            vertical_q[1]=_remap_multilayer_species_to_column_target(
+                previous_vertical_mass,previous_vertical_species,vertical_q[0],
+                resident_q[1])
+            if interface_step_multilayer_injected is not None:
+                vertical_q[:,:, :,interface_face_index] += (
+                    interface_step_multilayer_injected / area)[:, :, :]
             column_mass=vertical_q[0].sum(axis=0,keepdims=True)
-            weights=np.divide(vertical_q[0],column_mass,
-                              out=np.zeros_like(vertical_q[0]),where=column_mass>1e-30)
-            vertical_q[2]=q[2][None,:,:]*weights
-            vertical_q[3]=q[3][None,:,:]*weights
+            resident_vertical_mass=vertical_q[0].copy()
+            if interface_step_multilayer_injected is not None:
+                resident_vertical_mass[:,:,interface_face_index] -= (
+                    interface_step_multilayer_injected[0] / area)
+            resident_column_mass=resident_vertical_mass.sum(axis=0,keepdims=True)
+            weights=np.divide(resident_vertical_mass,resident_column_mass,
+                           out=np.zeros_like(resident_vertical_mass),where=resident_column_mass>1e-30)
+            # Reconstruct the resident momentum from the resident mass, then
+            # add the donor's resolved x/y momentum slice without averaging
+            # it back through the column.  This preserves the donor's
+            # vertical x/y-momentum integral exactly at injection.
+            vertical_q[2]=resident_q[2][None,:,:]*weights
+            vertical_q[3]=resident_q[3][None,:,:]*weights
+            if interface_step_multilayer_injected is not None:
+                vertical_q[2:4,:,:,interface_face_index] += (
+                    interface_step_multilayer_injected[2:4] / area)
         height,u,v,_,_,_=_primitive(q,thermo)
         # ``broadcast_to`` returns a read-only view; wake diagnostics apply a
         # cell-local deficit, so materialize a writable carrier field first.
@@ -3817,6 +4273,15 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             )
         dm=(thermo.ambient_density*local_entrainment_coefficient*speed*dt
             *(q[0]>1e-20)*suppression)
+        obstacle_dm=(thermo.ambient_density
+                     *float(obstacle_pressure_drop_entrainment_coefficient)
+                     *wall_impulse_pressure_drop_velocity*dt
+                     *(q[0]>1e-20)*suppression)
+        # The obstacle term is ambient carrier only.  It cannot add species;
+        # its associated momentum is supplied below by the same local
+        # ambient-wind transfer used by the established top-entrainment term.
+        dm+=obstacle_dm
+        obstacle_pressure_drop_entrained_air+=float(obstacle_dm.sum()*area)
         if cavity_entrainment_factor < 1.0 or cavity_core_entrainment_reduction > 0.0:
             if cavity_core_entrainment_reduction > 0.0 and cavity_mask.any():
                 radial_fraction=np.clip(
@@ -3850,10 +4315,12 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
         q[0]+=dm;q[2]+=dm*local_wind[0];q[3]+=dm*local_wind[1]
         # A bounded implicit drag relaxation avoids drag timestep instability.
         momentum_before_drag=q[2:4].sum(axis=(1,2))*area
+        momentum_before_drag_field=q[2:4].copy()
         drag=.5*drag_coefficient*thermo.ambient_density*speed/np.maximum(q[0],1e-30)
         factor=1/(1+drag*dt)
         q[2]=q[0]*local_wind[0]+factor*(q[2]-q[0]*local_wind[0])
         q[3]=q[0]*local_wind[1]+factor*(q[3]-q[0]*local_wind[1])
+        drag_momentum_delta=q[2:4]-momentum_before_drag_field
         drag_momentum_impulse=q[2:4].sum(axis=(1,2))*area-momentum_before_drag
         if vertical_q is not None:
             if multilayer_entrainment_placement=='legacy_ground':
@@ -3861,6 +4328,8 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 # documented top-entrainment boundary condition and
                 # spuriously diluted the lowest sensor layer.
                 vertical_q[0,0]+=dm
+                vertical_q[2,0]+=dm*local_wind[0]
+                vertical_q[3,0]+=dm*local_wind[1]
             else:
                 # The bulk closure above represents ambient gas crossing the
                 # cloud's free upper surface.  Deposit that mass in the
@@ -3878,11 +4347,18 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 row_index=np.arange(ny)[:,None]
                 column_index=np.arange(nx)[None,:]
                 vertical_q[0,top_index,row_index,column_index]+=dm
+                vertical_q[2,top_index,row_index,column_index]+=(
+                    dm*local_wind[0])
+                vertical_q[3,top_index,row_index,column_index]+=(
+                    dm*local_wind[1])
             column_mass=vertical_q[0].sum(axis=0,keepdims=True)
             weights=np.divide(vertical_q[0],column_mass,
                               out=np.zeros_like(vertical_q[0]),where=column_mass>1e-30)
-            vertical_q[2]=q[2][None,:,:]*weights
-            vertical_q[3]=q[3][None,:,:]*weights
+            # Drag is a material--ambient momentum exchange.  Distribute
+            # its exact column increment by the post-entrainment material
+            # occupancy, retaining any layer-relative momentum that vertical
+            # transport created in preceding steps.
+            vertical_q[2:4]+=drag_momentum_delta[:,None,:,:]*weights[None,:,:]
             vertical_velocity=np.full((ny,nx),-dense_settling_velocity_m_s,dtype=float)
             if obstacle_vertical_lift_fraction>0.0:
                 if cavity_center_xy_m is None or cavity_radius_m<=0.0:
@@ -3905,6 +4381,9 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     maximum_obstacle_vertical_velocity,float(np.max(lift)))
             if wall_impulse_vertical_lift_fraction>0.0:
                 vertical_velocity+=wall_impulse_lift_velocity
+            maximum_pre_vertical_advection_species_bound_violation=max(
+                maximum_pre_vertical_advection_species_bound_violation,
+                _multilayer_species_bound_violation(vertical_q))
             if np.any(vertical_velocity!=0.0):
                 advective_flux=np.zeros(
                     (4,vertical_layers+1,ny,nx),dtype=float)
@@ -3919,14 +4398,29 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     )*dt*area/vertical_dz)
                 vertical_q-=dt/vertical_dz*(
                     advective_flux[:,1:]-advective_flux[:,:-1])
+            maximum_post_vertical_advection_species_bound_violation=max(
+                maximum_post_vertical_advection_species_bound_violation,
+                _multilayer_species_bound_violation(vertical_q))
             vertical_flux=np.zeros((4,vertical_layers+1,ny,nx),dtype=float)
             vertical_flux[:,1:-1]=(-vertical_mixing_diffusivity_m2_s
                 *(vertical_q[:,1:]-vertical_q[:,:-1])/vertical_dz)
             vertical_q-=dt/vertical_dz*(vertical_flux[:,1:]-vertical_flux[:,:-1])
+            maximum_post_vertical_diffusion_species_bound_violation=max(
+                maximum_post_vertical_diffusion_species_bound_violation,
+                _multilayer_species_bound_violation(vertical_q))
             if np.any(~np.isfinite(vertical_q)) or np.min(vertical_q[:2])<-1e-10:
-                raise RuntimeError('multilayer vertical positivity gate failed')
+                raise RuntimeError(
+                    'multilayer vertical positivity gate failed: '
+                    f'min={float(np.min(vertical_q[:2])):.17g}, '
+                    f'time_s={float(times[-1]):.17g}, dt_s={float(dt):.17g}')
             vertical_q,redistributed=_repair_multilayer_species_bounds(vertical_q)
             multilayer_species_bound_redistributed+=redistributed*area
+            multilayer_vertical_species_bound_redistributed+=redistributed*area
+            if redistributed>1.e-18:
+                multilayer_species_bound_redistribution_event_count+=1
+                maximum_multilayer_species_bound_redistribution_step_kg=max(
+                    maximum_multilayer_species_bound_redistribution_step_kg,
+                    redistributed*area)
             multilayer_relative_transport_pending_s+=dt
             relative_transport_due=(
                 multilayer_relative_transport_interval_s<=0.0
@@ -4395,12 +4889,22 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                         lower_returned.sum(axis=(1,2))*area)
                     elevated_species_returned+=float(
                         lower_returned[1].sum()*area)
-            transfer_factor=1.0-np.exp(
-                -float(wall_impulse_elevated_transfer_fraction)
-                *wall_impulse_approach_speed*dt/h)
-            if wall_impulse_elevated_state_mode=='hybrid':
-                transfer_factor*=float(
-                    wall_impulse_elevated_conserved_fraction)
+            if wall_impulse_elevated_capture_mode=='adjacent_inventory':
+                transfer_factor=1.0-np.exp(
+                    -float(wall_impulse_elevated_transfer_fraction)
+                    *wall_impulse_approach_speed*dt/h)
+                if wall_impulse_elevated_state_mode=='hybrid':
+                    transfer_factor*=float(
+                        wall_impulse_elevated_conserved_fraction)
+            else:
+                # A packet cannot take more mass than survived the primary
+                # finite-volume update in its donor cell.  This limiter is a
+                # conservative availability constraint, not a concentration
+                # correction: the demand was assembled solely from blocked
+                # face fluxes above.
+                transfer_factor=np.clip(np.divide(
+                    blocked_face_capture_demand,q[0],
+                    out=np.zeros_like(q[0]),where=q[0]>1.e-30),0.0,1.0)
             captured=q*transfer_factor[None,:,:]
             if elevated_species is not None:
                 # The marker is a subset label on q, not extra mass.  Remove
@@ -4413,16 +4917,28 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 wall_flux_elevated_species*=(1.0-transfer_factor)
                 wall_flux_elevated_age_moment*=(1.0-transfer_factor)
             q-=captured
-            # A shallow layer blocked by a tall face primarily feeds the
-            # separated lower reattachment path; material whose local layer
-            # depth exceeds the adjacent face retains a larger upper-overflow
-            # share.  This geometry/field ratio is common to all receptors
-            # and partitions already captured conserved inventory only.
-            reattached_partition=(
-                float(wall_impulse_reattached_fraction)
-                *np.clip(np.divide(
-                    cell_wall_height,np.maximum(height,1.e-30),
-                    out=np.zeros_like(height),where=height>1.e-30),0.0,1.0))
+            if wall_impulse_elevated_capture_mode=='adjacent_inventory':
+                # Legacy closure: a shallow layer blocked by a tall face
+                # preferentially feeds the lower reattachment branch.
+                reattached_partition=(
+                    float(wall_impulse_reattached_fraction)
+                    *np.clip(np.divide(
+                        cell_wall_height,np.maximum(height,1.e-30),
+                        out=np.zeros_like(height),where=height>1.e-30),0.0,1.0))
+            else:
+                # A face-flux packet partitions by resolved layer depth.  A
+                # packet below the wall feeds the separated wake; only the
+                # geometrically exposed share may enter the over-wall state.
+                reattached_partition=1.0-np.clip(np.divide(
+                    np.maximum(height-cell_wall_height,0.0),
+                    np.maximum(height,1.e-30),out=np.zeros_like(height),
+                    where=height>1.e-30),0.0,1.0)
+                # Age pre-existing state before the new face packet enters;
+                # the latter starts at its physical wall-impact age of zero.
+                wall_impulse_elevated_reservoir_age_moment+=(
+                    wall_impulse_elevated_reservoir[1]*dt)
+                wall_impulse_reattached_reservoir_age_moment+=(
+                    wall_impulse_reattached_reservoir[1]*dt)
             reattached_captured=captured*reattached_partition[None,:,:]
             wall_impulse_reattached_reservoir+=reattached_captured
             upper_captured=captured-reattached_captured
@@ -4431,9 +4947,13 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 reattached_captured.sum(axis=(1,2))*area)
             wall_impulse_elevated_captured+=(
                 captured.sum(axis=(1,2))*area)
+            if wall_impulse_elevated_capture_mode=='blocked_face_flux':
+                wall_impulse_blocked_face_captured+=(
+                    captured.sum(axis=(1,2))*area)
             elevated_species_transferred+=float(captured[1].sum()*area)
-            wall_impulse_elevated_reservoir_age_moment+=(
-                wall_impulse_elevated_reservoir[1]*dt)
+            if wall_impulse_elevated_capture_mode=='adjacent_inventory':
+                wall_impulse_elevated_reservoir_age_moment+=(
+                    wall_impulse_elevated_reservoir[1]*dt)
             if wall_impulse_elevated_conserved_center_mode=='impact_head':
                 impact_ratio=np.divide(
                     wall_impulse_approach_speed,np.maximum(c,1.e-30),
@@ -4445,8 +4965,9 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                     impact_center,conserved_prompt_min_center)
                 wall_impulse_elevated_reservoir_center_moment+=(
                     upper_captured[1]*impact_center)
-            wall_impulse_reattached_reservoir_age_moment+=(
-                wall_impulse_reattached_reservoir[1]*dt)
+            if wall_impulse_elevated_capture_mode=='adjacent_inventory':
+                wall_impulse_reattached_reservoir_age_moment+=(
+                    wall_impulse_reattached_reservoir[1]*dt)
         pending_total=(np.sum(np.stack([packet for _,packet in cavity_reservoir_pending],axis=0),axis=0)
                        if cavity_reservoir_pending else np.zeros(4))
         overflow_total=wall_overflow_total()
@@ -4498,12 +5019,20 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             'interface_exported_species_kg':float(interface_exported[1]),
             'interface_injected_total_kg':float(interface_injected[0]),
             'interface_injected_species_kg':float(interface_injected[1]),
+            'interface_multilayer_injected_total_kg':float(interface_multilayer_injected[0]),
+            'interface_multilayer_injected_species_kg':float(interface_multilayer_injected[1]),
             'interface_negative_mass_kg':float(interface_negative_mass),
             'source_injected_total_kg':float(source_injected[0]),
             'source_injected_species_kg':float(source_injected[1]),
             'source_injected_momentum_kg_m_s':source_injected[2:4].tolist(),
             'largest_transport_budget_detail':largest_transport_budget_detail,
             'entrained_air_kg':entrained,'exported_species_mass_kg':exported,
+            'obstacle_pressure_drop_entrainment_coefficient':float(
+                obstacle_pressure_drop_entrainment_coefficient),
+            'obstacle_pressure_drop_entrained_air_kg':float(
+                obstacle_pressure_drop_entrained_air),
+            'maximum_obstacle_pressure_drop_velocity_m_s':float(
+                maximum_obstacle_pressure_drop_velocity),
             'vertical_observation_profile':vertical_observation_profile,
             'dense_vertical_exponent':float(dense_vertical_exponent),
             'vertical_grounding_exponent':float(vertical_grounding_exponent),
@@ -4552,6 +5081,7 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 vertical_observation_saturated_column_samples),
             'vertical_layers':vertical_layers,
             'multilayer_entrainment_placement':multilayer_entrainment_placement,
+            'multilayer_species_flux_scheme':multilayer_species_flux_scheme,
             'vertical_mixing_diffusivity_m2_s':float(vertical_mixing_diffusivity_m2_s),
             'multilayer_horizontal_shear_fraction':float(
                 multilayer_horizontal_shear_fraction),
@@ -4569,14 +5099,32 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 multilayer_relative_transport_update_count),
             'multilayer_relative_transport_substeps':int(
                 multilayer_relative_transport_substeps),
+            'multilayer_material_bound_redistributed_kg':float(
+                multilayer_material_bound_redistributed),
             'multilayer_species_bound_redistributed_kg':float(
                 multilayer_species_bound_redistributed),
+            'multilayer_horizontal_species_bound_redistributed_kg':float(
+                multilayer_horizontal_species_bound_redistributed),
+            'multilayer_vertical_species_bound_redistributed_kg':float(
+                multilayer_vertical_species_bound_redistributed),
+            'maximum_multilayer_species_bound_redistribution_step_kg':float(
+                maximum_multilayer_species_bound_redistribution_step_kg),
+            'multilayer_species_bound_redistribution_event_count':int(
+                multilayer_species_bound_redistribution_event_count),
+            'maximum_pre_vertical_advection_species_bound_violation_kg_m2':float(
+                maximum_pre_vertical_advection_species_bound_violation),
+            'maximum_post_vertical_advection_species_bound_violation_kg_m2':float(
+                maximum_post_vertical_advection_species_bound_violation),
+            'maximum_post_vertical_diffusion_species_bound_violation_kg_m2':float(
+                maximum_post_vertical_diffusion_species_bound_violation),
             'obstacle_vertical_lift_fraction':float(obstacle_vertical_lift_fraction),
             'obstacle_vertical_lift_decay_m':float(obstacle_vertical_lift_decay_m),
             'wall_impulse_vertical_lift_fraction':float(
                 wall_impulse_vertical_lift_fraction),
             'wall_impulse_elevated_transfer_fraction':float(
                 wall_impulse_elevated_transfer_fraction),
+            'wall_impulse_elevated_capture_mode':(
+                wall_impulse_elevated_capture_mode),
             'wall_impulse_elevated_state_mode':wall_impulse_elevated_state_mode,
             'wall_impulse_elevated_conserved_fraction':float(
                 wall_impulse_elevated_conserved_fraction),
@@ -4797,6 +5345,10 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
                 else conserved_prompt_center),
             'wall_impulse_elevated_captured_total_kg':float(
                 wall_impulse_elevated_captured[0]),
+            'wall_impulse_blocked_face_captured_total_kg':float(
+                wall_impulse_blocked_face_captured[0]),
+            'wall_impulse_blocked_face_captured_species_kg':float(
+                wall_impulse_blocked_face_captured[1]),
             'wall_impulse_elevated_returned_total_kg':float(
                 wall_impulse_elevated_returned[0]),
             'wall_impulse_elevated_stored_total_kg':float(
@@ -4911,6 +5463,22 @@ def solve_dense_layer_patch(*,initial_conserved,thermo:BinaryPuffThermodynamics,
             'horizontal_diffusion_blocked_species_throughput_kg':float(
                 horizontal_diffusion_blocked_species_throughput_kg),
             'crosswind_diffusivity_factor':float(crosswind_diffusivity_factor),
+            'obstacle_tke_enabled':bool(obstacle_tke_closure is not None),
+            'obstacle_tke_ambient_m2_s2':float(obstacle_tke_ambient_m2_s2),
+            'obstacle_tke_mixing_length_m':float(obstacle_tke_mixing_length_m),
+            'obstacle_tke_wall_production_coefficient':float(
+                obstacle_tke_wall_production_coefficient),
+            'obstacle_tke_shear_production_coefficient':float(
+                obstacle_tke_shear_production_coefficient),
+            'obstacle_tke_dissipation_coefficient':float(
+                obstacle_tke_dissipation_coefficient),
+            'obstacle_tke_turbulent_schmidt_number':float(
+                obstacle_tke_turbulent_schmidt_number),
+            'obstacle_tke_maximum_diffusivity_m2_s':float(
+                obstacle_tke_maximum_diffusivity_m2_s),
+            'maximum_obstacle_tke_m2_s2':float(maximum_obstacle_tke_m2_s2),
+            'maximum_obstacle_tke_diffusivity_m2_s':float(
+                maximum_obstacle_tke_diffusivity_m2_s),
             'minimum_conserved_mass_per_area_kg_m2':minq,
             'density_momentum_feedback':True,'vertical_ground_flux':0.,
             'gravity_scale':gravity_scale,

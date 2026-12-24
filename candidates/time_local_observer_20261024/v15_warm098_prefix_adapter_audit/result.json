@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETED_AUDIT_ONLY_PREFIX_COMPRESSION",
+  "scope": {
+    "raw_source_modified": false,
+    "transport_executed": false,
+    "engine_ready_deck": false,
+    "physical_leak_termination_inferred": false
+  },
+  "input": {
+    "contract": "C:\\Users\\lyul\\Desktop\\DocuData\\암모니아_혼소\\07_위험성평가\\results\\ress_revision_20261024\\time_local_source_handoff\\warm098_contract.json",
+    "contract_sha256": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b",
+    "source_sha256": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0",
+    "raw_points_through_cutoff": 3721
+  },
+  "adapter": {
+    "report_window_s": 7200.0,
+    "active_nodes": 38,
+    "native_tend_rule": "when later bridged, native TEND must be active time[-1]=7200 s; appended two guards are structural only",
+    "cutoff_rate_kg_s": 0.010016216055151971,
+    "guard_semantics": "zero guard rows are not source observations and must never be reported as physical leak shutdown"
+  },
+  "integral_audit": {
+    "nh3_mass_kg": {
+      "full": 886.4963557236758,
+      "compressed": 828.4837989905678,
+      "absolute_error": -58.012556733108,
+      "relative_error": 0.0654402653305331
+    },
+    "mixture_mass_kg": {
+      "full": 7938.849652760748,
+      "compressed": 7369.160529645153,
+      "absolute_error": -569.6891231155951,
+      "relative_error": 0.0717596563776069
+    },
+    "reference_enthalpy_J": {
+      "full": -706165553.8353106,
+      "compressed": -654995331.5927213,
+      "absolute_error": 51170222.242589235,
+      "relative_error": 0.0724620763002028
+    },
+    "carrier_mass_kg": {
+      "full": 7052.353297037072,
+      "compressed": 6540.676730654584,
+      "absolute_error": -511.6765663824872,
+      "relative_error": 0.07255401776276006
+    }
+  },
+  "output_npz": "C:\\Users\\lyul\\Desktop\\DocuData\\DEGALI_TRANSFER_2026-09-21\\repository\\candidates\\time_local_observer_20261024\\v15_warm098_prefix_adapter_audit\\warm098_prefix_7200s_38active.npz",
+  "output_sha256": "5c7147740cbbb45327026f14095a25940082fa4365190d05748e6bc29c786779",
+  "limitations": [
+    "38-node stratification is an approximation; errors above are not corrected",
+    "source wc/enthalpy/radius histories are preserved only at selected knots",
+    "requires an explicit Case/SourceTable bridge that does not use a censored raw final row as TEND"
+  ]
+}

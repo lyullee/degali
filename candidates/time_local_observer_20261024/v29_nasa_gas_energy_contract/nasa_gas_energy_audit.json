@@ -1,0 +1,208 @@
+{
+  "candidate": "v29_nasa_gas_energy_contract",
+  "fingerprint": "b110864922f303627ca15fecf168770b8a80cb967409f7d4514a758049a57356",
+  "coefficient_provenance": {
+    "source": "Cantera 3.1 bundled nasa_gas.yaml, NASA7 low-temperature entries",
+    "species_notes": {
+      "NH3": "TPIS89",
+      "N2": "TPIS78",
+      "O2": "TPIS89",
+      "Ar": "L 6/88"
+    },
+    "validity_K": [
+      200.0,
+      1000.0
+    ],
+    "public_documentation": "https://www.cantera.org/dev/examples/input/gri30.html"
+  },
+  "disclosure": {
+    "mixture": "ideal-gas only; no NH3-air EOS/VLE",
+    "source_handoff_approval": false,
+    "field_approval": false,
+    "saturation_screen": "pure-NH3 equality screen only; not an arbitrary mixture-VLE tolerance"
+  },
+  "pure_NH3_NASA7_vs_HEOS": [
+    {
+      "T_K": 240.15,
+      "P_Pa": 50000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_relative_difference": 0.013310743790083452,
+      "cp_relative_difference": 0.05815485265844441,
+      "h_increment_relative_difference": 0.03252292143170766
+    },
+    {
+      "T_K": 293.15,
+      "P_Pa": 101325.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_relative_difference": 0.011283715173796963,
+      "cp_relative_difference": 0.03632980452851314,
+      "h_increment_relative_difference": null
+    },
+    {
+      "T_K": 350.0,
+      "P_Pa": 250000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_relative_difference": 0.01409598626588135,
+      "cp_relative_difference": 0.0347406109176475,
+      "h_increment_relative_difference": 0.05759677915918803
+    },
+    {
+      "T_K": 400.0,
+      "P_Pa": 500000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_relative_difference": 0.017322242804021323,
+      "cp_relative_difference": 0.03671439537262506,
+      "h_increment_relative_difference": 0.08616836410043091
+    }
+  ],
+  "caloric_derivative_checks": [
+    {
+      "T_K": 240.15,
+      "y_NH3": 0.0,
+      "cp_dh_absolute_error": 1.264743332285434e-08,
+      "cv_du_absolute_error": 1.3135377230355516e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 0.0
+    },
+    {
+      "T_K": 240.15,
+      "y_NH3": 0.1,
+      "cp_dh_absolute_error": 2.0198967831674963e-08,
+      "cv_du_absolute_error": 2.1540017769439146e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 0.0
+    },
+    {
+      "T_K": 240.15,
+      "y_NH3": 0.9,
+      "cp_dh_absolute_error": 7.770063348289113e-08,
+      "cv_du_absolute_error": 8.004644769243896e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 1.1641532182693481e-10
+    },
+    {
+      "T_K": 240.15,
+      "y_NH3": 1.0,
+      "cp_dh_absolute_error": 9.689370017440524e-08,
+      "cv_du_absolute_error": 8.845108823152259e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 2.1827872842550278e-10
+    },
+    {
+      "T_K": 293.15,
+      "y_NH3": 0.0,
+      "cp_dh_absolute_error": 1.3423687050817534e-08,
+      "cv_du_absolute_error": 1.3684257282875478e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 0.0
+    },
+    {
+      "T_K": 293.15,
+      "y_NH3": 0.1,
+      "cp_dh_absolute_error": 2.303795554325916e-08,
+      "cv_du_absolute_error": 2.437900548102334e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 0.0
+    },
+    {
+      "T_K": 293.15,
+      "y_NH3": 0.9,
+      "cp_dh_absolute_error": 1.0759299584606197e-07,
+      "cv_du_absolute_error": 1.0993881005560979e-07,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 1.4551915228366852e-10
+    },
+    {
+      "T_K": 293.15,
+      "y_NH3": 1.0,
+      "cp_dh_absolute_error": 1.0506573744351044e-07,
+      "cv_du_absolute_error": 9.662312550062779e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 2.0372681319713593e-10
+    },
+    {
+      "T_K": 400.0,
+      "y_NH3": 0.0,
+      "cp_dh_absolute_error": 1.161117779702181e-08,
+      "cv_du_absolute_error": 1.2099008017685264e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 0.0
+    },
+    {
+      "T_K": 400.0,
+      "y_NH3": 0.1,
+      "cp_dh_absolute_error": 1.758598955348134e-08,
+      "cv_du_absolute_error": 1.6016656445572153e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 1.4551915228366852e-11
+    },
+    {
+      "T_K": 400.0,
+      "y_NH3": 0.9,
+      "cp_dh_absolute_error": 4.2103692976525053e-08,
+      "cv_du_absolute_error": 4.444950718607288e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 2.9103830456733704e-11
+    },
+    {
+      "T_K": 400.0,
+      "y_NH3": 1.0,
+      "cp_dh_absolute_error": 6.554091669386253e-08,
+      "cv_du_absolute_error": 8.038136911636684e-08,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "h_minus_u_minus_p_over_rho_absolute_error": 5.820766091346741e-11
+    }
+  ],
+  "energy_reference_invariance": {
+    "closed_delta_u_reference_shift_error": 0.0,
+    "open_cv_mass_balanced_reference_shift_error": 0.0,
+    "shift_j_kg": 90000.0
+  },
+  "rejections": [
+    {
+      "case": "liquid",
+      "status": "REJECTED",
+      "reason": "LIQUID_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "aerosol",
+      "status": "REJECTED",
+      "reason": "AEROSOL_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "water",
+      "status": "REJECTED",
+      "reason": "WATER_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "ice",
+      "status": "REJECTED",
+      "reason": "ICE_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "phase",
+      "status": "REJECTED",
+      "reason": "DECLARED_SOURCE_PHASE_NOT_GAS"
+    },
+    {
+      "case": "lowT",
+      "status": "REJECTED",
+      "reason": "T_OR_P_OUTSIDE_CONTRACT"
+    },
+    {
+      "case": "saturation",
+      "status": "REJECTED",
+      "reason": "PURE_NH3_SATURATION_SCREEN_REJECTED"
+    }
+  ],
+  "summary": {
+    "all_rejections": true,
+    "max_cp_dh_error": 1.0759299584606197e-07,
+    "max_cv_du_error": 1.0993881005560979e-07,
+    "max_identity_error": 2.1827872842550278e-10
+  }
+}

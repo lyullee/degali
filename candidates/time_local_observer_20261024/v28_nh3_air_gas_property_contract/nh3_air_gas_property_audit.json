@@ -1,0 +1,432 @@
+{
+  "candidate": "v28_nh3_air_gas_property_contract",
+  "contract_sha256": "19b09cf5a988bf857a7192b76432aedbb2626daf6dde1bc1bbd96618d002ffd7",
+  "backend": {
+    "backend": "CoolProp",
+    "version": "8.0.0",
+    "pure_NH3_backend": "HEOS",
+    "pure_air_backend": "HEOS",
+    "mixture_backend": "not_used; NH3-air binary interaction pair unavailable in installed HEOS",
+    "independent_NH3_ideal_reference": "NIST SRD 69 Shomate (Chase 1998), 298--1400 K"
+  },
+  "disclosure": {
+    "NH3_air_mixture_EOS": "unavailable in installed HEOS; not substituted by an unlabelled real-mixture result",
+    "mixture_model": "calorically ideal NH3-air gas approximation only",
+    "reference_state": "species h(298.15 K)=0; comparisons use enthalpy increments",
+    "physical_validation": false,
+    "source_handoff_approval": false,
+    "field_concentration_approval": false
+  },
+  "pure_NH3_ideal_vs_HEOS": [
+    {
+      "T_K": 298.15,
+      "P_Pa": 101325.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 0.6961062327396534,
+      "rho_HEOS_kg_m3": 0.703516128613865,
+      "rho_relative_difference": 0.010532659555099723,
+      "cp_Shimate_ideal_j_kg_k": 2093.13060913434,
+      "cp_HEOS_j_kg_k": 2163.16403075699,
+      "cp_relative_difference": 0.03237545587245285,
+      "h_increment_Shimate_j_kg": 0.0,
+      "h_increment_HEOS_j_kg": 0.0,
+      "h_increment_relative_difference": null
+    },
+    {
+      "T_K": 298.15,
+      "P_Pa": 250000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 1.7175085929919898,
+      "rho_HEOS_kg_m3": 1.7641126208892937,
+      "rho_relative_difference": 0.02641783032752789,
+      "cp_Shimate_ideal_j_kg_k": 2093.13060913434,
+      "cp_HEOS_j_kg_k": 2284.339235128383,
+      "cp_relative_difference": 0.08370412898997322,
+      "h_increment_Shimate_j_kg": 0.0,
+      "h_increment_HEOS_j_kg": 0.0,
+      "h_increment_relative_difference": null
+    },
+    {
+      "T_K": 298.15,
+      "P_Pa": 500000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 3.4350171859839795,
+      "rho_HEOS_kg_m3": 3.6327225511389334,
+      "rho_relative_difference": 0.0544234695526002,
+      "cp_Shimate_ideal_j_kg_k": 2093.13060913434,
+      "cp_HEOS_j_kg_k": 2517.451277762793,
+      "cp_relative_difference": 0.16855169050403151,
+      "h_increment_Shimate_j_kg": 0.0,
+      "h_increment_HEOS_j_kg": 0.0,
+      "h_increment_relative_difference": null
+    },
+    {
+      "T_K": 350.0,
+      "P_Pa": 101325.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 0.5929830665466505,
+      "rho_HEOS_kg_m3": 0.5963675816039916,
+      "rho_relative_difference": 0.005675216362764328,
+      "cp_Shimate_ideal_j_kg_k": 2181.8849544241984,
+      "cp_HEOS_j_kg_k": 2207.744723921525,
+      "cp_relative_difference": 0.011713206339994222,
+      "h_increment_Shimate_j_kg": 110777.11005758104,
+      "h_increment_HEOS_j_kg": 113033.35810526507,
+      "h_increment_relative_difference": 0.019960904333947527
+    },
+    {
+      "T_K": 350.0,
+      "P_Pa": 250000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 1.4630719628587476,
+      "rho_HEOS_kg_m3": 1.483990269313695,
+      "rho_relative_difference": 0.01409598626588135,
+      "cp_Shimate_ideal_j_kg_k": 2181.8849544241984,
+      "cp_HEOS_j_kg_k": 2254.597432066386,
+      "cp_relative_difference": 0.032250758653417304,
+      "h_increment_Shimate_j_kg": 110777.11005758104,
+      "h_increment_HEOS_j_kg": 116988.70331840287,
+      "h_increment_relative_difference": 0.053095667227937515
+    },
+    {
+      "T_K": 350.0,
+      "P_Pa": 500000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 2.9261439257174953,
+      "rho_HEOS_kg_m3": 3.0120480352516843,
+      "rho_relative_difference": 0.028520165856853925,
+      "cp_Shimate_ideal_j_kg_k": 2181.8849544241984,
+      "cp_HEOS_j_kg_k": 2338.4599643659226,
+      "cp_relative_difference": 0.06695646379568432,
+      "h_increment_Shimate_j_kg": 110777.11005758104,
+      "h_increment_HEOS_j_kg": 124332.43894841895,
+      "h_increment_relative_difference": 0.10902487722018807
+    },
+    {
+      "T_K": 400.0,
+      "P_Pa": 101325.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 0.5188601832283192,
+      "rho_HEOS_kg_m3": 0.5206717976564579,
+      "rho_relative_difference": 0.0034793788261487926,
+      "cp_Shimate_ideal_j_kg_k": 2275.282249279529,
+      "cp_HEOS_j_kg_k": 2286.8401223993847,
+      "cp_relative_difference": 0.005054080084850445,
+      "h_increment_Shimate_j_kg": 222187.03485624524,
+      "h_increment_HEOS_j_kg": 225327.79686229117,
+      "h_increment_relative_difference": 0.013938635400431325
+    },
+    {
+      "T_K": 400.0,
+      "P_Pa": 250000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 1.2801879675014043,
+      "rho_HEOS_kg_m3": 1.291309521586539,
+      "rho_relative_difference": 0.00861261680427367,
+      "cp_Shimate_ideal_j_kg_k": 2275.282249279529,
+      "cp_HEOS_j_kg_k": 2311.2403405522687,
+      "cp_relative_difference": 0.01555791954727977,
+      "h_increment_Shimate_j_kg": 222187.03485624524,
+      "h_increment_HEOS_j_kg": 230972.76929967967,
+      "h_increment_relative_difference": 0.038037966423804796
+    },
+    {
+      "T_K": 400.0,
+      "P_Pa": 500000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "gas",
+      "rho_ideal_kg_m3": 2.5603759350028086,
+      "rho_HEOS_kg_m3": 2.605509197957947,
+      "rho_relative_difference": 0.017322242804021323,
+      "cp_Shimate_ideal_j_kg_k": 2275.282249279529,
+      "cp_HEOS_j_kg_k": 2353.595049608526,
+      "cp_relative_difference": 0.03327369351070946,
+      "h_increment_Shimate_j_kg": 222187.03485624524,
+      "h_increment_HEOS_j_kg": 241294.04889627895,
+      "h_increment_relative_difference": 0.07918560000726302
+    },
+    {
+      "T_K": 500.0,
+      "P_Pa": 101325.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "supercritical_gas",
+      "rho_ideal_kg_m3": 0.4150881465826553,
+      "rho_HEOS_kg_m3": 0.41572521665787293,
+      "rho_relative_difference": 0.0015324306770207621,
+      "cp_Shimate_ideal_j_kg_k": 2468.1612481591874,
+      "cp_HEOS_j_kg_k": 2466.449124723525,
+      "cp_relative_difference": 0.000694165315838098,
+      "h_increment_Shimate_j_kg": 459345.45367140725,
+      "h_increment_HEOS_j_kg": 462914.6273429394,
+      "h_increment_relative_difference": 0.007710220115572181
+    },
+    {
+      "T_K": 500.0,
+      "P_Pa": 250000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "supercritical_gas",
+      "rho_ideal_kg_m3": 1.0241503740011233,
+      "rho_HEOS_kg_m3": 1.0280402822680805,
+      "rho_relative_difference": 0.00378380918924232,
+      "cp_Shimate_ideal_j_kg_k": 2468.1612481591874,
+      "cp_HEOS_j_kg_k": 2476.551890261565,
+      "cp_relative_difference": 0.003388034038524175,
+      "h_increment_Shimate_j_kg": 459345.45367140725,
+      "h_increment_HEOS_j_kg": 470133.7257928839,
+      "h_increment_relative_difference": 0.02294724145408235
+    },
+    {
+      "T_K": 500.0,
+      "P_Pa": 500000.0,
+      "status": "GAS_REFERENCE_COMPARISON",
+      "phase": "supercritical_gas",
+      "rho_ideal_kg_m3": 2.0483007480022466,
+      "rho_HEOS_kg_m3": 2.0639423066036944,
+      "rho_relative_difference": 0.007578486351775325,
+      "cp_Shimate_ideal_j_kg_k": 2468.1612481591874,
+      "cp_HEOS_j_kg_k": 2493.7253889563226,
+      "cp_relative_difference": 0.01025138570202967,
+      "h_increment_Shimate_j_kg": 459345.45367140725,
+      "h_increment_HEOS_j_kg": 483156.37025019596,
+      "h_increment_relative_difference": 0.04928200898284454
+    }
+  ],
+  "direct_NH3_air_backend_probe": {
+    "status": "EXPECTED_DIRECT_NH3_AIR_MIXTURE_UNAVAILABLE",
+    "error_type": "ValueError",
+    "detail": "Could not match the binary pair [7664-41-7,AIR.PPF] - for now this is an error."
+  },
+  "mixture_composition_extremes": [
+    {
+      "mass_fraction_NH3": 0.0,
+      "properties": {
+        "temperature_k": 300.0,
+        "pressure_pa": 101325.0,
+        "mass_fractions": {
+          "NH3": 0.0,
+          "air": 1.0
+        },
+        "mole_fractions": {
+          "NH3": 0.0,
+          "air": 1.0
+        },
+        "molar_mass_kg_mol": 0.02896546,
+        "gas_constant_j_kg_k": 287.047490982475,
+        "density_kg_m3": 1.1766345660921333,
+        "cp_j_kg_k": 1004.7760912939265,
+        "cv_j_kg_k": 717.7286003114515,
+        "enthalpy_increment_j_kg_from_298_15_k": 1859.0463534460869,
+        "internal_energy_increment_j_kg_from_298_15_k": 1328.0084951285016,
+        "declared_energy_reference": "h_i(298.15 K)=0 per species; u_mix=h_mix-R_mix*(T-298.15 K)",
+        "phase_screen": "subcritical_gas_screen: p_NH3 < 0.8*p_sat_pure_NH3; NH3-air_VLE_unmodelled",
+        "qualification": false
+      },
+      "h_u_reference_identity_absolute_error": 0.0,
+      "cp_minus_cv_minus_R_absolute_error": 0.0,
+      "rho_ideal_identity_absolute_error": 0.0
+    },
+    {
+      "mass_fraction_NH3": 1e-06,
+      "properties": {
+        "temperature_k": 300.0,
+        "pressure_pa": 101325.0,
+        "mass_fractions": {
+          "NH3": 1e-06,
+          "air": 0.999999
+        },
+        "mole_fractions": {
+          "NH3": 1.7007959651908572e-06,
+          "air": 0.9999982992040347
+        },
+        "molar_mass_kg_mol": 0.0289654397011022,
+        "gas_constant_j_kg_k": 287.04769214454063,
+        "density_kg_m3": 1.1766337415105523,
+        "cp_j_kg_k": 1004.7771825755461,
+        "cv_j_kg_k": 717.7294904310055,
+        "enthalpy_increment_j_kg_from_298_15_k": 1859.04836939538,
+        "internal_energy_increment_j_kg_from_298_15_k": 1328.0101389279732,
+        "declared_energy_reference": "h_i(298.15 K)=0 per species; u_mix=h_mix-R_mix*(T-298.15 K)",
+        "phase_screen": "subcritical_gas_screen: p_NH3 < 0.8*p_sat_pure_NH3; NH3-air_VLE_unmodelled",
+        "qualification": false
+      },
+      "h_u_reference_identity_absolute_error": 0.0,
+      "cp_minus_cv_minus_R_absolute_error": 0.0,
+      "rho_ideal_identity_absolute_error": 0.0
+    },
+    {
+      "mass_fraction_NH3": 0.01,
+      "properties": {
+        "temperature_k": 300.0,
+        "pressure_pa": 101325.0,
+        "mass_fractions": {
+          "NH3": 0.01,
+          "air": 0.99
+        },
+        "mole_fractions": {
+          "NH3": 0.016889609666648542,
+          "air": 0.9831103903333515
+        },
+        "molar_mass_kg_mol": 0.028763883522005127,
+        "gas_constant_j_kg_k": 289.0591116388181,
+        "density_kg_m3": 1.16844612883894,
+        "cp_j_kg_k": 1015.6889074915707,
+        "cv_j_kg_k": 726.6297958527526,
+        "enthalpy_increment_j_kg_from_298_15_k": 1879.2058463780036,
+        "internal_energy_increment_j_kg_from_298_15_k": 1344.4464898461836,
+        "declared_energy_reference": "h_i(298.15 K)=0 per species; u_mix=h_mix-R_mix*(T-298.15 K)",
+        "phase_screen": "subcritical_gas_screen: p_NH3 < 0.8*p_sat_pure_NH3; NH3-air_VLE_unmodelled",
+        "qualification": false
+      },
+      "h_u_reference_identity_absolute_error": 0.0,
+      "cp_minus_cv_minus_R_absolute_error": 0.0,
+      "rho_ideal_identity_absolute_error": 0.0
+    },
+    {
+      "mass_fraction_NH3": 0.5,
+      "properties": {
+        "temperature_k": 300.0,
+        "pressure_pa": 101325.0,
+        "mass_fractions": {
+          "NH3": 0.5,
+          "air": 0.5
+        },
+        "mole_fractions": {
+          "NH3": 0.6297389467514334,
+          "air": 0.3702610532485665
+        },
+        "molar_mass_kg_mol": 0.021449563454858444,
+        "gas_constant_j_kg_k": 387.6285237996285,
+        "density_kg_m3": 0.8713239074598867,
+        "cp_j_kg_k": 1550.4169011761346,
+        "cv_j_kg_k": 1162.788377376506,
+        "enthalpy_increment_j_kg_from_298_15_k": 2867.0210000419247,
+        "internal_energy_increment_j_kg_from_298_15_k": 2149.908231012603,
+        "declared_energy_reference": "h_i(298.15 K)=0 per species; u_mix=h_mix-R_mix*(T-298.15 K)",
+        "phase_screen": "subcritical_gas_screen: p_NH3 < 0.8*p_sat_pure_NH3; NH3-air_VLE_unmodelled",
+        "qualification": false
+      },
+      "h_u_reference_identity_absolute_error": 0.0,
+      "cp_minus_cv_minus_R_absolute_error": 0.0,
+      "rho_ideal_identity_absolute_error": 0.0
+    },
+    {
+      "mass_fraction_NH3": 0.99,
+      "properties": {
+        "temperature_k": 300.0,
+        "pressure_pa": 101325.0,
+        "mass_fractions": {
+          "NH3": 0.99,
+          "air": 0.010000000000000009
+        },
+        "mole_fractions": {
+          "NH3": 0.9940960775488394,
+          "air": 0.0059039224511605445
+        },
+        "molar_mass_kg_mol": 0.017100982960219252,
+        "gas_constant_j_kg_k": 486.197935960439,
+        "density_kg_m3": 0.6946759231562885,
+        "cp_j_kg_k": 2085.1448948606985,
+        "cv_j_kg_k": 1598.9469589002595,
+        "enthalpy_increment_j_kg_from_298_15_k": 3854.836153705846,
+        "internal_energy_increment_j_kg_from_298_15_k": 2955.3699721790226,
+        "declared_energy_reference": "h_i(298.15 K)=0 per species; u_mix=h_mix-R_mix*(T-298.15 K)",
+        "phase_screen": "subcritical_gas_screen: p_NH3 < 0.8*p_sat_pure_NH3; NH3-air_VLE_unmodelled",
+        "qualification": false
+      },
+      "h_u_reference_identity_absolute_error": 0.0,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "rho_ideal_identity_absolute_error": 0.0
+    },
+    {
+      "mass_fraction_NH3": 1.0,
+      "properties": {
+        "temperature_k": 300.0,
+        "pressure_pa": 101325.0,
+        "mass_fractions": {
+          "NH3": 1.0,
+          "air": 0.0
+        },
+        "mole_fractions": {
+          "NH3": 1.0,
+          "air": 0.0
+        },
+        "molar_mass_kg_mol": 0.01703052,
+        "gas_constant_j_kg_k": 488.2095566167821,
+        "density_kg_m3": 0.6918135776377589,
+        "cp_j_kg_k": 2096.0577110583426,
+        "cv_j_kg_k": 1607.8481544415606,
+        "enthalpy_increment_j_kg_from_298_15_k": 3874.9956466377625,
+        "internal_energy_increment_j_kg_from_298_15_k": 2971.807966896705,
+        "declared_energy_reference": "h_i(298.15 K)=0 per species; u_mix=h_mix-R_mix*(T-298.15 K)",
+        "phase_screen": "subcritical_gas_screen: p_NH3 < 0.8*p_sat_pure_NH3; NH3-air_VLE_unmodelled",
+        "qualification": false
+      },
+      "h_u_reference_identity_absolute_error": 0.0,
+      "cp_minus_cv_minus_R_absolute_error": 5.684341886080802e-14,
+      "rho_ideal_identity_absolute_error": 0.0
+    }
+  ],
+  "phase_and_source_rejections": [
+    {
+      "case": "declared_liquid",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "DECLARED_SOURCE_PHASE_NOT_GAS"
+    },
+    {
+      "case": "liquid_flag",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "LIQUID_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "aerosol_flag",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "AEROSOL_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "water_flag",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "WATER_CONTAINING_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "ice_flag",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "ICE_CONTAINING_SOURCE_UNSUPPORTED"
+    },
+    {
+      "case": "temperature_below_audited_range",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "TEMPERATURE_OUTSIDE_GAS_PROPERTY_CONTRACT"
+    },
+    {
+      "case": "pressure_above_contract",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "PRESSURE_OUTSIDE_GAS_PROPERTY_CONTRACT"
+    },
+    {
+      "case": "near_pure_nh3_saturation",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "NH3_NEAR_SATURATION_GAS_ONLY_REJECTED"
+    },
+    {
+      "case": "unsupported_species",
+      "status": "REJECTED_AS_DESIGNED",
+      "reason": "UNSUPPORTED_SPECIES_SET"
+    }
+  ],
+  "summary": {
+    "gas_reference_comparisons": 12,
+    "max_rho_relative_difference": 0.0544234695526002,
+    "max_cp_relative_difference": 0.16855169050403151,
+    "max_h_increment_relative_difference_nonzero": 0.10902487722018807,
+    "all_rejection_cases_rejected": true,
+    "all_composition_identity_checks_passed": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "COMPLETED_CAUSAL_CONSERVATIVE_SOURCE_LEDGER",
+  "scope": {
+    "dense_gas_momentum_closure": false,
+    "buoyancy_closure": false,
+    "phase_or_humidity_closure": false,
+    "spatial_receptor_prediction": false
+  },
+  "equations": [
+    "dM_NH3/dt=q(t)",
+    "dM_total/dt=q(t)/w_NH3(t)",
+    "dE_ref/dt=q(t)H_ref(t)/w_NH3(t)"
+  ],
+  "same_past_future_regression": {
+    "future_change": "q(t>7200)*=3",
+    "state_at_7200_a": {
+      "time_s": 7200.0,
+      "nh3_kg": 886.4963557236758,
+      "total_kg": 7938.748388182517,
+      "dry_air_plus_water_kg": 7052.252032458841,
+      "reference_enthalpy_J": -706171522.9458477,
+      "source_knots_used": 3721
+    },
+    "state_at_7200_b": {
+      "time_s": 7200.0,
+      "nh3_kg": 886.4963557236758,
+      "total_kg": 7938.748388182517,
+      "dry_air_plus_water_kg": 7052.252032458841,
+      "reference_enthalpy_J": -706171522.9458477,
+      "source_knots_used": 3721
+    },
+    "bitwise_equal": true
+  },
+  "input_hashes": {
+    "contract": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b",
+    "source": "f65ab301515181164226c0995db49b24acbee190da903daae8c05f4ea1e218c0"
+  },
+  "unimplemented": [
+    "shallow-layer momentum",
+    "entrainment",
+    "density/buoyancy",
+    "NH3-water condensation/absorption",
+    "energy closure to EOS",
+    "receptor C(t), dose, detection"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "scope": "Contact and pure-material acoustic limits for the isobaric candidate.",
+  "contract_sha256": "aad693804c40a31492206e6c7a8a89f981fe313f8cc489a6ae7dc209c743c94e",
+  "contact_cases": [
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 250.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 2.9103830456733704e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        9.05665870450698e-16,
+        0.0,
+        1.262177448353619e-29,
+        3.2890870150928886e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 250.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 4.3655745685100555e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        0.0,
+        -8.555264126595824e-16,
+        -1.262177448353619e-29,
+        6.578174030185776e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 250.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 4.3655745685100555e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        1.3584988056760474e-15,
+        8.555264126595841e-16,
+        1.135959703518257e-28,
+        -1.6445435075464468e-15
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 200.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 2.9103830456733704e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        6.037772469671321e-16,
+        1.7110528253191657e-16,
+        0.0,
+        -5.271806199364051e-16
+      ],
+      "alpha_sum_change": 3.552713678800501e-15,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 200.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 5.820766091346741e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        3.018886234835658e-16,
+        -3.422105650638329e-16,
+        2.8398992587956425e-29,
+        -1.0543612398728108e-15
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 0.0,
+      "right_temperature_k": 200.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 4.3655745685100555e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        1.5094431174178304e-15,
+        -8.55526412659581e-16,
+        5.679798517591285e-29,
+        -7.907709299046081e-16
+      ],
+      "alpha_sum_change": -1.4210854715202004e-14,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 250.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 2.9103830456733704e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        7.547215587089151e-16,
+        -2.138816031648956e-16,
+        5.66349440691899e-16,
+        1.6498066668055436e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 250.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 4.3655745685100555e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        1.509443117417829e-16,
+        -4.277632063297912e-16,
+        7.55132587589199e-16,
+        -4.949420000416635e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 250.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 4.3655745685100555e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        1.8113317409013965e-15,
+        4.2776320632979204e-16,
+        0.0,
+        4.949420000416632e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 200.0,
+      "cells": 40,
+      "maximum_pressure_defect_pa": 4.3655745685100555e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        6.037772469671321e-16,
+        0.0,
+        6.843466150345662e-16,
+        5.279252783246314e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 200.0,
+      "cells": 80,
+      "maximum_pressure_defect_pa": 5.820766091346741e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        -6.037772469671316e-16,
+        -6.844211301276658e-16,
+        1.5397798838277744e-15,
+        -6.599065979057898e-16
+      ],
+      "alpha_sum_change": 0.0,
+      "pressure_equilibrium_preserved": true
+    },
+    {
+      "velocity_m_s": 15.0,
+      "right_temperature_k": 200.0,
+      "cells": 160,
+      "maximum_pressure_defect_pa": 8.731149137020111e-11,
+      "normalized_conserved_mass_momentum_energy_residual": [
+        1.2075544939342643e-15,
+        -1.3688422602553296e-15,
+        -2.9084731138968955e-15,
+        -6.599065979057901e-16
+      ],
+      "alpha_sum_change": -1.4210854715202004e-14,
+      "pressure_equilibrium_preserved": true
+    }
+  ],
+  "contact_pressure_equilibrium_passed": true,
+  "acoustic_pure_material_cases": [
+    {
+      "cells": 80,
+      "status": "WITHHELD",
+      "error": "MATERIAL_VOLUME_WITHOUT_MASS"
+    },
+    {
+      "cells": 160,
+      "status": "WITHHELD",
+      "error": "MATERIAL_VOLUME_WITHOUT_MASS"
+    },
+    {
+      "cells": 320,
+      "status": "WITHHELD",
+      "error": "MATERIAL_VOLUME_WITHOUT_MASS"
+    }
+  ],
+  "acoustic_grid_pressure_l1_differences_pa": null,
+  "physical_validation": false,
+  "qualification": false,
+  "limitations": [
+    "Contact-only two-material caloric ideal-gas closure; not a miscible NH3-air model",
+    "Alpha uses Rusanov scalar transport, not a validated nonconservative compression discretisation",
+    "No diffusion, viscosity, thermal conduction, gravity, entrainment, NH3 EOS/VLE/absorption, source handoff or receptor prediction",
+    "Passing contact does not qualify multi-material pressure-difference dynamics"
+  ]
+}

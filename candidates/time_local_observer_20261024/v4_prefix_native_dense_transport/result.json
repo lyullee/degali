@@ -1,0 +1,436 @@
+{
+  "status": "COMPLETED_SYNTHETIC_PREFIX_NATIVE_CORE_PROBE",
+  "scope": {
+    "is_production_time_local_transport": false,
+    "is_field_validation": false,
+    "is_phase_resolved_NH3_water_model": false,
+    "claim": "For matching source prefixes, the unmodified native heavy-gas core receives identical prefix-only input at each report time."
+  },
+  "protocol": {
+    "cutoff_s": 120.0,
+    "histories": "a and b are 1 kg/s through 120 s; b changes to 3 kg/s after 120 s",
+    "report_times_s": [
+      60.0,
+      90.0,
+      120.0
+    ],
+    "receptors_m": [
+      100.0,
+      200.0,
+      500.0
+    ],
+    "unsupported_policy": "record status; never replace unsupported values with zero"
+  },
+  "runs": {
+    "a_60": {
+      "report_time_s": 60.0,
+      "arm": "a",
+      "source_prefix_end_s": 60.0,
+      "source_rows_active": 7,
+      "observer_release_times_s": [
+        -3.3037754707737133,
+        4.602167208117388,
+        12.508109887008489,
+        20.41405256589959,
+        28.31999524479069,
+        36.22593792368179,
+        44.13188060257289,
+        52.03782328146399,
+        59.943765960355094
+      ],
+      "native_core": {
+        "source": "run_source / SourceRun / Blanket",
+        "observer": "TransientRun / Observer",
+        "downwind": "Downwind PSS/SSG",
+        "observer_count": 9,
+        "observer_failures": [
+          {
+            "index": 0,
+            "failure": "RootBracketError: LIMIT failed to find a bracket"
+          }
+        ]
+      },
+      "receptors": {
+        "100.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            10.63981016007008,
+            156.520476069236
+          ],
+          "concentration_mole_fraction": 0.0035084210863218276,
+          "temperature_K": 291.85
+        },
+        "200.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            10.63981016007008,
+            156.520476069236
+          ],
+          "concentration_mole_fraction": null
+        },
+        "500.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            10.63981016007008,
+            156.520476069236
+          ],
+          "concentration_mole_fraction": null
+        }
+      }
+    },
+    "b_60": {
+      "report_time_s": 60.0,
+      "arm": "b",
+      "source_prefix_end_s": 60.0,
+      "source_rows_active": 7,
+      "observer_release_times_s": [
+        -3.3037754707737133,
+        4.602167208117388,
+        12.508109887008489,
+        20.41405256589959,
+        28.31999524479069,
+        36.22593792368179,
+        44.13188060257289,
+        52.03782328146399,
+        59.943765960355094
+      ],
+      "native_core": {
+        "source": "run_source / SourceRun / Blanket",
+        "observer": "TransientRun / Observer",
+        "downwind": "Downwind PSS/SSG",
+        "observer_count": 9,
+        "observer_failures": [
+          {
+            "index": 0,
+            "failure": "RootBracketError: LIMIT failed to find a bracket"
+          }
+        ]
+      },
+      "receptors": {
+        "100.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            10.63981016007008,
+            156.520476069236
+          ],
+          "concentration_mole_fraction": 0.0035084210863218276,
+          "temperature_K": 291.85
+        },
+        "200.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            10.63981016007008,
+            156.520476069236
+          ],
+          "concentration_mole_fraction": null
+        },
+        "500.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            10.63981016007008,
+            156.520476069236
+          ],
+          "concentration_mole_fraction": null
+        }
+      }
+    },
+    "a_90": {
+      "report_time_s": 90.0,
+      "arm": "a",
+      "source_prefix_end_s": 90.0,
+      "source_rows_active": 10,
+      "observer_release_times_s": [
+        -3.303775470773715,
+        8.352167208117386,
+        20.008109887008487,
+        31.66405256589959,
+        43.31999524479069,
+        54.97593792368179,
+        66.63188060257289,
+        78.28782328146399,
+        89.9437659603551
+      ],
+      "native_core": {
+        "source": "run_source / SourceRun / Blanket",
+        "observer": "TransientRun / Observer",
+        "downwind": "Downwind PSS/SSG",
+        "observer_count": 9,
+        "observer_failures": [
+          {
+            "index": 0,
+            "failure": "RootBracketError: LIMIT failed to find a bracket"
+          }
+        ]
+      },
+      "receptors": {
+        "100.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            259.8159875952958
+          ],
+          "concentration_mole_fraction": 0.003509885881769737,
+          "temperature_K": 291.85
+        },
+        "200.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            259.8159875952958
+          ],
+          "concentration_mole_fraction": 0.0010293379412827475,
+          "temperature_K": 291.85
+        },
+        "500.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            -2.0000000000000044,
+            259.8159875952958
+          ],
+          "concentration_mole_fraction": null
+        }
+      }
+    },
+    "b_90": {
+      "report_time_s": 90.0,
+      "arm": "b",
+      "source_prefix_end_s": 90.0,
+      "source_rows_active": 10,
+      "observer_release_times_s": [
+        -3.303775470773715,
+        8.352167208117386,
+        20.008109887008487,
+        31.66405256589959,
+        43.31999524479069,
+        54.97593792368179,
+        66.63188060257289,
+        78.28782328146399,
+        89.9437659603551
+      ],
+      "native_core": {
+        "source": "run_source / SourceRun / Blanket",
+        "observer": "TransientRun / Observer",
+        "downwind": "Downwind PSS/SSG",
+        "observer_count": 9,
+        "observer_failures": [
+          {
+            "index": 0,
+            "failure": "RootBracketError: LIMIT failed to find a bracket"
+          }
+        ]
+      },
+      "receptors": {
+        "100.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            259.8159875952958
+          ],
+          "concentration_mole_fraction": 0.003509885881769737,
+          "temperature_K": 291.85
+        },
+        "200.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            259.8159875952958
+          ],
+          "concentration_mole_fraction": 0.0010293379412827475,
+          "temperature_K": 291.85
+        },
+        "500.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            -2.0000000000000044,
+            259.8159875952958
+          ],
+          "concentration_mole_fraction": null
+        }
+      }
+    },
+    "a_120": {
+      "report_time_s": 120.0,
+      "arm": "a",
+      "source_prefix_end_s": 120.0,
+      "source_rows_active": 13,
+      "observer_release_times_s": [
+        -3.303775470773715,
+        12.102167208117386,
+        27.508109887008487,
+        42.91405256589959,
+        58.31999524479069,
+        73.7259379236818,
+        89.13188060257289,
+        104.53782328146399,
+        119.9437659603551
+      ],
+      "native_core": {
+        "source": "run_source / SourceRun / Blanket",
+        "observer": "TransientRun / Observer",
+        "downwind": "Downwind PSS/SSG",
+        "observer_count": 9,
+        "observer_failures": [
+          {
+            "index": 0,
+            "failure": "RootBracketError: LIMIT failed to find a bracket"
+          }
+        ]
+      },
+      "receptors": {
+        "100.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            374.1907031459035
+          ],
+          "concentration_mole_fraction": 0.004071960697956238,
+          "temperature_K": 291.85
+        },
+        "200.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            374.1907031459035
+          ],
+          "concentration_mole_fraction": 0.0010424189054380841,
+          "temperature_K": 291.85
+        },
+        "500.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            -2.0000000000000044,
+            374.1907031459035
+          ],
+          "concentration_mole_fraction": null
+        }
+      }
+    },
+    "b_120": {
+      "report_time_s": 120.0,
+      "arm": "b",
+      "source_prefix_end_s": 120.0,
+      "source_rows_active": 13,
+      "observer_release_times_s": [
+        -3.303775470773715,
+        12.102167208117386,
+        27.508109887008487,
+        42.91405256589959,
+        58.31999524479069,
+        73.7259379236818,
+        89.13188060257289,
+        104.53782328146399,
+        119.9437659603551
+      ],
+      "native_core": {
+        "source": "run_source / SourceRun / Blanket",
+        "observer": "TransientRun / Observer",
+        "downwind": "Downwind PSS/SSG",
+        "observer_count": 9,
+        "observer_failures": [
+          {
+            "index": 0,
+            "failure": "RootBracketError: LIMIT failed to find a bracket"
+          }
+        ]
+      },
+      "receptors": {
+        "100.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            374.1907031459035
+          ],
+          "concentration_mole_fraction": 0.004071960697956238,
+          "temperature_K": 291.85
+        },
+        "200.0": {
+          "status": "SUPPORTED",
+          "support_m": [
+            -2.0000000000000044,
+            374.1907031459035
+          ],
+          "concentration_mole_fraction": 0.0010424189054380841,
+          "temperature_K": 291.85
+        },
+        "500.0": {
+          "status": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+          "support_m": [
+            -2.0000000000000044,
+            374.1907031459035
+          ],
+          "concentration_mole_fraction": null
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "60.0": {
+      "100.0": {
+        "status": "SUPPORTED",
+        "absolute_difference_mole_fraction": 0.0,
+        "identical_within_1e-12": true
+      },
+      "200.0": {
+        "status": "UNSUPPORTED_NOT_ZERO_FILLED",
+        "left": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+        "right": "UNSUPPORTED_NATIVE_FIELD_EXTENT"
+      },
+      "500.0": {
+        "status": "UNSUPPORTED_NOT_ZERO_FILLED",
+        "left": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+        "right": "UNSUPPORTED_NATIVE_FIELD_EXTENT"
+      }
+    },
+    "90.0": {
+      "100.0": {
+        "status": "SUPPORTED",
+        "absolute_difference_mole_fraction": 0.0,
+        "identical_within_1e-12": true
+      },
+      "200.0": {
+        "status": "SUPPORTED",
+        "absolute_difference_mole_fraction": 0.0,
+        "identical_within_1e-12": true
+      },
+      "500.0": {
+        "status": "UNSUPPORTED_NOT_ZERO_FILLED",
+        "left": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+        "right": "UNSUPPORTED_NATIVE_FIELD_EXTENT"
+      }
+    },
+    "120.0": {
+      "100.0": {
+        "status": "SUPPORTED",
+        "absolute_difference_mole_fraction": 0.0,
+        "identical_within_1e-12": true
+      },
+      "200.0": {
+        "status": "SUPPORTED",
+        "absolute_difference_mole_fraction": 0.0,
+        "identical_within_1e-12": true
+      },
+      "500.0": {
+        "status": "UNSUPPORTED_NOT_ZERO_FILLED",
+        "left": "UNSUPPORTED_NATIVE_FIELD_EXTENT",
+        "right": "UNSUPPORTED_NATIVE_FIELD_EXTENT"
+      }
+    }
+  },
+  "supported_pair_count": 5,
+  "all_supported_pairs_identical_within_1e-12": true,
+  "elapsed_s": 14.823690099998203,
+  "hashes": {
+    "candidate": "49d04020045f4ce6e5b565eab6c858a49b33495bf4d7b05238bbd594b98a6532",
+    "native_run": "2eb0450b216c808533e1e5972d9487c9b4def83c73334ade6c8305d5e6171258",
+    "native_transient": "8df4c056868e30b527ca9369b545e79492f2d7a8de52d424a8dbbddb36be6742",
+    "native_downwind": "1e477a852994c25dd877e70c53fc9ad2fe9321e8f4e67761b0a90ae3669b9f36",
+    "warm098_contract_provenance_only": "764ff7bcf281461cd415cffa1fffbef247abe1c4556435c485ea2bfef52d7e5b"
+  },
+  "remaining_unclosed": [
+    "persistent parcel-to-parcel momentum transfer",
+    "one-pass online field evolution without prefix reruns",
+    "NH3-water phase and absorption closure",
+    "warm098 receptor validation",
+    "physical validity of the legacy thermal table boundary"
+  ]
+}

@@ -11,6 +11,7 @@ import numpy as np
 from .binary_mixture_handoff_plane_3d import (
     BINARY_MIXTURE_HANDOFF_PLANE_3D_SCHEMA,
     BinaryMixtureHandoffPlane3DFrame,
+    MATERIAL_STATE_FIELDS,
 )
 from .conservative_nested_handoff_3d import (
     CONSERVATIVE_NESTED_HANDOFF_3D_SCHEMA,
@@ -41,6 +42,7 @@ _FIELDS = _FLUX_FIELDS + _STATE_FLUX_FIELDS
 _LAYER_PACKET_SCHEMA = 'degali.marked-layer-donor-packet.v1'
 _LAYER_FIELDS = ('mixture_mass_flux_kg_m2_s', 'species_mass_flux_kg_m2_s',
                  'momentum_x_flux_pa', 'momentum_y_flux_pa', 'momentum_z_flux_pa')
+_MATERIAL_STATE_SCHEMA = 'degali.handoff-material-state-plane.v1'
 
 
 def _persisted_fields(handle):
@@ -49,6 +51,10 @@ def _persisted_fields(handle):
         if handle.attrs['dense_layer_packet_schema'] != _LAYER_PACKET_SCHEMA:
             raise ValueError('unsupported dense-layer packet extension')
         fields += ['dense_layer_packet/'+name for name in _LAYER_FIELDS]
+    if 'material_state_schema' in handle.attrs:
+        if handle.attrs['material_state_schema'] != _MATERIAL_STATE_SCHEMA:
+            raise ValueError('unsupported material-state handoff extension')
+        fields += ['material_state/'+name for name in MATERIAL_STATE_FIELDS]
     return fields
 
 
@@ -196,14 +202,23 @@ class ConservativeHandoffHdf5Writer3D:
             for name in _FIELDS
         }
         has_packet = frame.dense_layer_packet is not None
+        has_material_state = frame.material_state is not None
         stored_packet = 'dense_layer_packet_schema' in self._file.attrs
+        stored_material_state = 'material_state_schema' in self._file.attrs
         if self.frame_count and has_packet != stored_packet:
             raise ValueError('dense-layer packet presence must remain constant across frames')
+        if self.frame_count and has_material_state != stored_material_state:
+            raise ValueError('material-state packet presence must remain constant across frames')
         if has_packet:
             if set(frame.dense_layer_packet) != set(_LAYER_FIELDS):
                 raise ValueError('dense-layer packet must contain named mass and xyz momentum fields')
             fields.update({'dense_layer_packet/'+name: np.asarray(frame.dense_layer_packet[name],float)
                            for name in _LAYER_FIELDS})
+        if has_material_state:
+            if set(frame.material_state) != set(MATERIAL_STATE_FIELDS):
+                raise ValueError('material_state must contain every declared face-state field')
+            fields.update({'material_state/'+name: np.asarray(frame.material_state[name],float)
+                           for name in MATERIAL_STATE_FIELDS})
         for name, field in fields.items():
             if field.shape != self.plane_shape or np.any(~np.isfinite(field)):
                 raise ValueError(
@@ -213,6 +228,13 @@ class ConservativeHandoffHdf5Writer3D:
             self._file.attrs['dense_layer_packet_schema'] = _LAYER_PACKET_SCHEMA
             group = self._file.create_group('dense_layer_packet')
             for name in _LAYER_FIELDS:
+                group.create_dataset(name, shape=(0,*self.plane_shape),
+                    maxshape=(None,*self.plane_shape), chunks=(1,*self.plane_shape),
+                    compression='gzip',compression_opts=1,shuffle=True,dtype='f8')
+        if has_material_state and not stored_material_state:
+            self._file.attrs['material_state_schema'] = _MATERIAL_STATE_SCHEMA
+            group = self._file.create_group('material_state')
+            for name in MATERIAL_STATE_FIELDS:
                 group.create_dataset(name, shape=(0,*self.plane_shape),
                     maxshape=(None,*self.plane_shape), chunks=(1,*self.plane_shape),
                     compression='gzip',compression_opts=1,shuffle=True,dtype='f8')

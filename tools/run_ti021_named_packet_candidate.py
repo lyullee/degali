@@ -23,12 +23,31 @@ def main():
     parser.add_argument('--interface-x-m',type=float,default=130.)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--baseline',type=Path,default=ROOT/'outputs/ti021-baseline-after-align-default-2026-10-16.json')
+    parser.add_argument('--z-resolved',action='store_true',
+                        help='map donor z bins into a fixed multilayer receiver')
+    parser.add_argument('--vertical-layers',type=int,default=8)
+    parser.add_argument('--vertical-top-m',type=float,default=40.)
     args=parser.parse_args()
     baseline=json.loads(args.baseline.read_text(encoding='utf-8'))
     params={key:value for key,value in baseline.items() if key in inspect.signature(run).parameters}
     params.update(h=baseline['horizontal_cell_size_m'],dt=baseline['max_dt_s'],
         source_dt=baseline['source_time_step_s'],entrainment=baseline['dense_entrainment_model'],
         handoff_interface_path=args.donor.resolve(),interface_x_m=args.interface_x_m)
+    if args.z_resolved:
+        if args.vertical_layers <= 1 or args.vertical_top_m <= 0.0:
+            raise ValueError('z-resolved packet requires layers > 1 and positive vertical top')
+        params.update(handoff_interface_z_resolved=True,
+            interface_vertical_top_m=args.vertical_top_m,
+            vertical_layers=args.vertical_layers,
+            vertical_observation_profile='multilayer',
+            vertical_mixing_diffusivity_m2_s=0.02,
+            # These two single-layer marker reservoirs cannot coexist with
+            # a prognostic z stack.  They are disabled rather than folded
+            # into the new interface, avoiding duplicated elevated mass.
+            wall_impulse_elevated_transfer_fraction=0.0,
+            wall_flux_elevated_transfer_fraction=0.0,
+            initial_elevated_species_fraction=0.0,
+            wall_impulse_wake_capture_rate_s_inv=0.0)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     config_path=args.output.with_suffix('.configuration.json')
     config_path.write_text(json.dumps({key:str(value) if isinstance(value,Path) else value
@@ -51,7 +70,8 @@ def main():
     result['full_3d_coverage']=False
     result['promotion_allowed']=False
     result['unresolved_coupling']=[
-        'vertical impulse and sensible enthalpy do not enter the horizontal receiver',
+        ('vertical mixture/species and horizontal momentum use conservative z-overlap; '
+         'vertical impulse and sensible enthalpy do not enter the receiver'),
         'lateral/top donor boundary exports are not coupled',
         'native coarse layer remains upstream; this is an interior flux-replacement diagnostic',
         'near-field sensor histories remain from the layer rather than substituted 3D values']
